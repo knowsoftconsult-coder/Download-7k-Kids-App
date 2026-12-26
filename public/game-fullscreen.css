@@ -1,0 +1,171 @@
+/* =========================================================
+   7k Kid – Universal full-screen for games & activities
+   Append to styles.css OR load as <link rel="stylesheet" href="/game-fullscreen.css">
+   ========================================================= */
+
+/* Active body lock */
+body.game-fs-active {
+  overflow: hidden !important;
+}
+
+/* Core full-viewport overlay – works for any .game-fs container */
+.game-board-wrap.game-fs,
+#books-view-spelling.game-fs,
+#spelling-play-area.game-fs,
+#panel-arena.game-fs,
+#arena-play.game-fs,
+#panel-draw.game-fs,
+#panel-math-board.game-fs,
+.game-fs {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9500 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  padding: 0.65rem 0.85rem 1rem !important;
+  overflow: auto !important;
+  max-width: none !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  box-shadow: none !important;
+  display: block !important;
+}
+
+/* Sticky toolbar so controls stay visible & clickable */
+.game-fs .game-toolbar,
+.game-fs .game-toolbar-fs-injected {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.4rem !important;
+  align-items: center !important;
+  padding: 0.55rem 0.65rem !important;
+  margin: 0 0 0.75rem !important;
+  background: rgba(15, 23, 42, 0.92) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 12px !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  color: #f8fafc !important;
+}
+.game-fs .game-toolbar strong,
+.game-fs .game-toolbar-fs-injected strong {
+  color: #f8fafc !important;
+  margin-right: 0.35rem;
+}
+.game-fs .game-toolbar .btn,
+.game-fs .game-toolbar-fs-injected .btn,
+.game-fs .btn-game-fs {
+  pointer-events: auto !important;
+  z-index: 11 !important;
+}
+
+/* Larger boards in full-screen */
+.game-fs .chess-board {
+  width: min(96vw, 88vh, 720px) !important;
+  max-width: none !important;
+  margin: 0.5rem auto !important;
+  transform: none !important;
+}
+.game-fs .memory-board,
+.game-fs .pattern-board,
+.game-fs .tri-board {
+  max-width: min(96vw, 700px) !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.game-fs .scrabble-board-wrap,
+.game-fs .scrabble-board {
+  max-width: min(96vw, 720px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Spelling full-screen: bigger input + keyboard */
+.game-fs #spelling-input,
+#spelling-play-area.game-fs #spelling-input,
+#books-view-spelling.game-fs #spelling-input {
+  font-size: 1.75rem !important;
+  min-height: 3.4rem !important;
+  letter-spacing: 0.14em !important;
+}
+.game-fs .spelling-osk,
+#spelling-play-area.game-fs .spelling-osk,
+#books-view-spelling.game-fs .spelling-osk {
+  max-width: min(96vw, 640px);
+  margin-left: auto;
+  margin-right: auto;
+  transform: scale(1.08);
+  transform-origin: top center;
+}
+.game-fs button.spell-key {
+  height: 2.85rem !important;
+  font-size: 1.15rem !important;
+  max-width: 3.1rem !important;
+}
+
+/* Quiz Arena full-screen readability */
+.game-fs #arena-question-text {
+  font-size: 1.45rem !important;
+  line-height: 1.45 !important;
+}
+.game-fs #arena-timer {
+  font-size: 2.2rem !important;
+}
+.game-fs #arena-options button,
+.game-fs #arena-answer-select {
+  font-size: 1.15rem !important;
+  min-height: 2.6rem !important;
+}
+
+/* Drawing / Math – expand canvas area */
+.game-fs canvas,
+.game-fs #draw-canvas,
+.game-fs #math-canvas {
+  max-width: 100% !important;
+  width: min(96vw, 900px) !important;
+  height: auto !important;
+}
+
+/* Full-screen button style */
+.btn-game-fs {
+  margin-left: auto !important;
+  white-space: nowrap;
+  font-weight: 700 !important;
+}
+.game-fs .btn-game-fs {
+  background: #f59e0b !important;
+  color: #0f172a !important;
+  border-color: #d97706 !important;
+}
+
+/* Light text on dark full-screen backgrounds */
+.game-fs .hint,
+.game-fs p,
+.game-fs label {
+  color: #cbd5e1 !important;
+}
+.game-fs .withdraw-box {
+  background: rgba(30, 41, 59, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Mobile: slightly tighter padding */
+@media (max-width: 520px) {
+  .game-fs {
+    padding: 0.4rem 0.45rem 0.85rem !important;
+  }
+  .game-fs .chess-board {
+    width: min(98vw, 92vh) !important;
+  }
+  .game-fs .spelling-osk {
+    transform: scale(1.02);
+  }
+}

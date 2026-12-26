@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>7k Kid – Reward System for Kids</title>
+
+  <!-- PWA / Install on device -->
+  <meta name="theme-color" content="#4A90F2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="7k Kid" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
+  <meta name="msapplication-TileImage" content="/icon-512.png" />
+  <meta name="msapplication-TileColor" content="#4A90F2" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ===== LANDING / WELCOME ===== -->
+  <div id="screen-landing" class="screen active">
+    <div class="hero hero-fullscreen" id="welcome-hero">
+      <!-- Static welcome artwork; no embedded video or autoplay player. -->
+      <!-- Floating UI over welcome artwork -->
+      <div class="hero-overlay">
+        <div class="logo-area logo-area-float">
+          <div class="logo-circle logo-img-wrap"><img src="/app-logo.png" alt="7k Kids" class="app-logo-img" /></div>
+          <h1>7k Kids</h1>
+          <p class="tagline">Learn · Play · Grow</p>
+        </div>
+
+        <div class="narrative-card narrative-float">
+          <h2>Why 7k Kid?</h2>
+          <p>
+            Reward good grades, chores, character, and new skills. Kids earn, parents approve —
+            and the whole family grows together.
+          </p>
+        </div>
+
+        <div class="landing-actions landing-actions-float">
+          <button class="btn btn-primary btn-lg" id="btn-enrol-kid">Enrol Your Kid</button>
+          <a href="https://paystack.shop/pay/pmbcd27kp6" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-lg" id="btn-landing-support" style="text-decoration:none">To support this app click</a>
+          <button class="btn btn-secondary btn-lg" id="btn-download-app">Download App</button>
+          <button class="btn btn-secondary btn-lg" id="btn-share-app">Share App</button>
+          <button class="btn btn-outline btn-lg btn-outline-light" id="btn-go-login-landing">Login</button>
+        </div>
+      </div>
+
+      <!-- Share Modal / Panel -->
+      <div id="share-panel" class="share-panel hidden">
+        <h3>Share 7k Kid</h3>
+        <p>Help other families discover the app!</p>
+        <div class="share-buttons">
+          <a href="#" class="share-btn facebook" id="share-facebook" target="_blank" rel="noopener">Facebook</a>
+          <a href="#" class="share-btn twitter" id="share-x" target="_blank" rel="noopener">X (Twitter)</a>
+          <a href="#" class="share-btn whatsapp" id="share-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="#" class="share-btn telegram" id="share-telegram" target="_blank" rel="noopener">Telegram</a>
+          <button class="share-btn copy" id="share-copy">Copy Link</button>
+        </div>
+        <button class="btn btn-sm btn-secondary" id="btn-close-share" style="margin-top:1rem">Close</button>
+      </div>
+
+      <!-- Hidden original auth card (shown when Login is clicked) -->
+      <div class="auth-card hidden" id="auth-card">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="register">Register Kid</button>
+          <button class="tab" data-tab="register-parent">Register Parent</button>
+          <button class="tab" data-tab="change-password">Change Password</button>
+          <button class="tab" data-tab="authenticator">3FA Authenticator</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" class="form-panel active">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="login-username" placeholder="Email address or username" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="Password" required />
+          </div>
+          <div class="form-group">
+            <label>I am a</label>
+            <select id="login-role">
+              <option value="kid">Kid</option>
+              <option value="parent">Parent</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <p class="hint">Parents and guardians can register and link the same child with the unique code (several guardians per family supported).</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.9rem;align-items:center">
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-back-to-landing">← Back to Welcome</button>
+            <button type="button" id="btn-open-login-security" style="display:inline-block!important;padding:0.55rem 0.95rem;background:#1d4ed8;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:0.95rem">Account Security</button>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM (multi-step) - kept for direct access -->
+        <form id="form-register" class="form-panel">
+          <div class="howto-box" id="howto-register-kid">
+            <h3 style="margin:0 0 0.5rem">How to register a Kid</h3>
+            <ol class="howto-steps">
+              <li>Tap <strong>Register Kid</strong> on the login screen.</li>
+              <li>Enter the child’s name, date of birth, school and location (steps 1–2).</li>
+              <li>Choose a <strong>username</strong> and <strong>password</strong> (8+ characters), accept the Privacy Policy, then Register.</li>
+              <li>After success, copy the <strong>Kid Unique Code</strong> (e.g. KID-ABC123) and give it to the parent.</li>
+              <li>The parent must register (or already have an account) and use <strong>Link Kid</strong> with that code.</li>
+            </ol>
+          </div>
+
+          <div class="step-indicator">
+            <span class="step-dot active" data-step="1"></span>
+            <span class="step-dot" data-step="2"></span>
+            <span class="step-dot" data-step="3"></span>
+          </div>
+
+          <!-- Step 1: Personal -->
+          <div class="reg-step active" data-step="1">
+            <h3>About You</h3>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="reg-fullname" placeholder="First & Last name" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="reg-dob" required />
+              </div>
+              <div class="form-group">
+                <label>Age (auto)</label>
+                <input type="text" id="reg-age" readonly placeholder="—" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Sex</label>
+              <select id="reg-sex" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary next-step" data-next="2">Next →</button>
+          </div>
+
+          <!-- Step 2: School & Location -->
+          <div class="reg-step" data-step="2">
+            <h3>School & Location</h3>
+            <div class="form-group">
+              <label>School Name</label>
+              <input type="text" id="reg-school" placeholder="Name of your school" required />
+            </div>
+            <div class="form-group">
+              <label>Class / Grade</label>
+              <input type="text" id="reg-class" placeholder="e.g. Primary 5 or Grade 4" required />
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <select id="reg-country" required>
+                <option value="">Select country</option>
+              </select>
+              <p class="hint" id="reg-country-hint">Your country is detected when possible. You can change it — states/provinces load automatically.</p>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>State / Province / County</label>
+                <select id="reg-state">
+                  <option value="">Select state / province</option>
+                </select>
+                <input type="text" id="reg-state-other" class="hidden" placeholder="Type state / province / county" style="margin-top:0.4rem" />
+              </div>
+              <div class="form-group">
+                <label>City</label>
+                <select id="reg-city">
+                  <option value="">Select city</option>
+                </select>
+                <input type="text" id="reg-city-other" class="hidden" placeholder="Type city name" style="margin-top:0.4rem" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary prev-step" data-prev="1">← Back</button>
+              <button type="button" class="btn btn-primary next-step" data-next="3">Next →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Account -->
+          <div class="reg-step" data-step="3">
+            <h3>Create Account</h3>
+            <div class="form-group">
+              <label>Username</label>
+              <input type="text" id="reg-username" placeholder="Choose a username" required />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="reg-password" placeholder="Create a password (8+ characters)" required minlength="8" />
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" id="reg-password2" placeholder="Repeat password" required />
+            </div>
+            <div class="form-group consent-block" style="margin-top:0.85rem;padding:1rem 1.1rem;background:linear-gradient(160deg,#f0f9ff,#eef2ff);border:2px solid #bfdbfe;border-radius:16px;font-size:0.9rem;box-shadow:0 8px 24px rgba(37,99,235,0.08)">
+              <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer">
+                <input type="checkbox" id="reg-privacy" required style="margin-top:0.2rem" />
+                <span>I have read and accept the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+              </label>
+              <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;margin-top:0.55rem">
+                <input type="checkbox" id="reg-parental-consent" required style="margin-top:0.2rem" />
+                <span>I am a parent/guardian (or have parent/guardian permission) and consent to creating this child account and processing the child’s data as described in the Privacy Policy.</span>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary prev-step" data-prev="2">← Back</button>
+              <button type="submit" class="btn btn-success">Register</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- PARENT REGISTER FORM -->
+        <form id="form-register-parent" class="form-panel">
+          <div class="howto-box" id="howto-register-parent">
+            <h3 style="margin:0 0 0.5rem">How to register a Parent &amp; link a Kid</h3>
+            <ol class="howto-steps">
+              <li>Tap <strong>Register Parent</strong>.</li>
+              <li>Enter your full name, email, phone, username and password (8+ characters).</li>
+              <li>(Optional) Paste the child’s <strong>Kid Unique Code</strong> in the link field during registration.</li>
+              <li>Accept Privacy Policy and parental consent, then submit. Verify email if prompted.</li>
+              <li>Sign in as <strong>Parent</strong>. Open the dashboard and use <strong>Link Kid</strong> with the code (KID-XXXXXX) if you did not link at registration.</li>
+              <li>Once linked, you can set rewards, approve activities, and manage that child’s access.</li>
+            </ol>
+          </div>
+
+          <h3 style="margin-bottom:0.8rem;text-align:center">Parent Account</h3>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="preg-fullname" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label>Email (optional)</label>
+            <input type="email" id="preg-email" placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone (optional)</label>
+            <input type="tel" id="preg-phone" placeholder="+234..." />
+          </div>
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="preg-username" placeholder="Choose a username" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="preg-password" placeholder="Create a password (8+ characters)" required minlength="8" />
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="preg-password2" placeholder="Repeat password" required />
+          </div>
+          <div class="form-group">
+            <label>Kid Unique Code (optional – link now)</label>
+            <input type="text" id="preg-kid-code" placeholder="KID-ABC123" style="text-transform:uppercase" />
+          </div>
+          <div class="form-group consent-block" style="margin-top:0.85rem;padding:1rem 1.1rem;background:linear-gradient(160deg,#f0f9ff,#eef2ff);border:2px solid #bfdbfe;border-radius:16px;font-size:0.9rem;box-shadow:0 8px 24px rgba(37,99,235,0.08)">
+            <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer">
+              <input type="checkbox" id="preg-privacy" required style="margin-top:0.2rem" />
+              <span>I have read and accept the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+            </label>
+            <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;margin-top:0.55rem">
+              <input type="checkbox" id="preg-parental-consent" required style="margin-top:0.2rem" />
+              <span>I am a parent or legal guardian and consent to the collection and processing of my data and any linked children’s data as described in the Privacy Policy.</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-success">Create Parent Account</button>
+          <p class="hint" style="margin-top:0.6rem">After registering, log in as Parent and link more kids anytime. <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+        </form>
+
+        <!-- CHANGE PASSWORD (public panel) — parent or kid -->
+        <form id="form-change-password" class="form-panel">
+          <h3 style="margin-top:0">Change Password</h3>
+          <div class="howto-box">
+            <h4 style="margin:0 0 0.4rem">How to change a password</h4>
+            <ol class="howto-steps">
+              <li><strong>Parent:</strong> Select Parent → enter registered email or username → Send reset link → open the email link → set a new password.</li>
+              <li><strong>Kid:</strong> Select Kid → enter <strong>parent email</strong> and the child’s <strong>unique code (KID-XXXXXX)</strong> → Send link. The parent receives the email and opens it to set the kid’s new password.</li>
+              <li>Links expire in about <strong>1 hour</strong>. Check spam if you do not see the email.</li>
+              <li>Signed-in parents can also change password under Parent → Security.</li>
+            </ol>
+          </div>
+          <p class="hint">Choose who needs a new password. We email a <strong>one-time reset link</strong> to the parent’s registered email. Open the link to set the new password.</p>
+          <div class="form-group">
+            <label>Account type</label>
+            <select id="cp-role">
+              <option value="parent">Parent</option>
+              <option value="kid">Kid</option>
+            </select>
+          </div>
+          <div id="cp-parent-fields">
+            <div class="form-group">
+              <label>Registered email or username</label>
+              <input type="text" id="cp-username" placeholder="you@email.com or username" autocomplete="username" />
+            </div>
+          </div>
+          <div id="cp-kid-fields" class="hidden">
+            <div class="form-group">
+              <label>Parent email</label>
+              <input type="email" id="cp-parent-email" placeholder="parent@email.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label>Kid unique code</label>
+              <input type="text" id="cp-kid-code" placeholder="KID-XXXXXX" autocomplete="off" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Send reset link to email</button>
+          <p id="cp-status" class="hint" style="margin-top:0.5rem"></p>
+          <p class="hint" style="margin-top:0.6rem">Check the parent inbox (and spam). The link expires in about 1 hour.</p>
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-cp-back-login" style="margin-top:0.8rem">← Back to Login</button>
+        </form>
+
+        <!-- 3FA AUTHENTICATOR (public panel – requires login session or parent credentials) -->
+        <form id="form-authenticator" class="form-panel">
+          <h3 style="margin-top:0">3-Factor Authenticator</h3>
+          <p class="hint">Set up Google Authenticator / Authy for extra security on sensitive parent actions. You must be signed in as a parent, or enter parent credentials below.</p>
+          <div class="form-group">
+            <label>Parent username or email (if not already logged in)</label>
+            <input type="text" id="totp-public-user" placeholder="Optional if already logged in" />
+          </div>
+          <div class="form-group">
+            <label>Parent password</label>
+            <input type="password" id="totp-public-pass" placeholder="Required to start setup" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-public-totp-setup">Set up authenticator</button>
+          <div id="public-totp-setup-box" class="hidden" style="margin-top:0.8rem">
+            <img id="public-totp-qr" alt="TOTP QR" style="max-width:180px;display:block;margin:0.5rem 0" />
+            <p class="hint" id="public-totp-secret"></p>
+            <div class="form-group">
+              <label>Enter code from app to confirm</label>
+              <input type="text" id="public-totp-code" inputmode="numeric" placeholder="123456" />
+            </div>
+            <button type="button" class="btn btn-success" id="btn-public-totp-confirm">Confirm &amp; enable</button>
+          </div>
+          <p id="public-totp-status" class="hint" style="margin-top:0.5rem"></p>
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-totp-back-login" style="margin-top:0.8rem">← Back to Login</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ENROL / SUPPORT REQUEST PAGE ===== -->
+  <div id="screen-enrol-support" class="screen">
+    <div class="hero" style="justify-content:flex-start;padding-top:2rem">
+      <div class="logo-area" style="margin-bottom:1rem">
+        <div class="logo-circle logo-img-wrap" style="width:64px;height:64px;border-radius:18px"><img src="/app-logo.png" alt="7k Kids" class="app-logo-img" /></div>
+        <h1 style="font-size:1.6rem">Enrol Your Kid</h1>
+      </div>
+
+      <div class="narrative-card" style="max-width:520px">
+        <h2>Before you register…</h2>
+        <p>
+          7k Kid is built to help families raise responsible, high-achieving children. 
+          If you believe in this mission, you can support the project financially or share 
+          ideas that will make the app even better.
+        </p>
+
+        <div class="form-group" style="margin-top:1.2rem;text-align:left">
+          <label>Suggestions for improving the app (optional)</label>
+          <textarea id="app-suggestions" rows="3" placeholder="What features would help your family most?"></textarea>
+        </div>
+
+        <div class="form-group" style="text-align:left">
+          <label>Request for financial support / note (optional)</label>
+          <textarea id="support-note" rows="2" placeholder="Any message for the team..."></textarea>
+        </div>
+
+        <div class="landing-actions" style="margin-top:1.5rem">
+          <button class="btn btn-primary btn-lg" id="btn-proceed-register">Register</button>
+          <a href="https://paystack.shop/pay/pmbcd27kp6" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-lg" id="btn-enrol-paystack" style="text-decoration:none">To support this app click</a>
+          <button class="btn btn-secondary btn-lg" id="btn-go-support">Support page</button>
+          <button class="btn btn-secondary" id="btn-back-from-enrol">← Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAYMENT / SUPPORT PAGE ===== -->
+  <div id="screen-payment" class="screen">
+    <div class="hero" style="justify-content:flex-start;padding-top:2rem">
+      <div class="logo-area" style="margin-bottom:1rem">
+        <div class="logo-circle logo-img-wrap" style="width:64px;height:64px;border-radius:18px"><img src="/app-logo.png" alt="7k Kids" class="app-logo-img" /></div>
+        <h1 style="font-size:1.6rem">Support 7k Kid</h1>
+      </div>
+
+      <div class="narrative-card" style="max-width:480px">
+        <h2>Thank you for considering support</h2>
+        <p>Your contribution helps keep the app free and improving for families everywhere.</p>
+
+        <div class="payment-details" style="text-align:center;padding:1.2rem">
+          <h3 style="margin-bottom:0.8rem">Support 7k Kid</h3>
+          <p class="hint" style="margin-bottom:1rem">Your contribution keeps the app free and improving for families.</p>
+          <a href="https://paystack.shop/pay/pmbcd27kp6" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-lg" id="btn-paystack-support" style="display:inline-block;text-decoration:none;margin-bottom:0.8rem">
+            To support this app click
+          </a>
+          <p class="hint" style="font-size:0.85rem;color:var(--muted)">Secure payment via Paystack. Link details are hidden for privacy.</p>
+        </div>
+
+        <div class="landing-actions" style="margin-top:1.5rem">
+          <button class="btn btn-secondary" id="btn-back-from-payment">← Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUPPORT THANK YOU ===== -->
+  <div id="screen-support-thanks" class="screen">
+    <div class="success-card">
+      <div class="success-icon">💚</div>
+      <h2>Thank you for supporting this app</h2>
+      <p>Your generosity helps us keep 7k Kid free and improving for more families. We truly appreciate you!</p>
+      <button class="btn btn-primary" id="btn-thanks-to-register">Continue to Register</button>
+      <button class="btn btn-secondary" id="btn-thanks-to-landing" style="margin-top:0.6rem">Back to Welcome</button>
+    </div>
+  </div>
+
+
+  <!-- ===== SUCCESS MESSAGE ===== -->
+  <div id="screen-success" class="screen">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h2>Registration Successful!</h2>
+      <p>Welcome to <strong>7k Kid</strong>. You can now start earning rewards by completing activities.</p>
+      <div class="unique-code-box">
+        <p><strong>Your Kid Unique Code</strong></p>
+        <p class="unique-code" id="success-unique-code">—</p>
+        <p class="hint">Give this code to your parent so they can link your account to theirs.</p>
+      </div>
+      <button class="btn btn-primary" id="btn-go-login">Go to Login</button>
+    </div>
+  </div>
+
+  <!-- ===== KID DASHBOARD ===== -->
+  <div id="screen-kid" class="screen">
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-mini"><img src="/app-logo.png" alt="7k" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" /></div>
+        <span class="app-name">7k Kid</span>
+      </div>
+      <div class="header-right">
+        <span id="kid-greeting">Hi, Kid!</span>
+        <button type="button" class="btn-emergency" id="btn-kid-emergency" title="Emergency – call for help" aria-label="Emergency help">
+          🆘 Help
+        </button>
+        <button class="btn-logout-icon" id="btn-kid-logout" title="Logout / Bye" aria-label="Logout or Bye">
+          <img src="/logout-bye-btn.png" alt="Logout / Bye" class="logout-bye-img" />
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <!-- Earnings Summary -->
+      <section class="earnings-panel">
+        <div class="earn-card total">
+          <span class="label">Total Earned</span>
+          <span class="value" id="kid-total">₦0</span>
+        </div>
+        <div class="earn-card potential">
+          <span class="label">Potential</span>
+          <span class="value" id="kid-potential">₦0</span>
+        </div>
+        <div class="earn-card expended">
+          <span class="label">Withdrawn</span>
+          <span class="value" id="kid-expended">₦0</span>
+        </div>
+        <div class="earn-card balance">
+          <span class="label">Balance</span>
+          <span class="value" id="kid-balance">₦0</span>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <div class="dash-tabs">
+        <button class="dash-tab active" data-panel="activities">Activities</button>
+        <button class="dash-tab" data-panel="library">Library</button>
+        <button class="dash-tab" data-panel="videos">Videos</button>
+        <button class="dash-tab" data-panel="books">Books</button>
+        <button class="dash-tab" data-panel="exams">Exams</button>
+        <button class="dash-tab" data-panel="arena">Quiz Arena</button>
+        <button class="dash-tab" data-panel="draw">Draw</button>
+        <button class="dash-tab" data-panel="music">Music</button>
+        <button class="dash-tab" data-panel="skills">Skills</button>
+        <button class="dash-tab" data-panel="math-board">Math Board</button>
+        <button class="dash-tab" data-panel="puzzle">🎮 Games &amp; Puzzles</button>
+        <button class="dash-tab" data-panel="write">Write</button>
+        <button class="dash-tab" data-panel="languages">Languages</button>
+        <button class="dash-tab" data-panel="profile">My Profile</button>
+        <button class="dash-tab" data-panel="my-reports">Reports</button>
+        <button class="dash-tab" data-panel="withdraw">Withdraw</button>
+        <button class="dash-tab" data-panel="referral">Refer</button>
+      </div>
+
+      <!-- Activities Panel — spinning pie -->
+      <div id="panel-activities" class="panel active">
+        <div class="panel-header">
+          <h2>Activity Wheel</h2>
+          <button class="btn btn-sm btn-primary" id="btn-add-activity-kid">+ Suggest Activity</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-wheel-sound-toggle" aria-pressed="true" title="Turn wheel sound and voice on or off">🔊 Wheel sound: On</button>
+        </div>
+        <p class="hint" style="margin-bottom:0.75rem">Spin the pie, tap a slice, mark it <strong>Done</strong>, write what you did, then submit. That slice rests for 24 hours (parent can restore it sooner).</p>
+        <div class="category-filters" id="category-filters"></div>
+        <div class="activity-wheel-wrap">
+          <div class="activity-wheel-stage">
+            <canvas id="activity-wheel-canvas" width="520" height="520" aria-label="Activity pie"></canvas>
+            <div class="wheel-center-hub">
+              <button type="button" class="btn btn-primary" id="btn-spin-wheel">Spin</button>
+            </div>
+          </div>
+          <div class="wheel-side-panel">
+            <div id="wheel-selected-card" class="wheel-selected-card">
+              <p class="hint">Tap a coloured slice or spin, then choose an activity.</p>
+            </div>
+            <div class="activities-grid" id="activities-grid" style="display:none"></div>
+            <div id="wheel-cooldown-list" class="reports-list" style="margin-top:0.75rem"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Library Panel -->
+      <div id="panel-library" class="panel">
+        <h2>📚 Library</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Choose a book and tap Read. The app will read it aloud for you.</p>
+        <div class="grade-selector-bar">
+          <label>Key Stage <select id="library-year"><option value="">All stages</option><option value="KS1">Key Stage 1 (Ages 5–7)</option><option value="KS2">Key Stage 2 (Ages 8–11)</option><option value="KS3">Key Stage 3 (Ages 12–14)</option><option value="KS4">Key Stage 4 (Ages 15–16 · GCSE)</option></select></label>
+          <label>Level <select id="library-grade"><option value="">All levels</option><option value="Foundation">Foundation</option><option value="Core">Core</option><option value="Higher">Higher</option></select></label>
+        </div>
+        <div class="category-filters" id="library-filters"></div>
+        <div id="library-list" class="bookshelf-grid" aria-label="Library bookshelf"></div>
+        <!-- Learning materials are managed in Library Books (admin) -->
+        <!-- Reader view (hidden by default) -->
+        <div id="book-reader" class="hidden book-reader-scroll" style="margin-top:1.2rem">
+          <div class="panel-header">
+            <h3 id="reader-title">Book Title</h3>
+            <button class="btn btn-sm btn-secondary" id="btn-close-reader">← Back to Library</button>
+          </div>
+          <div class="book-slideshow book-slideshow-large" id="book-slideshow">
+            <img id="book-slide-img" alt="Book illustration" class="book-slide-img book-slide-img-large hidden" />
+            <p id="book-slide-caption" class="hint"></p>
+          </div>
+          <div id="reader-content" class="reader-box reader-box-tall"></div>
+          <div id="reading-progress-bar-wrap" class="reading-progress-wrap">
+            <div class="reading-progress-label"><span id="reading-progress-text">Progress: 0%</span> <span id="reading-bookmark-text"></span></div>
+            <div class="reading-progress-track"><div id="reading-progress-fill" class="reading-progress-fill"></div></div>
+          </div>
+          <div id="book-quiz-handwriting" class="hidden withdraw-box" style="margin-top:1rem">
+            <h4>✏️ Handwriting answer pad</h4>
+            <p class="hint">For Maths and written solutions — write your answer, then listen to the explanation.</p>
+            <canvas id="book-hw-canvas" width="640" height="220" class="hw-canvas"></canvas>
+            <div class="btn-row" style="margin-top:0.6rem">
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-book-hw-clear">Clear pad</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-book-hw-save">Save handwriting</button>
+              <button type="button" class="btn btn-sm btn-success" id="btn-book-solution-voice">🔊 Hear solution</button>
+            </div>
+            <p id="book-solution-text" class="hint" style="margin-top:0.5rem"></p>
+          </div>
+          <div class="btn-row reader-actions sticky-reader-actions" style="margin-top:1rem">
+            <button class="btn btn-success" id="btn-read-aloud">🔊 Read Aloud</button>
+            <button class="btn btn-secondary" id="btn-pause-reading">⏸ Pause</button>
+            <button class="btn btn-secondary" id="btn-stop-reading">⏹ Stop</button>
+            <button class="btn btn-primary" id="btn-continue-reading">▶ Continue</button>
+            <button class="btn btn-primary" id="btn-book-quiz">📝 Quiz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Videos Panel -->
+      <div id="panel-videos" class="panel">
+        <h2>🎬 Learning Videos</h2>
+        <div id="videos-locked-msg" class="withdraw-box hidden" style="background:linear-gradient(180deg,#FEF2F2,#FEE2E2);border-color:#FECACA;">
+          <p><strong>Videos are locked by parent.</strong></p>
+          <p style="font-size:0.9rem;margin-top:0.4rem">Ask a parent to unlock with the passcode.</p>
+        </div>
+        <div id="videos-player-area">
+          <div class="form-group">
+            <label>Choose a video</label>
+            <select id="video-select">
+              <option value="">— Select a learning video —</option>
+            </select>
+          </div>
+          <div id="youtube-wrap" class="youtube-wrap kid-yt-wrap">
+            <div id="kid-player-host" class="yt-player-host kid-player-host"></div>
+            <iframe id="youtube-player" class="yt-fallback-iframe kid-fallback-iframe"
+                    src="" title="Learning video" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+            <div id="kid-video-placeholder" class="video-placeholder kid-video-placeholder">
+              <div class="play-icon">▶</div>
+              <p>Select a video above, then press Play</p>
+            </div>
+            <div class="yt-controls yt-controls-kid" id="kid-yt-controls">
+              <button type="button" class="yt-btn" id="kid-btn-play" title="Play">▶</button>
+              <button type="button" class="yt-btn" id="kid-btn-pause" title="Pause">⏸</button>
+              <button type="button" class="yt-btn" id="kid-btn-vol-down" title="Volume down">🔉</button>
+              <button type="button" class="yt-btn" id="kid-btn-vol-up" title="Volume up">🔊</button>
+              <button type="button" class="yt-btn" id="kid-btn-mute" title="Mute / Unmute">🔇</button>
+              <input type="range" id="kid-volume" class="yt-volume" min="0" max="100" value="80" title="Volume" />
+            </div>
+          </div>
+          <p id="video-title-display" class="hint" style="margin-top:0.6rem"></p>
+        </div>
+      </div>
+
+      <!-- Books Panel (replaces Learn) -->
+      <div id="panel-books" class="panel">
+        <h2>📖 My Books</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Pick a favourite book, read page by page, look up words, grow your lexicon, and take comprehension quizzes scored by the admin’s answers.</p>
+
+        <div class="books-subtabs" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem">
+          <button type="button" class="btn btn-sm btn-primary books-subtab active" data-books-view="shelf">📚 Bookshelf</button>
+          <button type="button" class="btn btn-sm btn-secondary books-subtab" data-books-view="reader">📄 Reader</button>
+          <button type="button" class="btn btn-sm btn-secondary books-subtab" data-books-view="lexicon">📝 My Lexicon</button>
+          <button type="button" class="btn btn-sm btn-secondary books-subtab" data-books-view="dictionary">🔎 Dictionary</button>
+          <button type="button" class="btn btn-sm btn-secondary books-subtab" data-books-view="comprehension">❓ Comprehension</button>
+          <button type="button" class="btn btn-sm btn-secondary books-subtab" data-books-view="speaking">🎤 Public Speaking</button>
+          <button type="button" class="btn btn-sm btn-secondary books-subtab" data-books-view="spelling">🔤 Spelling</button>
+        </div>
+
+        <!-- Bookshelf -->
+        <div id="books-view-shelf" class="books-view">
+          <div class="form-row" style="gap:0.8rem;flex-wrap:wrap;margin-bottom:0.8rem">
+            <label>Subject <select id="books-filter-subject"><option value="">All</option></select></label>
+            <label>Stage <select id="books-filter-stage"><option value="">All</option><option value="KS1">KS1</option><option value="KS2">KS2</option><option value="KS3">KS3</option><option value="KS4">KS4</option></select></label>
+          </div>
+          <div id="books-shelf-grid" class="bookshelf-grid"></div>
+        </div>
+
+        <!-- Reader -->
+        <div id="books-view-reader" class="books-view hidden">
+          <div class="panel-header" style="margin-bottom:0.6rem">
+            <h3 id="books-reader-title" style="margin:0">Select a book</h3>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-books-back-shelf">← Shelf</button>
+          </div>
+          <div class="btn-row" style="margin-bottom:0.6rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-books-prev-page">← Prev</button>
+            <span id="books-page-indicator" class="hint" style="align-self:center">Page 1</span>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-books-next-page">Next →</button>
+            <button type="button" class="btn btn-sm btn-success" id="btn-books-read-aloud">🔊 Read page</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-books-stop-aloud">⏹ Stop</button>
+          </div>
+          <div id="books-reader-page" class="withdraw-box" style="min-height:220px;font-size:1.12rem;line-height:1.75;user-select:text;cursor:text;background:linear-gradient(180deg,#FFFBEB,#FEF3C7);border-color:#FCD34D">
+            <p class="hint">Open a book from the shelf to start reading. Select a word, then right‑click (or long‑press) for dictionary &amp; lexicon.</p>
+          </div>
+          <p class="hint" style="margin-top:0.5rem">Tip: Double‑tap or select a word → right‑click for meaning, or use the Dictionary tab.</p>
+          <div id="books-word-menu" class="hidden" style="position:fixed;z-index:9999;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:0.4rem;min-width:160px">
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-word-define" style="width:100%;margin-bottom:0.3rem">🔎 Dictionary meaning</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-word-lexicon" style="width:100%">➕ Add to lexicon</button>
+          </div>
+        </div>
+
+        <!-- Lexicon -->
+        <div id="books-view-lexicon" class="books-view hidden">
+          <h3>My Lexicon</h3>
+          <p class="hint">Words you saved while reading. Tap a word to hear it and see its meaning again.</p>
+          <div id="books-lexicon-list" class="reports-list"></div>
+        </div>
+
+        <!-- Dictionary -->
+        <div id="books-view-dictionary" class="books-view hidden">
+          <h3>Online Dictionary</h3>
+          <div class="form-group">
+            <label>Look up a word</label>
+            <div class="btn-row" style="flex-wrap:wrap">
+              <input type="text" id="dict-input" placeholder="Type a word…" style="flex:1;min-width:140px" />
+              <button type="button" class="btn btn-primary" id="btn-dict-search">Search</button>
+              <button type="button" class="btn btn-secondary" id="btn-dict-speak">🔊</button>
+            </div>
+          </div>
+          <div id="dict-result" class="withdraw-box" style="min-height:100px">
+            <p class="hint">Meanings are fetched from a free online dictionary (English). Needs internet.</p>
+          </div>
+        </div>
+
+        <!-- Comprehension -->
+        <div id="books-view-comprehension" class="books-view hidden">
+          <h3>Comprehension Quiz</h3>
+          <p class="hint">Answer questions set by admin for the book you are reading. Scoring uses the admin’s model answers.</p>
+          <div class="form-group">
+            <label>Book</label>
+            <select id="comp-book-select"><option value="">— Select book —</option></select>
+          </div>
+          <div id="comp-quiz-area" class="withdraw-box">
+            <p class="hint">Select a book with comprehension questions.</p>
+          </div>
+          <button type="button" class="btn btn-success" id="btn-comp-submit" style="margin-top:0.6rem;display:none">Submit answers</button>
+          <div id="comp-score-box" class="hidden withdraw-box" style="margin-top:0.8rem;background:linear-gradient(180deg,#ECFDF5,#D1FAE5);border-color:#6EE7B7"></div>
+        </div>
+
+        <!-- Public Speaking -->
+        <div id="books-view-speaking" class="books-view hidden">
+          <h2 style="font-size:1.25rem;margin-top:0">🎤 Public Speaking Studio</h2>
+          <p style="color:var(--muted);font-weight:600;margin-bottom:1rem">Write your speech, hear a model reading, then practise out loud. The app scores clarity, word use, confidence and fluency from your recording.</p>
+          <div class="form-group">
+            <label>Speech title</label>
+            <input type="text" id="speech-title" placeholder="e.g. My favourite book" />
+          </div>
+          <div class="form-group">
+            <label>Write your speech</label>
+            <textarea id="speech-text" rows="8" placeholder="Write clearly. Aim for 30–90 seconds when spoken…" style="width:100%;font-size:1.05rem;line-height:1.5"></textarea>
+          </div>
+          <div class="btn-row" style="flex-wrap:wrap;margin-bottom:0.8rem">
+            <button type="button" class="btn btn-success" id="btn-speech-listen">🔊 Listen to speech</button>
+            <button type="button" class="btn btn-secondary" id="btn-speech-stop-tts">⏹ Stop</button>
+            <button type="button" class="btn btn-primary" id="btn-speech-record">⏺ Record my voice</button>
+            <button type="button" class="btn btn-secondary" id="btn-speech-stop-rec">⏹ Stop recording</button>
+            <button type="button" class="btn btn-secondary" id="btn-speech-play-rec">▶ Play recording</button>
+            <button type="button" class="btn btn-success" id="btn-speech-score">⭐ Score my delivery</button>
+          </div>
+          <p id="speech-rec-status" class="hint">Ready to practise.</p>
+          <audio id="speech-playback" controls style="width:100%;margin-top:0.5rem;display:none"></audio>
+          <div id="speech-score-card" class="hidden withdraw-box" style="margin-top:1rem;background:linear-gradient(180deg,#EEF2FF,#E0E7FF);border-color:#A5B4FC">
+            <h3 style="margin-top:0">Delivery score</h3>
+            <div id="speech-score-breakdown"></div>
+          </div>
+        </div>
+        <div id="books-view-spelling" class="books-view hidden">
+          <h3>🔤 Spelling practice</h3>
+          <p class="hint">Pick your age/grade. Hear a word, type the spelling. Each level has a <strong>30-word bank</strong>. You get <strong>10 shuffled words per trial</strong>. Words already used in a level are <strong>not repeated</strong> on retry until the bank is exhausted. Score <strong>80%+</strong> to unlock the next level (Bronze → Silver → Gold → Diamond). Diamond success unlocks <strong>1 month Premium</strong>.</p>
+          <div id="spelling-level-bar" class="spell-level-bar" aria-label="Spelling levels"></div>
+          <div id="spelling-play-area">
+          <div class="form-row" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:flex-end">
+            <div class="form-group" style="margin:0">
+              <label>Key Stage</label>
+              <select id="spelling-grade">
+                <option value="KS1">Key Stage 1 (Ages 5–7)</option>
+                <option value="KS2" selected>Key Stage 2 (Ages 8–11)</option>
+                <option value="KS3">Key Stage 3 (Ages 12–14)</option>
+                <option value="KS4">Key Stage 4 (Ages 15–16 · GCSE)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-sm btn-success" id="btn-spelling-start">▶ Start</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btn-spelling-end" disabled>⏹ End</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-load">Load words</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-spelling-next">Next word</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-hear">🔊 Hear again</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-reset-progress" title="Reset level progress">Reset levels</button>
+          </div>
+          <p id="spelling-meaning" class="hint" style="margin-top:0.5rem"></p>
+          <div class="form-group" style="margin-top:0.6rem">
+            <label>Type the spelling</label>
+            <input type="text" id="spelling-input" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" readonly placeholder="Use the keyboard below to spell." />
+          </div>
+          <div id="spelling-correct-reveal" class="spell-correct-reveal hidden" aria-live="polite"></div>
+          <div id="spelling-osk" class="spelling-osk" aria-label="On-screen spelling keyboard">
+            <div class="spell-osk-row" data-row="qwerty"></div>
+            <div class="spell-osk-actions" style="display:flex;gap:0.4rem;margin-top:0.4rem;flex-wrap:wrap;justify-content:center">
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-spell-osk-space">Space</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-spell-osk-back">⌫ Back</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-spell-osk-clear">Clear</button>
+            </div>
+          </div>
+          <p class="hint" style="margin:0.35rem 0 0">Use the keyboard below to spell. (Device keyboard is blocked.)</p>
+          <button type="button" class="btn btn-success" id="btn-spelling-submit" style="margin-top:0.5rem">Submit spelling</button>
+          <p id="spelling-status" class="hint" style="margin-top:0.5rem"></p>
+          <p id="spelling-score" style="font-weight:700;margin-top:0.35rem">Score: 0 / 0</p>
+          <p id="spelling-bank-info" class="hint" style="margin-top:0.2rem">Bank: — · Unused this level: — · Trial size: 10</p>
+          </div>
+          <div id="spelling-dashboard" class="hidden" style="margin-top:0.75rem"></div>
+
+        <div class="friend-play-invite withdraw-box" style="margin-top:0.85rem">
+          <h3 style="margin:0 0 0.35rem;font-size:1rem">👥 Invite a friend to play</h3>
+          <p class="hint" style="margin:0 0 0.4rem">Choose a connected friend. They get Accept / Reject.</p>
+          <div class="form-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end">
+            <div class="form-group" style="flex:1;min-width:140px;margin:0">
+              <label>Friend</label>
+              <select class="friend-invite-select"><option value="">— Friends —</option></select>
+            </div>
+            
+            <button type="button" class="btn btn-primary btn-sm btn-send-activity-invite" data-activity="spelling">Send invite</button>
+          </div>
+          <p class="hint activity-invite-status" style="margin-top:0.35rem"></p>
+        </div>
+        </div>
+      </div>
+
+      <!-- Profile Panel -->
+      
+      <!-- Exams Panel -->
+      <div id="panel-exams" class="panel">
+        <h2>📝 Practice Exams</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Choose a subject and take up to 50 practice questions. Objective, written, or oral answers.</p>
+        <div class="form-group">
+          <label>Subject</label>
+          <select id="exam-subject">
+            <option value="">— Select subject —</option>
+            <option value="Maths">Maths</option>
+            <option value="English">English</option>
+            <option value="Science">Science</option>
+            <option value="Biology">Biology</option>
+            <option value="Geography">Geography</option>
+            <option value="History">History</option>
+            <option value="Civic">Civic Education</option>
+            <option value="Computer">Computer Science</option>
+            <option value="French">French</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Igbo">Igbo</option>
+            <option value="Yoruba">Yoruba</option>
+            <option value="Hausa">Hausa</option>
+            <option value="Efik">Efik</option>
+            <option value="Chinese">Chinese</option>
+          </select>
+        </div>
+        <div class="form-row"><div class="form-group"><label>School year</label><select id="exam-year"><option value="KS1">Key Stage 1 (Ages 5–7)</option><option value="KS2">Key Stage 2 (Ages 8–11)</option><option value="KS3">Key Stage 3 (Ages 12–14)</option><option value="KS4">Key Stage 4 (Ages 15–16 · GCSE)</option></select></div><div class="form-group"><label>Grade</label><select id="exam-grade"><option value="Foundation">Foundation</option><option value="Core" selected>Core</option><option value="Higher">Higher</option></select></div></div>
+        <div class="form-group">
+          <label>Number of questions (max 50)</label>
+          <input type="number" id="exam-count" min="5" max="50" value="10" />
+        </div>
+        <button class="btn btn-primary" id="btn-start-exam">Start Practice Exam</button>
+        <div id="exam-area" class="hidden" style="margin-top:1.2rem">
+          <div id="exam-progress" class="hint"></div>
+          <div id="exam-question-box" class="withdraw-box" style="margin-top:0.8rem"></div>
+          <div class="btn-row" style="margin-top:0.8rem">
+            <button class="btn btn-secondary" id="btn-exam-prev">Previous</button>
+            <button class="btn btn-primary" id="btn-exam-next">Next</button>
+            <button class="btn btn-success" id="btn-exam-submit">Submit Exam</button>
+          </div>
+          <div id="exam-result" class="hidden" style="margin-top:1rem"></div>
+        </div>
+        <div id="exam-history" style="margin-top:1.5rem"></div>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-clear-exam-attempts" style="margin-top:0.5rem">Clear my recent attempts</button>
+      </div>
+
+      <!-- ========== QUIZ ARENA (Kid live competition) ========== -->
+      <div id="panel-arena" class="panel">
+        <h2>🏆 Quiz Arena – Live Competition</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Compete with other kids online. First correct answer wins the point!</p>
+
+        <!-- Enrolment -->
+        <div id="arena-enrol" class="withdraw-box">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your level (or higher)</label>
+              <select id="arena-level">
+                <option value="KS1">Key Stage 1 (Ages 5–7)</option>
+                <option value="KS2" selected>Key Stage 2 (Ages 8–11)</option>
+                <option value="KS3">Key Stage 3 (Ages 12–14)</option>
+                <option value="KS4">Key Stage 4 (Ages 15–16)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Subject or Mix</label>
+              <select id="arena-subject">
+                <option value="mix">Mix (all subjects)</option>
+                <option value="Maths">Maths</option>
+                <option value="Science">Science</option>
+                <option value="Biology">Biology</option>
+                <option value="Geography">Geography</option>
+                <option value="History">History</option>
+                <option value="English">English</option>
+                <option value="Character / Values">Character / Values</option>
+                <option value="Computer Science">Computer Science</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-arena-join">Join Queue</button>
+          <button class="btn btn-secondary hidden" id="btn-arena-leave">Leave Queue</button>
+
+        <div class="friend-play-invite withdraw-box" style="margin-top:0.85rem">
+          <h3 style="margin:0 0 0.35rem;font-size:1rem">👥 Invite a friend to play</h3>
+          <p class="hint" style="margin:0 0 0.4rem">Choose a connected friend. They get Accept / Reject.</p>
+          <div class="form-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end">
+            <div class="form-group" style="flex:1;min-width:140px;margin:0">
+              <label>Friend</label>
+              <select class="friend-invite-select"><option value="">— Friends —</option></select>
+            </div>
+            
+            <button type="button" class="btn btn-primary btn-sm btn-send-activity-invite" data-activity="quiz">Send invite</button>
+          </div>
+          <p class="hint activity-invite-status" style="margin-top:0.35rem"></p>
+        </div>
+
+        </div>
+
+        <!-- Waiting room -->
+        <div id="arena-waiting" class="hidden withdraw-box" style="margin-top:1rem;text-align:center">
+          <h3>Waiting for players…</h3>
+          <p id="arena-queue-count" style="font-size:1.4rem;font-weight:700;color:var(--primary)">0 / 5</p>
+          <p class="hint">Minimum 2 players. When ready the quiz starts in 1 minute.</p>
+          <div id="arena-countdown-box" class="hidden" style="margin-top:1rem">
+            <p style="font-size:1.1rem">Quiz starts in</p>
+            <p id="arena-start-countdown" style="font-size:2.5rem;font-weight:800;color:var(--accent)">60</p>
+            <p class="hint">No new players can join now.</p>
+          </div>
+          <div id="arena-players-list" style="margin-top:0.8rem"></div>
+        </div>
+
+        <!-- Live play -->
+        <div id="arena-play" class="hidden" style="margin-top:1rem">
+          <div class="form-row" style="justify-content:space-between;align-items:center">
+            <span id="arena-q-progress" class="hint">Question 1 of 10</span>
+            <span id="arena-timer" style="font-size:1.6rem;font-weight:800;color:var(--danger)">30</span>
+          </div>
+          <div id="arena-question-box" class="withdraw-box" style="margin-top:0.6rem">
+            <p id="arena-question-text" style="font-size:1.15rem;font-weight:600"></p>
+            <div id="arena-options" style="margin-top:0.8rem"></div>
+          </div>
+          <div class="form-group" style="margin-top:0.8rem">
+            <label>Your answer</label>
+            <select id="arena-answer-select">
+              <option value="">— Select A, B, C or D —</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+          <button class="btn btn-success" id="btn-arena-submit">Submit Answer</button>
+          <p id="arena-submit-status" class="hint" style="margin-top:0.5rem"></p>
+
+          <!-- Live scores -->
+          <div id="arena-scoreboard" class="withdraw-box" style="margin-top:1.2rem">
+            <h3>Live Scores</h3>
+            <div id="arena-scores-list"></div>
+          </div>
+        </div>
+
+        <!-- Results – prize podium + pie chart -->
+        <div id="arena-results" class="hidden" style="margin-top:1rem">
+          <div class="withdraw-box" style="text-align:center;background:linear-gradient(160deg,#1a5276 0%,#2874a6 45%,#148f77 100%);color:#fff;border:none;border-radius:16px;padding:1.4rem 1rem 1.6rem">
+            <p style="margin:0;font-size:0.95rem;opacity:0.9;letter-spacing:0.04em">QUIZ ARENA</p>
+            <h2 id="arena-results-title" style="margin:0.35rem 0 0.2rem;font-size:1.55rem;color:#fff">🏁 Match Complete!</h2>
+            <p id="arena-results-subtitle" style="margin:0;opacity:0.95;font-size:1.05rem"></p>
+            <div id="arena-prize-badge" style="display:inline-block;margin-top:0.9rem;padding:0.55rem 1.2rem;border-radius:999px;background:rgba(255,255,255,0.18);font-size:1.25rem;font-weight:700;backdrop-filter:blur(4px)"></div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;align-items:center;margin-top:1.2rem">
+              <div id="arena-pie-wrap" style="width:160px;height:160px;position:relative">
+                <svg id="arena-pie-svg" viewBox="0 0 36 36" width="160" height="160" aria-hidden="true">
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="3.2"></circle>
+                  <circle id="arena-pie-arc" cx="18" cy="18" r="15.9" fill="none" stroke="#f7dc6f" stroke-width="3.2"
+                    stroke-dasharray="0 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle>
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
+                  <span id="arena-pie-score" style="font-size:1.6rem;font-weight:800;line-height:1.1">0</span>
+                  <span id="arena-pie-max" style="font-size:0.75rem;opacity:0.9">/ 1000</span>
+                </div>
+              </div>
+              <div id="arena-results-stats" style="text-align:left;min-width:140px;font-size:0.95rem"></div>
+            </div>
+          </div>
+          <div class="withdraw-box" style="margin-top:1rem">
+            <h3 style="margin-top:0">🏆 Final ranking</h3>
+            <div id="arena-ranking"></div>
+          </div>
+          <button class="btn btn-primary" id="btn-arena-again" style="margin-top:0.8rem;width:100%">Play Again</button>
+        </div>
+      </div>
+
+      <!-- Drawing Pad Panel -->
+      <div id="panel-draw" class="panel">
+        <h2>🎨 Drawing Pad</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Watch a drawing lesson, then pick a reference and draw on the full board.</p>
+        <div class="withdraw-box" style="margin-bottom:1rem">
+          <h3 style="margin-top:0">Drawing video lessons</h3>
+          <div class="form-group">
+            <label>Choose a lesson</label>
+            <select id="draw-video-select">
+              <option value="">— Select a drawing video —</option>
+            </select>
+          </div>
+          <div class="youtube-wrap kid-yt-wrap" style="margin-top:0.5rem">
+            <iframe id="draw-youtube-player" class="yt-fallback-iframe" src="" title="Drawing lesson"
+              frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen style="display:none;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000"></iframe>
+            <div id="draw-video-placeholder" class="video-placeholder" style="min-height:160px">
+              <div class="play-icon">▶</div>
+              <p>Select a drawing video, then press Play</p>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:0.5rem">
+            <button type="button" class="btn btn-primary" id="btn-draw-video-play">▶ Play</button>
+            <button type="button" class="btn btn-secondary" id="btn-draw-video-stop">⏹ Stop</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Reference picture (large)</label>
+          <select id="draw-reference">
+            <option value="">— Free draw —</option>
+            <option value="apple">Apple</option>
+            <option value="house">House</option>
+            <option value="tree">Tree</option>
+            <option value="cat">Cat</option>
+            <option value="star">Star</option>
+            <option value="flower">Flower</option>
+            <option value="car">Car</option>
+            <option value="fish">Fish</option>
+            <option value="robot">Robot</option>
+            <option value="face">Face</option>
+          </select>
+        </div>
+        <div class="stamp-palette" id="stamp-palette">
+          <span class="stamp-label">Drag parts onto the board (then drag to move, use size to expand):</span>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="eye" title="Eye">👁</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="ear" title="Ear">👂</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="leg" title="Leg">🦵</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="arm" title="Arm">💪</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="hand" title="Hand">✋</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="foot" title="Foot">🦶</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="tyre" title="Tyre">🛞</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="door" title="Door">🚪</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="wheel" title="Wheel">⚙️</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="window" title="Window">🪟</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="smile" title="Smile">😊</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="nose" title="Nose">👃</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="mouth" title="Mouth">👄</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="star" title="Star">⭐</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="heart" title="Heart">❤️</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="sun" title="Sun">☀️</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="cloud" title="Cloud">☁️</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="tree" title="Tree">🌳</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="flower" title="Flower">🌸</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="car" title="Car">🚗</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="house" title="House">🏠</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="rocket" title="Rocket">🚀</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="book" title="Book">📚</button>
+          <button type="button" class="stamp-btn" draggable="true" data-stamp="ball" title="Ball">⚽</button>
+        </div>
+        <div class="draw-toolbar">
+          <label>Colour:</label>
+          <input type="color" id="draw-color" value="#1e293b" />
+          <label>Pen:</label>
+          <input type="range" id="draw-size" min="1" max="36" value="6" />
+          <label>Stamp size:</label>
+          <input type="range" id="stamp-scale" min="40" max="220" value="100" title="Expand selected stamp" />
+          <button class="btn btn-sm btn-secondary" id="btn-draw-undo">Undo</button>
+          <button class="btn btn-sm btn-secondary" id="btn-draw-eraser">Eraser</button>
+          <button class="btn btn-sm btn-secondary" id="btn-draw-clear">Clear</button>
+          <button class="btn btn-sm btn-primary" id="btn-draw-save">Save Drawing</button>
+        </div>
+        <div class="draw-canvas-wrap draw-canvas-full">
+          <canvas id="art-canvas" width="720" height="520"></canvas>
+          <div id="art-object-layer"></div>
+          <div id="draw-ref-preview" class="draw-ref-preview draw-ref-large"></div>
+        </div>
+        <div id="saved-drawings" class="activities-grid" style="margin-top:1rem"></div>
+      </div>
+
+
+
+      <!-- Music Videos Panel -->
+      <div id="panel-music" class="panel">
+        <h2>🎵 Music Videos</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Songs, rhythm and music lessons. Channels open on YouTube under adult supervision.</p>
+        <div class="form-group">
+          <label>Choose music</label>
+          <select id="music-video-select">
+            <option value="">— Select music —</option>
+          </select>
+        </div>
+        <div class="youtube-wrap kid-yt-wrap">
+          <iframe id="music-youtube-player" class="yt-fallback-iframe" src="" title="Music video"
+            frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen style="display:none;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000"></iframe>
+          <div id="music-video-placeholder" class="video-placeholder" style="min-height:160px">
+            <div class="play-icon">▶</div>
+            <p>Select a song or lesson, then press Play</p>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0.5rem">
+          <button type="button" class="btn btn-primary" id="btn-music-video-play">▶ Play</button>
+          <button type="button" class="btn btn-secondary" id="btn-music-video-stop">⏹ Stop</button>
+          <a id="music-open-external" class="btn btn-secondary" href="#" target="_blank" rel="noopener" style="display:none">Open on YouTube ↗</a>
+        </div>
+        <p id="music-video-title" class="hint" style="margin-top:0.5rem"></p>
+
+        <div id="music-notes-section" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #e2e8f0">
+          <h3 style="margin:0 0 0.5rem">📝 Reading notes</h3>
+          <p class="hint">Write what you noticed in the song or lesson. Use the slideshow to review pictures while you write.</p>
+          <div class="form-group">
+            <label>Your notes</label>
+            <textarea id="music-reading-notes" rows="4" placeholder="Melody, instruments, message of the song, new words…"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Paragraph / picture slideshow</label>
+            <div id="music-slideshow" style="background:#0f172a;border-radius:12px;min-height:140px;display:flex;align-items:center;justify-content:center;color:#e2e8f0;position:relative;overflow:hidden">
+              <div id="music-slide-content" style="padding:1rem;text-align:center;width:100%">
+                <p id="music-slide-text" style="margin:0;font-size:1.05rem;font-weight:600">Select music, then use Next / Prev</p>
+                <div id="music-slide-image" style="margin-top:0.75rem;font-size:3rem"></div>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-music-slide-prev">◀ Prev</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-music-slide-next">Next ▶</button>
+              <span id="music-slide-pos" class="hint">0 / 0</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-music-notes-save">Save notes</button>
+            </div>
+            <p id="music-notes-status" class="hint"></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Skills Videos Panel -->
+      <div id="panel-skills" class="panel">
+        <h2>🛠️ Skills Videos</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Coding, craft, cooking and other practical skills. Learn by watching, then try it safely with a parent.</p>
+        <div class="form-group">
+          <label>Choose a skill lesson</label>
+          <select id="skills-video-select">
+            <option value="">— Select a skill video —</option>
+          </select>
+        </div>
+        <div class="youtube-wrap kid-yt-wrap">
+          <iframe id="skills-youtube-player" class="yt-fallback-iframe" src="" title="Skills video"
+            frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen style="display:none;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000"></iframe>
+          <div id="skills-video-placeholder" class="video-placeholder" style="min-height:160px">
+            <div class="play-icon">▶</div>
+            <p>Select a skill video, then press Play</p>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0.5rem">
+          <button type="button" class="btn btn-primary" id="btn-skills-video-play">▶ Play</button>
+          <button type="button" class="btn btn-secondary" id="btn-skills-video-stop">⏹ Stop</button>
+          <a id="skills-open-external" class="btn btn-secondary" href="#" target="_blank" rel="noopener" style="display:none">Open on YouTube ↗</a>
+        </div>
+        <p id="skills-video-title" class="hint" style="margin-top:0.5rem"></p>
+      </div>
+
+      <!-- Math handwriting solver board -->
+      <div id="panel-math-board" class="panel">
+        <h2>🧮 Math Problem Board</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Write a maths equation on the board (include <strong>=</strong>). We try to read your handwriting and solve it. You can also type the equation if recognition is unsure.</p>
+        <div class="withdraw-box">
+          <div class="draw-toolbar" style="flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem">
+            <label>Pen size <input type="range" id="math-pen-size" min="2" max="18" value="6" /></label>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-math-clear">Clear board</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-math-recognize">Recognize handwriting</button>
+            <button type="button" class="btn btn-sm btn-success" id="btn-math-solve">Solve equation</button>
+          </div>
+          <canvas id="math-board-canvas" width="720" height="280" style="width:100%;max-width:720px;height:auto;border:2.5px solid #93C5FD;border-radius:14px;background:#fff;touch-action:none;display:block"></canvas>
+          <div class="form-group" style="margin-top:0.75rem">
+            <label>Equation text (edit if needed)</label>
+            <input type="text" id="math-equation-input" placeholder="e.g. 12 + 5 =   or  3x + 2 = 11" style="font-size:1.15rem;font-weight:600;letter-spacing:0.02em" />
+          </div>
+          <div id="math-solve-result" class="withdraw-box" style="margin-top:0.75rem;background:linear-gradient(180deg,#ECFDF5,#D1FAE5);border-color:#6EE7B7;display:none">
+            <p style="margin:0;font-size:1.05rem"><strong>Result:</strong> <span id="math-solve-answer">—</span></p>
+            <p id="math-solve-steps" class="hint" style="margin-top:0.4rem"></p>
+          </div>
+          <p class="hint" style="margin-top:0.6rem">Tips: write large digits, use + − × ÷ and =. Examples: <code>8+7=</code>, <code>20-6=</code>, <code>4*5=</code>, <code>15/3=</code>, <code>2x+3=11</code>.</p>
+        </div>
+
+        <div id="math-library-slides" style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid #e2e8f0">
+          <h3 style="margin:0 0 0.4rem">📚 Maths from library</h3>
+          <p class="hint">Slide through pictures and problems from Mathematics books. Try solving on the board above.</p>
+          <div id="math-slide-panel" style="background:#0f172a;border-radius:14px;min-height:160px;color:#e2e8f0;padding:1rem;text-align:center">
+            <p id="math-slide-book-title" style="margin:0 0 0.5rem;font-weight:700;color:#93c5fd">—</p>
+            <div id="math-slide-image-wrap" style="min-height:100px;display:flex;align-items:center;justify-content:center">
+              <img id="math-slide-img" alt="" style="max-width:100%;max-height:200px;border-radius:10px;display:none" />
+              <p id="math-slide-text" style="margin:0;font-size:1.05rem">Open Math Board to load problems from library books.</p>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:0.5rem;display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-math-slide-prev">◀ Prev</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-math-slide-next">Next ▶</button>
+            <span id="math-slide-pos" class="hint">0 / 0</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-math-slide-reload">Reload from library</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Games & Puzzles (merged) -->
+      <div id="panel-puzzle" class="panel">
+        <h2 class="kid-fun-title">🎮 Games &amp; Puzzles</h2>
+        <p class="hint" style="margin-bottom:1rem">Play strategy games, memory challenges, pattern paths, and classic puzzles — all in one place.</p>
+        <div class="game-cards hd-game-cards">
+          <button type="button" class="game-card" id="btn-open-chess"><span class="game-emoji">♟️</span><strong>Chess Arena</strong><span>Legal moves · CPU levels</span></button>
+          <button type="button" class="game-card" id="btn-open-memory"><span class="game-emoji">🧠</span><strong>Memory Match</strong><span>Flip cards · find pairs</span></button>
+          <button type="button" class="game-card" id="btn-open-scrabble"><span class="game-emoji">🔤</span><strong>Scrabble</strong><span>Spell words · friends or CPU</span></button>
+          <button type="button" class="game-card" id="btn-open-triangle"><span class="game-emoji">🔺</span><strong>Triangle Claim</strong><span>Connect pegs · score</span></button>
+          <button type="button" class="game-card" id="btn-show-classic-puzzle"><span class="game-emoji">🧩</span><strong>Picture / Word Puzzle</strong><span>Slide tiles · word search</span></button>
+        </div>
+        <div id="game-chess" class="withdraw-box game-board-wrap hidden" style="margin-top:1rem">
+          <div class="game-toolbar"><strong>♟️ Chess Arena</strong>
+            <select id="chess-mode"><option value="cpu">vs Computer</option><option value="friend">vs Friend</option></select>
+            <select id="chess-level"><option value="1">Easy</option><option value="2">Smart</option><option value="3">Hard</option></select>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-chess-reset">New game</button>
+            <button type="button" class="btn btn-sm btn-danger btn-end-game" id="btn-chess-end" data-game="chess">⏹ End game</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-chess-back">Close</button>
+          </div>
+
+        <div class="friend-play-invite withdraw-box" style="margin-top:0.85rem">
+          <h3 style="margin:0 0 0.35rem;font-size:1rem">👥 Invite a friend to play</h3>
+          <p class="hint" style="margin:0 0 0.4rem">Choose a connected friend. They get Accept / Reject.</p>
+          <div class="form-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end">
+            <div class="form-group" style="flex:1;min-width:140px;margin:0">
+              <label>Friend</label>
+              <select class="friend-invite-select"><option value="">— Friends —</option></select>
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>Game</label>
+              <select id="game-invite-type">
+                <option value="chess">Chess</option>
+                <option value="memory">Memory</option>
+                <option value="scrabble">Scrabble</option>
+                <option value="triangle">Triangle</option>
+                <option value="classic">Classic puzzle</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm btn-send-activity-invite" data-activity="game">Send invite</button>
+          </div>
+          <p class="hint activity-invite-status" style="margin-top:0.35rem"></p>
+        </div>
+
+          <p id="chess-status" class="hint">White moves first. Green = legal moves.</p>
+          <div id="chess-board" class="chess-board"></div>
+        </div>
+        <div id="game-memory" class="withdraw-box game-board-wrap hidden" style="margin-top:1rem">
+          <div class="game-toolbar"><strong>🧠 Memory Match</strong>
+            <select id="memory-size"><option value="8">Easy (8)</option><option value="12" selected>Medium (12)</option><option value="16">Hard (16)</option></select>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-memory-reset">New game</button>
+            <button type="button" class="btn btn-sm btn-danger btn-end-game" id="btn-memory-end" data-game="memory">⏹ End game</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-memory-back">Close</button>
+          </div>
+          <p id="memory-status" class="hint">Flip two cards to find pairs.</p>
+          <div id="memory-board" class="memory-board"></div>
+          <div class="tri-scores"><span id="memory-moves">Moves: 0</span> · <span id="memory-pairs">Pairs: 0</span></div>
+        </div>
+        <div id="game-scrabble" class="withdraw-box game-board-wrap hidden" style="margin-top:1rem">
+          <div class="game-toolbar"><strong>🔤 Scrabble</strong>
+            <select id="scrabble-mode">
+              <option value="cpu">vs Computer</option>
+              <option value="friend">vs Friend (same device)</option>
+              <option value="online">Invite a friend (online)</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-reset">New game</button>
+            <button type="button" class="btn btn-sm btn-danger btn-end-game" id="btn-scrabble-end" data-game="scrabble">⏹ End game</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-back">Close</button>
+          </div>
+          
+        <div class="friend-play-invite withdraw-box" style="margin-top:0.85rem">
+          <h3 style="margin:0 0 0.35rem;font-size:1rem">👥 Invite a friend to play</h3>
+          <p class="hint" style="margin:0 0 0.4rem">Choose a connected friend. They get Accept / Reject.</p>
+          <div class="form-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end">
+            <div class="form-group" style="flex:1;min-width:140px;margin:0">
+              <label>Friend</label>
+              <select class="friend-invite-select"><option value="">— Friends —</option></select>
+            </div>
+            
+            <button type="button" class="btn btn-primary btn-sm btn-send-activity-invite" data-activity="scrabble">Send invite</button>
+          </div>
+          <p class="hint activity-invite-status" style="margin-top:0.35rem"></p>
+        </div>
+
+          <div id="scrabble-online-bar" class="scrabble-online-bar hidden">
+            <button type="button" class="btn btn-sm btn-primary" id="btn-scrabble-create-room">Create invite code</button>
+            <span class="hint">or</span>
+            <input type="text" id="scrabble-join-code" placeholder="Friend code" maxlength="8" style="width:7rem;text-transform:uppercase" />
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-join-room">Join</button>
+            <p id="scrabble-room-info" class="hint" style="margin:0.35rem 0 0;width:100%"></p>
+          </div>
+          <p id="scrabble-status" class="hint">Pick tiles from your rack, place them on the board. Blank tiles (?) let you choose any letter. Valid words stay (green/blue). Invalid flash red and return.</p>
+          <div class="scrabble-layout">
+            <div class="scrabble-board-wrap">
+              <div id="scrabble-board" class="scrabble-board" aria-label="Scrabble board 15x15"></div>
+            </div>
+            <div class="scrabble-side">
+              <div class="tri-scores"><span id="scrabble-score-you">You: 0</span><br><span id="scrabble-score-opp">Opp: 0</span></div>
+              <p class="hint" style="margin:0.4rem 0 0.2rem">Your rack</p>
+              <div id="scrabble-rack" class="scrabble-rack"></div>
+              <p id="scrabble-bag-count" class="scrabble-bag-count">Bag: —</p>
+              <div class="btn-row" style="margin-top:0.5rem;flex-wrap:wrap;gap:0.4rem">
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-clear">Recall tiles</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-shuffle">Shuffle</button>
+                <button type="button" class="btn btn-primary" id="btn-scrabble-submit">Play word</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-exchange" title="Swap selected rack tiles with the bag">🔄 Exchange</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-pass">Pass</button>
+              </div>
+              <div id="scrabble-log" class="hint" style="margin-top:0.5rem"></div>
+              <div id="scrabble-meaning" class="scrabble-meaning hidden"></div>
+            </div>
+          </div>
+          <div id="scrabble-blank-modal" class="scrabble-blank-modal hidden" role="dialog" aria-label="Choose blank letter">
+            <div class="scrabble-blank-box">
+              <p><strong>Blank tile</strong> — pick a letter</p>
+              <div id="scrabble-blank-letters" class="scrabble-blank-letters"></div>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-blank-cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <div id="game-triangle" class="withdraw-box game-board-wrap hidden" style="margin-top:1rem">
+          <div class="game-toolbar"><strong>🔺 Triangle Claim</strong>
+            <select id="tri-mode"><option value="cpu">vs Computer</option><option value="friend">vs Friend</option></select>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-tri-reset">New game</button>
+            <button type="button" class="btn btn-sm btn-danger btn-end-game" id="btn-tri-end" data-game="triangle">⏹ End game</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-tri-back">Close</button>
+          </div>
+          <p id="tri-status" class="hint">Tap two nearby pegs to draw a line. Close a triangle to claim it!</p>
+          <div id="tri-board" class="tri-board"></div>
+          <div class="tri-scores"><span id="tri-score-you">You: 0</span> · <span id="tri-score-opp">Opp: 0</span></div>
+        </div>
+        <div id="classic-puzzle-wrap" class="hidden" style="margin-top:1.2rem">
+        <div class="game-toolbar" style="margin-bottom:0.5rem">
+          <strong>🧩 Picture / Word Puzzle</strong>
+          <button type="button" class="btn btn-sm btn-danger btn-end-game" id="btn-classic-end" data-game="classic">⏹ End game</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-classic-back">Close</button>
+        </div>
+        <h3 class="hidden">🧩 Picture / Word Puzzle</h3>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Picture puzzles (upload your own image!) or word puzzles. Set your own timer and earn a score!</p>
+        <div class="form-row" style="gap:1rem;flex-wrap:wrap;margin-bottom:0.8rem">
+          <label>Mode <select id="puzzle-mode">
+            <option value="picture">Picture Puzzle</option>
+            <option value="word">Word Puzzle</option>
+          </select></label>
+          <label id="puzzle-image-label">Picture <select id="puzzle-image">
+            <option value="cat">Cat</option>
+            <option value="house">House</option>
+            <option value="car">Car</option>
+            <option value="tree">Tree</option>
+            <option value="robot">Robot</option>
+            <option value="custom">My uploaded picture</option>
+          </select></label>
+          <label>Upload picture <input type="file" id="puzzle-upload" accept="image/*" style="max-width:160px" /></label>
+          <label>Difficulty <select id="puzzle-size">
+            <option value="3">3×3 (easy)</option>
+            <option value="4" selected>4×4</option>
+            <option value="5">5×5 (hard)</option>
+          </select></label>
+          <label>Time (seconds) <input type="number" id="puzzle-duration" min="30" max="600" value="120" style="width:80px" /></label>
+          <button class="btn btn-primary" id="btn-puzzle-start">Start Puzzle</button>
+        </div>
+        <div id="word-puzzle-setup" class="hidden" style="margin-bottom:0.8rem">
+          <div class="form-group">
+            <label>Optional word list (comma or space separated). Leave blank for random words.</label>
+            <input type="text" id="word-puzzle-word" placeholder="e.g. CAT DOG SUN MOON or FAMILY, SCHOOL, KIND" maxlength="80" />
+          </div>
+          <p class="hint">Draw a straight line through letters in the grid. Correct words stay highlighted and are spoken aloud.</p>
+        </div>
+        <div class="puzzle-status">
+          <span>⏱ <strong id="puzzle-timer">120</strong>s</span>
+          <span>Score: <strong id="puzzle-score">0</strong></span>
+          <span id="puzzle-msg"></span>
+        </div>
+        <div id="puzzle-board" class="puzzle-board" aria-label="Puzzle board"></div>
+        <div id="word-puzzle-board" class="hidden" style="margin-top:1rem"></div>
+        </div><!-- /classic-puzzle-wrap -->
+      </div><!-- /panel-puzzle -->
+
+      <!-- English Writing Panel -->
+      <div id="panel-write" class="panel">
+        <h2>✍️ English Writing</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Practice formal letters, informal letters, narrative stories, write a book — or use the handwriting board. Submit to your parent for scoring and correction notes.</p>
+        <div class="form-group">
+          <label>Writing type</label>
+          <select id="write-type">
+            <option value="formal">Formal Letter</option>
+            <option value="informal">Informal Letter</option>
+            <option value="narrative">Narrative Story</option>
+            <option value="essay">Short Essay</option>
+            <option value="book">Write a Book</option>
+            <option value="handwriting">Handwriting practice</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Title / Topic</label>
+          <input type="text" id="write-title" placeholder="e.g. Letter to the Principal / My Best Holiday / My Story Book" />
+        </div>
+        <div class="form-group" id="write-typed-area">
+          <label>Your writing</label>
+          <textarea id="write-body" rows="12" placeholder="Start writing here..."></textarea>
+        </div>
+        <div class="form-group hidden" id="write-handwriting-area">
+          <label>Handwriting board — write with your finger or mouse</label>
+          <div class="hw-toolbar">
+            <input type="color" id="hw-color" value="#1e293b" />
+            <input type="range" id="hw-size" min="2" max="20" value="5" />
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-hw-clear">Clear board</button>
+          </div>
+          <canvas id="hw-canvas" width="700" height="360" class="hw-canvas"></canvas>
+          <p class="hint">Save so parents can open and score your handwriting.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-save-writing">Save Writing</button>
+          <button class="btn btn-success" id="btn-submit-writing-parent">Submit to Parent for Scoring</button>
+          <button class="btn btn-secondary" id="btn-clear-writing">Clear</button>
+        </div>
+        <div id="writing-list" style="margin-top:1.2rem"></div>
+        <div id="writing-parent-feedback" style="margin-top:1rem"></div>
+      </div>
+
+      <!-- Languages & Skills Panel -->
+      <div id="panel-languages" class="panel">
+        <h2>🌍 Languages & Skills</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Explore books and lessons in many languages and skill areas.</p>
+        <div class="category-filters" id="lang-filters"></div>
+        <div id="lang-books-list" class="activities-grid"></div>
+      </div>
+
+      <div id="panel-profile" class="panel">
+        <h2>My Profile</h2>
+        <div class="profile-card" id="profile-card">
+          <div class="profile-avatar-wrap">
+            <img id="profile-avatar" src="" alt="Profile" class="profile-avatar" />
+            <label class="avatar-upload-btn">
+              Change Photo
+              <input type="file" id="avatar-input" accept="image/*,.gif,.webp,image/gif,image/webp" hidden />
+            </label>
+          </div>
+          <div class="profile-info">
+            <h3 id="profile-name">Name</h3>
+            <p id="profile-meta">Age · Class · School</p>
+            <div id="avatar-picker-wrap" style="margin-top:0.75rem">
+              <p class="hint" style="margin-bottom:0.35rem">Choose an avatar</p>
+              <div id="avatar-picker" class="avatar-grid" aria-label="Avatar choices"></div>
+            </div>
+            <div id="kid-achievements" class="profile-stats-grid">
+              <div class="profile-stat-card">
+                <div class="hint">Quiz prizes</div>
+                <div id="profile-quiz-prizes" style="font-weight:600;margin-top:0.25rem">—</div>
+              </div>
+              <div class="profile-stat-card">
+                <div class="hint">Exam practice</div>
+                <div id="profile-exam-stats" style="font-weight:600;margin-top:0.25rem">—</div>
+              </div>
+            </div>
+            <div id="profile-prize-list" class="reports-list" style="margin-top:0.75rem"></div>
+            <div class="unique-code-box" style="margin-top:0.9rem;padding:0.7rem">
+              <p style="font-size:0.85rem;margin:0"><strong>Your Unique Code</strong> (share with parent)</p>
+              <p class="unique-code" id="kid-unique-code-display" style="font-size:1.3rem;margin:0.3rem 0">—</p>
+            </div>
+            <div style="margin-top:1rem">
+              <button type="button" class="btn btn-primary" id="btn-open-invest">💼 Invest</button>
+            </div>
+
+            <div class="friends-box" id="kid-friends-box">
+              <h3 style="margin:0 0 0.4rem">👥 My Friends &amp; Community</h3>
+              <p class="hint">Add a friend with their unique code (KID-XXXX). Invite them to quiz or games.</p>
+              <div class="form-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end">
+                <div class="form-group" style="flex:1;min-width:140px;margin:0">
+                  <label>Friend code</label>
+                  <input type="text" id="friend-code-input" placeholder="KID-ABC123" maxlength="16" style="text-transform:uppercase" />
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-friend">Add friend</button>
+              </div>
+              <p id="friend-add-status" class="hint" style="margin-top:0.35rem"></p>
+              <div class="friend-pending-box" style="margin-top:0.65rem">
+                <label class="hint" style="display:block;margin-bottom:0.25rem"><strong>Pending invitations</strong> (Accept or Reject)</label>
+                <div id="friend-pending-list"><p class="hint" style="margin:0.25rem 0">No pending invitations.</p></div>
+              </div>
+              <label class="hint" style="display:block;margin-top:0.5rem">Connected friends</label>
+              <select id="my-friends-dropdown" class="friends-list-drop">
+                <option value="">— No friends yet —</option>
+              </select>
+              <div class="btn-row" style="margin-top:0.5rem;display:flex;gap:0.4rem;flex-wrap:wrap">
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-invite-friend-quiz">Invite to Quiz</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-invite-friend-game">Invite to Game</button>
+                <button type="button" class="btn btn-sm btn-danger" id="btn-remove-friend">Remove</button>
+              </div>
+              <p id="friend-invite-status" class="hint"></p>
+            </div>
+            <div class="party-box" id="kid-party-box">
+              <h3 style="margin:0 0 0.4rem">🎉 My Party</h3>
+              <p class="hint">Tell friends about a party and share a photo.</p>
+              <div class="form-group">
+                <label>Party note</label>
+                <textarea id="party-note" rows="2" placeholder="e.g. Birthday party this Saturday at 4pm!"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Party photo</label>
+                <input type="file" id="party-photo-input" accept="image/*" />
+                <img id="party-photo-preview" class="party-photo-preview hidden" alt="Party" />
+              </div>
+              <button type="button" class="btn btn-success btn-sm" id="btn-post-party">Post to friends</button>
+              <p id="party-status" class="hint"></p>
+              <div id="friends-party-feed" class="reports-list" style="margin-top:0.75rem"></div>
+            </div>
+
+            <div class="invest-card hd-card hidden" id="kid-invest-box" style="margin-top:0.85rem">
+              <h3 style="margin:0 0 0.5rem">💼 Propose an investment</h3>
+              <p class="hint">Use part of your balance. A parent must approve. They can later add interest (ROI).</p>
+              <div class="form-row" style="margin-top:0.75rem">
+                <div class="form-group"><label>Amount (₦)</label><input type="number" id="invest-amount" min="1" placeholder="e.g. 500" /></div>
+                <div class="form-group"><label>Purpose</label><input type="text" id="invest-purpose" placeholder="e.g. School savings, business idea" /></div>
+              </div>
+              <button type="button" class="btn btn-success" id="btn-propose-invest">Submit proposal</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-close-invest" style="margin-left:0.4rem">Cancel</button>
+              <div id="kid-invest-list" class="reports-list" style="margin-top:0.75rem"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin:1.4rem 0 0.7rem;color:#1E40AF">Profile Background Theme</h3>
+        <div class="theme-grid" id="theme-grid">
+          <button class="theme-btn" data-theme="blue" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)">Blue</button>
+          <button class="theme-btn" data-theme="green" style="background:linear-gradient(135deg,#22C55E,#15803D)">Green</button>
+          <button class="theme-btn" data-theme="purple" style="background:linear-gradient(135deg,#A855F7,#6B21A8)">Purple</button>
+          <button class="theme-btn" data-theme="orange" style="background:linear-gradient(135deg,#F97316,#C2410C)">Orange</button>
+          <button class="theme-btn" data-theme="pink" style="background:linear-gradient(135deg,#EC4899,#BE185D)">Pink</button>
+          <button class="theme-btn" data-theme="teal" style="background:linear-gradient(135deg,#14B8A6,#0F766E)">Teal</button>
+          <button class="theme-btn theme-hero" data-theme="hero-boy" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9);border:2px solid #fbbf24">🦸 Boy Hero</button>
+          <button class="theme-btn theme-hero" data-theme="hero-girl" style="background:linear-gradient(135deg,#db2777,#f472b6);border:2px solid #fbbf24">🦸‍♀️ Girl Heroine</button>
+        </div>
+        <p class="hint" style="margin-top:0.8rem">Pick a colour or a hero theme. Hero themes apply a full-scene background with visible effects.</p>
+      </div>
+
+
+      <!-- My Reports Panel -->
+      <div id="panel-my-reports" class="panel">
+        <h2>My Submitted Reports</h2>
+        <p class="hint">You can clear submitted reports from this list (parent still keeps their copy if already received).</p>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-clear-kid-reports">Clear my submitted reports</button>
+        <div id="kid-reports-list" class="reports-list" style="margin-top:0.75rem"></div>
+      </div>
+
+      <!-- Withdraw Panel -->
+      <div id="panel-withdraw" class="panel">
+        <h2>Request Withdrawal</h2>
+        <div class="withdraw-box">
+          <p>Available Balance: <strong id="withdraw-available">₦0</strong></p>
+          <div class="form-group">
+            <label>Amount to withdraw</label>
+            <input type="number" id="withdraw-amount" min="1" placeholder="Enter amount" />
+          </div>
+          <div class="form-group">
+            <label>Note to parent (optional)</label>
+            <textarea id="withdraw-note" rows="2" placeholder="What do you need the money for?"></textarea>
+          </div>
+          <button class="btn btn-primary" id="btn-request-withdraw">Send Request</button>
+        </div>
+        <div class="invest-summary-card hd-card" id="withdraw-invest-summary" style="margin-top:1rem">
+          <h3 style="margin:0 0 0.45rem">💼 Invested capital</h3>
+          <p class="hint" style="margin-bottom:0.6rem">Money moved into approved investments (not available to withdraw until returned as ROI).</p>
+          <div class="invest-stats">
+            <div class="earn-card"><span class="label">Invested</span><span class="value" id="kid-invested">₦0</span></div>
+            <div class="earn-card success"><span class="label">Invest earnings (ROI)</span><span class="value" id="kid-invest-roi">₦0</span></div>
+          </div>
+          <canvas id="invest-line-chart" width="640" height="220" style="width:100%;max-width:640px;height:auto;margin-top:0.85rem;border-radius:12px;background:#0f172a"></canvas>
+          <p class="hint" id="invest-chart-legend" style="margin-top:0.35rem">Line chart: invested capital vs ROI over time</p>
+        </div>
+        <h3>My Withdrawal Requests</h3>
+        <div id="kid-withdrawals-list" class="reports-list"></div>
+      </div>
+
+      <!-- Referral Panel -->
+      <div id="panel-referral" class="panel">
+        <h2>Invite Friends & Family</h2>
+        <div class="referral-box">
+          <p>Share this link so other kids or parents can join 7k Kid:</p>
+          <div class="referral-link-box">
+            <input type="text" id="referral-link" readonly />
+            <button class="btn btn-sm" id="btn-copy-referral">Copy</button>
+          </div>
+          <p class="hint">When someone registers with your link, both of you can earn bonus rewards!</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== PARENT DASHBOARD ===== -->
+  <div id="screen-parent" class="screen">
+    <header class="app-header parent-header">
+      <div class="header-left">
+        <div class="logo-mini"><img src="/app-logo.png" alt="7k" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" /></div>
+        <span class="app-name">7k Kid – Parent</span>
+      </div>
+      <div class="header-right">
+        <span id="parent-greeting">Parent</span>
+        <a href="https://paystack.shop/pay/pmbcd27kp6" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success" id="btn-parent-support" style="text-decoration:none;margin-right:0.5rem" title="Support this app">To support this app click</a>
+        <button class="btn-logout-icon" id="btn-parent-logout" title="Logout / Bye" aria-label="Logout or Bye">
+          <img src="/logout-bye-btn.png" alt="Logout / Bye" class="logout-bye-img" />
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="dash-tabs">
+        <button class="dash-tab active" data-panel="approve">Pending Approvals</button>
+        <button class="dash-tab" data-panel="kids">My Kids</button>
+        <button class="dash-tab" data-panel="performance">Performance</button>
+        <button class="dash-tab" data-panel="add-act">Add Activity</button>
+        <button class="dash-tab" data-panel="writings-p">Kid Writings</button>
+        <button class="dash-tab" data-panel="withdrawals-p">Withdrawals</button>
+        <button class="dash-tab" data-panel="video-lock">Video Lock</button>
+        <button class="dash-tab" data-panel="emergency">Emergency <span id="parent-emergency-badge" class="hidden" style="display:none;min-width:1.2rem;height:1.2rem;padding:0 0.35rem;border-radius:999px;background:#DC2626;color:#fff;font-size:0.75rem;align-items:center;justify-content:center;margin-left:0.25rem">0</span></button>
+        <button class="dash-tab" data-panel="parent-requests">Request Admin</button>
+        <button class="dash-tab" data-panel="backup-p">Backup</button>
+        <button class="dash-tab" data-panel="parent-premium">Premium</button>
+        <button class="dash-tab" data-panel="parent-security">Security</button>
+      </div>
+
+      <div id="panel-approve" class="panel active">
+        <h2>Activities Waiting for Approval</h2>
+        <div id="parent-pending-list" class="reports-list"></div>
+      </div>
+
+      <div id="panel-kids" class="panel">
+        <div id="parent-emergency-banner" class="hidden parent-emergency-banner" role="alert" aria-live="assertive"></div>
+
+        <h2>My Linked Kids</h2>
+        
+        <!-- Link a Kid -->
+        <div class="withdraw-box" style="margin-bottom:1.2rem">
+          <p><strong>Link a Kid with Unique Code</strong></p>
+          <p style="font-size:0.9rem;margin-top:0.3rem">Ask your child for their special code (shown after registration and on their profile).</p>
+          <div class="form-group" style="margin-top:0.8rem">
+            <label>Kid Unique Code</label>
+            <input type="text" id="link-kid-code" placeholder="e.g. KID-ABC123" style="text-transform:uppercase" />
+          </div>
+          <button class="btn btn-primary" id="btn-link-kid">Link Kid</button>
+          <p id="link-kid-status" class="hint" style="margin-top:0.6rem"></p>
+          <div class="howto-box" style="margin-top:0.8rem">
+            <h4 style="margin:0 0 0.35rem">How to link Parent ↔ Kid</h4>
+            <ol class="howto-steps">
+              <li>Kid registers first and notes the <strong>Unique Code</strong> shown after registration.</li>
+              <li>Parent signs in → finds <strong>Link Kid</strong> on the parent dashboard.</li>
+              <li>Type the code exactly (e.g. KID-ABC123) and tap <strong>Link Kid</strong>.</li>
+              <li>Linked kids appear in the parent’s kid list; rewards and approvals then apply to that child.</li>
+            </ol>
+          </div>
+
+        <div class="withdraw-box" id="parent-family-tree-box" style="margin-top:1.2rem">
+          <h3>Family tree</h3>
+          <p class="hint">Parents and guardians linked to each child in your family.</p>
+          <div id="parent-family-tree" class="family-tree"></div>
+        </div>
+
+        </div>
+
+        <h3 style="margin-bottom:0.8rem">Linked Kids & Location</h3>
+        <div id="parent-kids-list"></div>
+      </div>
+
+      
+      <div id="panel-performance" class="panel">
+        <h2>📊 Kids Performance & Funding</h2>
+      <div id="parent-activity-restore" class="withdraw-box hd-card" style="margin-top:1rem">
+        <h3>🔄 Activity cooldowns</h3>
+        <p class="hint">Kids cannot re-submit a cooled-down activity for 24 hours. Push one back onto their wheel early if you want.</p>
+        <div id="parent-cooldown-list" class="reports-list"></div>
+      </div>
+      <div id="parent-invest-section" class="withdraw-box hd-card" style="margin-top:1rem">
+        <h3>💼 Investment proposals</h3>
+        <p class="hint">Approve or reject kids’ investment ideas. After approval you can add interest / ROI.</p>
+        <div id="parent-invest-list" class="reports-list"></div>
+      </div>
+
+        <p class="hint" style="margin-bottom:1rem">Summary of linked kids: rewards earned, withdrawn, and balance.</p>
+        <div id="parent-performance-summary" class="earnings-panel" style="margin-bottom:1.2rem"></div>
+        <div id="parent-performance-charts"></div>
+        <div id="parent-performance-table" style="margin-top:1rem"></div>
+      </div>
+
+      <div id="panel-writings-p" class="panel">
+        <h2>✍️ Kid Writings – Score & Correct</h2>
+        <p class="hint" style="margin-bottom:1rem">Review writings submitted by your kids. Score them and send correction notes that the child can see.</p>
+        <div id="parent-writings-list" class="reports-list"></div>
+      </div>
+
+      <div id="panel-add-act" class="panel">
+        <h2>Create / Edit Activities & Rewards</h2>
+        <p class="hint" style="margin-bottom:1rem">Only parents set reward amounts. Kids can suggest activities but cannot set ₦ rewards.</p>
+        <div id="parent-edit-rewards" class="reports-list" style="margin-bottom:1.5rem"></div>
+        <h3 style="margin-bottom:0.8rem">Add New Activity</h3>
+        <form id="form-add-activity">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="new-act-category" required></select>
+          </div>
+          <div class="form-group">
+            <label>Activity Title</label>
+            <input type="text" id="new-act-title" required placeholder="e.g. Help wash the car" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="new-act-desc" rows="2" placeholder="What the child must do"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Reward Amount (₦)</label>
+            <input type="number" id="new-act-reward" min="1" value="50" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Add Activity</button>
+        </form>
+      </div>
+
+      <div id="panel-withdrawals-p" class="panel">
+        <h2>Withdrawal Requests</h2>
+        <div id="parent-withdrawals-list" class="reports-list"></div>
+      </div>
+
+      <div id="panel-video-lock" class="panel">
+        <h2>Video Lock & Book Access</h2>
+
+        <div class="withdraw-box" style="margin-bottom:1.2rem">
+          <p><strong>Disallow books for your kids</strong></p>
+          <p class="hint" style="margin-top:0.3rem">Unchecked books will not appear in your kids’ Library or Languages lists.</p>
+          <div id="parent-book-allow-list" style="margin-top:0.8rem;max-height:280px;overflow:auto"></div>
+          <button type="button" class="btn btn-primary" id="btn-save-blocked-books" style="margin-top:0.8rem">Save Book Access</button>
+          <p id="blocked-books-status" class="hint" style="margin-top:0.5rem"></p>
+        </div>
+
+        <h3 style="margin-bottom:0.6rem">Video Lock</h3>
+        <div class="withdraw-box">
+          <p>Protect learning videos with a passcode. Lock <strong>all</strong> videos, or only the ones you tick below.</p>
+          <div class="form-group" style="margin-top:0.9rem">
+            <label>Passcode (4–12 characters)</label>
+            <input type="password" id="video-passcode-set" placeholder="Create passcode (4–32 chars) — saved on lock, needed to unlock" maxlength="32" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox" id="video-lock-all" checked /> Lock all videos</label>
+          </div>
+          <div id="parent-video-lock-list" class="reports-list" style="max-height:220px;overflow:auto;margin:0.5rem 0"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger" id="btn-lock-videos">Lock selected / all</button>
+            <button type="button" class="btn btn-success" id="btn-unlock-videos">Unlock Videos</button>
+          <p class="hint">Passcode is saved when you lock. Any linked guardian unlocks with the same passcode. You must have at least one child linked.</p>
+          </div>
+          <p id="video-lock-status" class="hint" style="margin-top:0.8rem"></p>
+        </div>
+      </div>
+
+      <div id="panel-emergency" class="panel">
+        <h2>🚨 Emergency Alerts</h2>
+        <p class="hint">When your child taps the Emergency button, alerts appear here within a few seconds. Unread items are highlighted.</p>
+        <div id="parent-emergency-list" class="reports-list"></div>
+      </div>
+
+      <div id="panel-parent-requests" class="panel">
+        <h2>📨 Request to Admin</h2>
+        <p class="hint">Ask the administrator to add an activity, book, or support item for your family.</p>
+        <form id="form-parent-request" class="withdraw-box">
+          <div class="form-group">
+            <label>Request type</label>
+            <select id="parent-req-type">
+              <option value="activity">Add activity</option>
+              <option value="book">Add book / resource</option>
+              <option value="support">Support / other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Title</label>
+            <input id="parent-req-title" required maxlength="120" placeholder="e.g. New Maths KS2 activity" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="parent-req-message" rows="3" required placeholder="Describe what you need for your family"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send request to Admin</button>
+          <p id="parent-req-status" class="hint" aria-live="polite"></p>
+        </form>
+        <h3 style="margin-top:1.2rem">Your recent requests</h3>
+        <div id="parent-requests-list" class="reports-list"></div>
+      </div>
+
+      <div id="panel-backup-p" class="panel">
+        <h2>Backup & Cloud Sync</h2>
+
+        <!-- Local file backup -->
+        <div class="withdraw-box">
+          <p><strong>1. Local File Backup</strong></p>
+          <p style="font-size:0.9rem;margin-top:0.3rem">Download or restore a file saved on this device.</p>
+          <div class="btn-row" style="margin-top:0.8rem">
+            <button class="btn btn-primary" id="btn-export-parent">Download File</button>
+            <button class="btn btn-secondary" id="btn-import-parent-trigger">Restore File</button>
+          </div>
+          <input type="file" id="import-file-parent" accept=".json,application/json" style="display:none" />
+        </div>
+
+        <!-- Cloud Sync -->
+        <div class="withdraw-box" style="margin-top:1.2rem;background:linear-gradient(180deg,#F0FDF4,#DCFCE7);border-color:#86EFAC;">
+          <p><strong>2. Cloud Sync (across devices)</strong></p>
+          <p style="font-size:0.9rem;margin-top:0.3rem">Create or enter a <strong>Family Code</strong> so every phone can share the same data.</p>
+          
+          <div class="form-group" style="margin-top:0.9rem">
+            <label>Family Sync Code</label>
+            <input type="text" id="family-code-parent" placeholder="e.g. FAMILY-7K-ABC123" style="text-transform:uppercase" />
+          </div>
+          
+          <div class="btn-row">
+            <button class="btn btn-success" id="btn-cloud-upload-parent">Upload to Cloud</button>
+            <button class="btn btn-primary" id="btn-cloud-download-parent">Download from Cloud</button>
+          </div>
+          <p id="cloud-status-parent" class="hint" style="margin-top:0.8rem"></p>
+        </div>
+
+        <p class="hint" style="margin-top:1rem">Tip: Use the same Family Code on every phone in the house.</p>
+      </div>
+    </main>
+  </div>
+
+  
+      
+      
+      <div id="panel-parent-premium" class="panel">
+        <h2>Premium Subscription</h2>
+        <p class="hint">Premium is <strong>tied to selected child account(s)</strong>. Tick the kids you want to cover, then pay with Paystack. Each successful payment is listed below with date.</p>
+        <p class="hint">Select the children to cover. Each child is <strong>$50 per year</strong> (12 months). Total updates as you select.</p>
+        <div class="withdraw-box" style="margin-bottom:1rem">
+          <p><strong>Current plan</strong></p>
+          <div id="parent-premium-summary" style="font-size:1.02rem;line-height:1.5;margin:0.5rem 0">Checking…</div>
+          <div id="parent-premium-kids-status"></div>
+        </div>
+        <div class="withdraw-box">
+          <p><strong>Subscribe / renew with Paystack</strong></p>
+          <div class="form-group">
+            <label>Email for payment receipt</label>
+            <input type="email" id="parent-premium-email" placeholder="parent@email.com" />
+          </div>
+          <p style="margin:0.6rem 0 0.35rem;font-weight:600">Select children</p>
+          <div id="parent-premium-kid-checks" style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.6rem"></div>
+          <label style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.75rem">
+            <input type="checkbox" id="parent-premium-select-all" />
+            <span>Select all children</span>
+          </label>
+          <p id="parent-premium-total" style="font-size:1.15rem;font-weight:700;margin:0.5rem 0">Total: $0 / year</p>
+          <p class="hint" id="parent-premium-price-hint">$50 × number of selected children</p>
+          <button type="button" class="btn btn-primary" id="btn-parent-subscribe-premium" style="width:100%;margin-top:0.5rem">Pay with Paystack</button>
+          <button type="button" class="btn btn-secondary" id="btn-show-alt-payment" style="width:100%;margin-top:0.5rem">Payment failed? Use bank transfer / payment details</button>
+          <div id="alt-payment-panel" style="display:none;margin-top:0.8rem;padding:0.9rem;border:1px solid var(--border);border-radius:10px;background:var(--bg,#f8fafc)">
+            <h4 style="margin:0 0 0.4rem">Alternative payment details</h4>
+            <p class="hint" style="margin:0 0 0.5rem">If Paystack is unavailable or fails, use the details below and notify admin after payment.</p>
+            <div id="alt-payment-details" style="font-size:0.95rem;line-height:1.55">Loading payment details…</div>
+            <p class="hint" style="margin-top:0.6rem">After transferring, message support with your email and the kids you are paying for.</p>
+          </div>
+          <p id="parent-premium-action-status" class="hint" style="margin-top:0.5rem"></p>
+          <div class="withdraw-box hd-card" id="parent-payment-history" style="margin-top:1.25rem">
+            <h3 style="margin:0 0 0.45rem">Payment account</h3>
+            <p class="hint">Successful Paystack payments for your children, with date and covered kid.</p>
+            <div id="parent-payments-list" class="reports-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-parent-security" class="panel">
+        <h2>Security & Password</h2>
+        <p class="hint" style="margin-bottom:1rem">Change password and authenticator are also available on the Login panel for quick access before signing in.</p>
+        <div class="withdraw-box" style="margin-bottom:1.2rem">
+          <p><strong>Change password</strong></p>
+          <p class="hint">Requires your current password. Parents with email will receive a verification code.</p>
+          <div class="form-group" style="margin-top:0.8rem">
+            <label>Current password</label>
+            <input type="password" id="parent-current-password" autocomplete="current-password" />
+          </div>
+          <div class="form-group">
+            <label>New password (min 12 chars, mixed case, number, symbol)</label>
+            <input type="password" id="parent-new-password" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label>Confirm new password</label>
+            <input type="password" id="parent-new-password2" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label>Email verification code (if requested)</label>
+            <input type="text" id="parent-pw-verify-code" placeholder="6-digit code" inputmode="numeric" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-parent-change-password">Update password</button>
+          <p id="parent-password-status" class="hint" style="margin-top:0.5rem"></p>
+        </div>
+        <div class="withdraw-box" style="margin-bottom:1.2rem">
+          <p><strong>Change a linked child’s password</strong></p>
+          <p class="hint">Select the child by name, then set a new password. The child can sign in with the new password immediately.</p>
+          <div class="form-group" style="margin-top:0.8rem">
+            <label>Child</label>
+            <select id="parent-kid-password-select">
+              <option value="">— Select child —</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>New password for child (min 12 chars, mixed case, number, symbol)</label>
+            <input type="password" id="parent-kid-new-password" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label>Confirm new password</label>
+            <input type="password" id="parent-kid-new-password2" autocomplete="new-password" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-parent-change-kid-password">Update child password</button>
+          <p id="parent-kid-password-status" class="hint" style="margin-top:0.5rem"></p>
+        </div>
+        <div class="withdraw-box" style="margin-bottom:1.2rem">
+          <p><strong>Forgot password?</strong></p>
+          <p class="hint">We email a one-time reset link to the address on your parent account.</p>
+          <div class="form-group" style="margin-top:0.8rem">
+            <label>Account email or username</label>
+            <input type="text" id="parent-forgot-email" placeholder="you@example.com" />
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-parent-forgot-password">Send reset link</button>
+          <p id="parent-forgot-status" class="hint" style="margin-top:0.5rem"></p>
+        </div>
+        <div class="withdraw-box">
+          <p><strong>Authenticator app (3FA)</strong></p>
+          <p class="hint">Add Google Authenticator / Authy as a third factor for sensitive actions.</p>
+          <button type="button" class="btn btn-primary" id="btn-parent-totp-setup">Set up authenticator</button>
+          <div id="parent-totp-setup-box" class="hidden" style="margin-top:0.8rem">
+            <img id="parent-totp-qr" alt="TOTP QR" style="max-width:180px;display:block;margin:0.5rem 0" />
+            <p class="hint" id="parent-totp-secret"></p>
+            <div class="form-group">
+              <label>Enter code from app to confirm</label>
+              <input type="text" id="parent-totp-code" inputmode="numeric" placeholder="123456" />
+            </div>
+            <button type="button" class="btn btn-success" id="btn-parent-totp-confirm">Confirm & enable</button>
+          </div>
+          <p id="parent-totp-status" class="hint" style="margin-top:0.5rem"></p>
+        </div>
+        <div class="withdraw-box" style="margin-top:1.2rem">
+          <p><strong>User manual</strong></p>
+          <a class="btn btn-secondary" href="/7k-Kid-Parent-User-Manual.pdf" target="_blank" rel="noopener">Open Parent User Manual (PDF)</a>
+        </div>
+      </div>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+  <div id="screen-admin" class="screen">
+    <header class="app-header admin-header">
+      <div class="header-left">
+        <div class="logo-mini"><img src="/app-logo.png" alt="7k" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" /></div>
+        <span class="app-name">7k Kid – Admin</span>
+      </div>
+      <div class="header-right">
+        <button class="btn-logout-icon" id="btn-admin-logout" title="Logout / Bye" aria-label="Logout or Bye">
+          <img src="/logout-bye-btn.png" alt="Logout / Bye" class="logout-bye-img" />
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="dash-tabs">
+        <button class="dash-tab active" data-panel="users">All Users</button>
+        <button class="dash-tab" data-panel="admin-free-sub">Free Premium</button>
+        <button class="dash-tab" data-panel="all-acts">All Activities</button>
+        <button class="dash-tab" data-panel="activity-monitor">Traffic &amp; Security</button>
+        <button class="dash-tab" data-panel="admin-billing">Billing Settings</button>
+        <button class="dash-tab" data-panel="admin-add">Add Activity</button>
+        <button class="dash-tab" data-panel="admin-books">Library Books</button>
+        <button class="dash-tab" data-panel="admin-spelling">Spelling Lists</button>
+        <button class="dash-tab" data-panel="admin-videos">Learning Videos</button>
+        <button class="dash-tab" data-panel="admin-music-skills">Music &amp; Skills</button>
+        <button class="dash-tab" data-panel="admin-quiz-comp">Quiz Competition</button>
+                <button class="dash-tab" data-panel="progress">Progress Overview</button>
+        <button class="dash-tab" data-panel="backup-a">Backup</button>
+        <button class="dash-tab" data-panel="admin-account">Account</button>
+      </div>
+
+      <div id="panel-users" class="panel active">
+        <h2>Registered Users</h2>
+        <div id="admin-users-list"></div>
+      </div>
+
+      <div id="panel-all-acts" class="panel">
+        <h2>All Activities</h2>
+        <div id="admin-activities-list"></div>
+      </div>
+
+      <div id="panel-admin-add" class="panel">
+        <h2>Add New Activity (Global)</h2>
+        <form id="form-admin-add-activity">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="admin-act-category" required></select>
+          </div>
+          <div class="form-group">
+            <label>Activity Title</label>
+            <input type="text" id="admin-act-title" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="admin-act-desc" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Reward Amount (₦)</label>
+            <input type="number" id="admin-act-reward" min="1" value="50" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Add Activity</button>
+        </form>
+      </div>
+
+      <div id="panel-admin-books" class="panel">
+        <h2>Library Books</h2>
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Add story books or subject books (Maths, Science, Biology, etc.). Kids can open them and hear the voice read aloud.</p>
+        
+        <form id="form-add-book">
+          <div class="form-group">
+            <label>Subject / Category</label>
+            <select id="book-subject" required>
+              <option value="Story">Story / General</option>
+              <option value="Maths">Maths</option>
+              <option value="Science">Science</option>
+              <option value="Biology">Biology</option>
+              <option value="Geography">Geography</option>
+              <option value="History">History</option>
+              <option value="Astronomy">Astronomy</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Character">Character / Values</option>
+              <option value="English">English</option>
+              <option value="French">French</option>
+              <option value="Spanish">Spanish</option>
+              <option value="Igbo">Igbo</option>
+              <option value="Yoruba">Yoruba</option>
+              <option value="Hausa">Hausa</option>
+              <option value="Efik">Efik</option>
+              <option value="Chinese">Chinese</option>
+              <option value="Skill - Coding">Skill - Coding</option>
+              <option value="Skill - Cooking">Skill - Cooking</option>
+              <option value="Skill - Craft">Skill - Craft / Art</option>
+              <option value="Skill - Music">Skill - Music</option>
+              <option value="Skill - Farming">Skill - Farming</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="form-row">
+            <div class="form-group"><label>School Year</label><select id="book-year"><option value="KS1">Key Stage 1 (Ages 5–7)</option><option value="KS2">Key Stage 2 (Ages 8–11)</option><option value="KS3">Key Stage 3 (Ages 12–14)</option><option value="KS4">Key Stage 4 (Ages 15–16 · GCSE)</option></select></div>
+            <div class="form-group"><label>Grade Level</label><select id="book-grade"><option value="Foundation">Foundation</option><option value="Core" selected>Core</option><option value="Higher">Higher</option></select></div>
+          </div>
+          <label>Book Title</label>
+            <input type="text" id="book-title" required placeholder="e.g. Introduction to Fractions" />
+          </div>
+          <div class="form-group">
+            <label>Author</label>
+            <input type="text" id="book-author" placeholder="Author name" />
+          </div>
+          <div class="form-group">
+            <label>Book Content (the text that will be read aloud)</label>
+            <textarea id="book-content" rows="6" required placeholder="Paste or type the full lesson / story text here..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Book cover / main picture (optional)</label>
+            <input type="file" id="book-cover-input" accept="image/*,.gif,.webp,image/gif,image/webp" />
+          </div>
+          <div class="form-group">
+            <label>Slideshow pictures for reading (optional, multiple)</label>
+            <input type="file" id="book-images-input" accept="image/*,.gif,.webp,image/gif,image/webp" multiple />
+            <p class="hint">Add one or more images. While the book is read aloud, pictures change with each paragraph (in order). You can also paste image URLs below.</p>
+          </div>
+          <div class="form-group">
+            <label>Or image URLs (one per line, optional)</label>
+            <textarea id="book-image-urls" rows="2" placeholder="https://example.com/page1.jpg"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Upload PDF (optional)</label>
+            <input type="file" id="book-pdf-input" accept=".pdf,image/*,.gif,.webp" multiple />
+            <p class="hint">Pictures are stored in the browser for this device / backup.</p>
+          </div>
+          <div class="form-group">
+            <label>Comprehension questions (one per line: Question | Answer)</label>
+            <textarea id="book-questions" rows="3" placeholder="What is the main idea? | Kindness matters"></textarea>
+          </div>
+          <input type="hidden" id="book-edit-id" value="" />
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+            <button type="submit" class="btn btn-primary" id="btn-book-submit">Add Book to Library</button>
+            <button type="button" class="btn btn-secondary hidden" id="btn-book-cancel-edit">Cancel edit</button>
+          </div>
+          <p id="book-form-status" class="hint" style="margin-top:0.5rem"></p>
+        </form>
+
+        <h3 style="margin-top:1.8rem;margin-bottom:0.7rem">Add Practice Question (legacy subject drills)</h3>
+        <form id="form-add-question">
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="question-subject" required>
+              <option value="Maths">Maths</option>
+              <option value="Science">Science</option>
+              <option value="Biology">Biology</option>
+              <option value="Geography">Geography</option>
+              <option value="History">History</option>
+              <option value="Astronomy">Astronomy</option>
+              <option value="Computer Science">Computer Science</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Question</label>
+            <input type="text" id="question-text" required placeholder="e.g. What is 8 × 7?" />
+          </div>
+          <div class="form-group">
+            <label>Correct Answer</label>
+            <input type="text" id="question-answer" required placeholder="e.g. 56" />
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="question-drawing" /> Show drawing pad (recommended for Maths)
+            </label>
+          </div>
+          <button type="submit" class="btn btn-success">Add Question</button>
+        </form>
+
+        <h3 style="margin-top:1.5rem;margin-bottom:0.7rem">Current Books</h3>
+        <div id="admin-books-list" class="reports-list"></div>
+
+        
+        <div class="withdraw-box" style="margin-top:1.5rem">
+          <h3>Practice Exam Questions</h3>
+          <p class="hint">Add objective or subjective questions for exams (up to 50 per subject).</p>
+          <form id="form-add-exam-q">
+              <div class="form-row"><div class="form-group"><label>School Year</label><select id="examq-year"><option value="KS1">Key Stage 1 (Ages 5–7)</option><option value="KS2">Key Stage 2 (Ages 8–11)</option><option value="KS3">Key Stage 3 (Ages 12–14)</option><option value="KS4">Key Stage 4 (Ages 15–16 · GCSE)</option></select></div><div class="form-group"><label>Grade Level</label><select id="examq-grade"><option value="Foundation">Foundation</option><option value="Core" selected>Core</option><option value="Higher">Higher</option></select></div></div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="examq-subject" required placeholder="e.g. Maths" />
+            </div>
+            <div class="form-group">
+              <label>Type</label>
+              <select id="examq-type">
+                <option value="objective">Objective (MCQ)</option>
+                <option value="subjective">Subjective (written)</option>
+                <option value="oral">Oral (spoken)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Question</label>
+              <textarea id="examq-text" rows="2" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Options (MCQ, one per line) / Expected answer</label>
+              <textarea id="examq-options" rows="3" placeholder="A) 4&#10;B) 5&#10;C) 6"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Correct answer</label>
+              <input type="text" id="examq-answer" placeholder="B or full text" />
+            </div>
+            <button type="submit" class="btn btn-primary">Add Exam Question</button>
+          </form>
+          <div id="admin-exam-list" class="reports-list" style="margin-top:1rem"></div>
+
+          <div class="withdraw-box" style="margin-top:1.2rem;border-top:1px solid var(--border);padding-top:1rem">
+            <h3>Bulk upload / download Practice Exam bank</h3>
+            <p class="hint">Upload a single .txt file with ALL questions and answers (no individual entry). Download the current bank, edit offline, then reload — same workflow as Learning Videos and Quiz Competition.</p>
+            <div class="btn-row" style="flex-wrap:wrap;gap:0.5rem;margin-top:0.6rem">
+              <button type="button" class="btn btn-secondary" id="btn-download-exam-txt">Download exam bank (.txt)</button>
+              <button type="button" class="btn btn-secondary" id="btn-download-exam-ai">Download for AI update</button>
+              <label class="btn btn-primary" style="cursor:pointer;margin:0">
+                Upload / Reload from file
+                <input type="file" id="exam-file-input" accept=".txt,text/plain" style="display:none" />
+              </label>
+            </div>
+            <p id="exam-import-status" class="hint" style="margin-top:0.6rem" aria-live="polite"></p>
+            <details style="margin-top:0.8rem">
+              <summary class="hint" style="cursor:pointer">Text format (LEVEL / SUBJECT / TYPE / QUESTION / options / ANSWER)</summary>
+              <pre style="white-space:pre-wrap;font-size:0.85rem;background:var(--bg,#f6f8fa);padding:0.75rem;border-radius:8px;margin-top:0.5rem">LEVEL: KS2
+GRADE: Core
+SUBJECT: Mathematics
+TYPE: objective
+QUESTION: What is 12 × 8?
+A: 84
+B: 96
+C: 108
+D: 80
+ANSWER: B
+
+LEVEL: KS1
+SUBJECT: English
+TYPE: subjective
+QUESTION: Write two sentences about your favourite animal.
+ANSWER: (sample expected points)</pre>
+            </details>
+          </div>
+        </div>
+<h3 style="margin-top:1.5rem;margin-bottom:0.7rem">Current Practice Questions</h3>
+        <div id="admin-questions-list" class="reports-list"></div>
+      </div>
+
+      <div id="panel-admin-videos" class="panel">
+        <h2>Learning Videos (YouTube)</h2>
+        
+        <div class="withdraw-box" style="margin-bottom:1rem">
+          <h3>Landing-page Welcome Video</h3>
+          <p class="hint">Set the YouTube video shown on the app landing page. This is independent of the children’s learning-video list.</p>
+          <div class="form-group"><label>YouTube video URL</label><input type="url" id="welcome-video-url" placeholder="https://www.youtube.com/watch?v=..." /></div>
+          <button type="button" class="btn btn-primary" id="btn-save-welcome-video">Save Welcome Video</button>
+          <p id="welcome-video-status" class="hint" aria-live="polite"></p>
+        </div>
+
+        <p style="margin-bottom:1rem;color:var(--muted);font-weight:600">Upload a text file with YouTube links (one per line), or paste links below. Curated moral and academic content only. Maximum 20 learning videos; the landing-page welcome video is managed separately.</p>
+        
+        <div class="withdraw-box">
+          <div class="form-group">
+            <label>Upload .txt file of YouTube links (one per line)</label>
+            <input type="file" id="video-file-input" accept=".txt,text/plain" />
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-upload-video-file">Load / Reload Links from File</button>
+            <button class="btn btn-secondary" id="btn-download-video-links">Download Current Links (.txt)</button>
+            <button class="btn btn-secondary" id="btn-export-video-links-ai">Export for AI update</button>
+          </div>
+          <p class="hint" style="margin-top:0.5rem">Download the list, update links (or let AI update the file), then reload it here. One YouTube URL per line; optional title after a pipe: <code>url | Title</code></p>
+        </div>
+
+        <div class="withdraw-box" style="margin-top:1rem">
+          <div class="form-group">
+            <label>Or paste YouTube links (one per line)</label>
+            <textarea id="video-links-paste" rows="4" placeholder="https://www.youtube.com/watch?v=xxxxx&#10;https://youtu.be/yyyyy"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Optional titles (same order, one per line)</label>
+            <textarea id="video-titles-paste" rows="3" placeholder="How plants grow&#10;Introduction to fractions"></textarea>
+          </div>
+          <button class="btn btn-success" id="btn-add-video-links">Add Links</button>
+        </div>
+
+        <h3 style="margin-top:1.4rem;margin-bottom:0.7rem">Current Learning Videos</h3>
+        <div id="admin-videos-list" class="reports-list"></div>
+      </div>
+
+      <!-- ========== QUIZ COMPETITION (Admin) ========== -->
+      
+      <div id="panel-admin-music-skills" class="panel">
+        <h2>Music &amp; Skill Training (bulk text)</h2>
+        <p class="hint">Update Music and Skill Training catalogues the same way as Learning Videos: download the .txt, edit offline, upload/reload. Format: one entry per line — <code>url | KS | category | title</code></p>
+
+        <div class="withdraw-box" style="margin-top:1rem">
+          <h3>Music catalogue</h3>
+          <div class="btn-row" style="flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
+            <button type="button" class="btn btn-secondary" id="btn-download-music-txt">Download music (.txt)</button>
+            <label class="btn btn-primary" style="cursor:pointer;margin:0">
+              Upload / Reload music
+              <input type="file" id="music-file-input" accept=".txt,text/plain" style="display:none" />
+            </label>
+          </div>
+          <p id="music-import-status" class="hint" style="margin-top:0.5rem" aria-live="polite"></p>
+          <div id="admin-music-list" class="reports-list" style="margin-top:0.8rem"></div>
+        </div>
+
+        <div class="withdraw-box" style="margin-top:1.2rem">
+          <h3>Skill Training catalogue</h3>
+          <div class="btn-row" style="flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
+            <button type="button" class="btn btn-secondary" id="btn-download-skills-txt">Download skills (.txt)</button>
+            <label class="btn btn-primary" style="cursor:pointer;margin:0">
+              Upload / Reload skills
+              <input type="file" id="skills-file-input" accept=".txt,text/plain" style="display:none" />
+            </label>
+          </div>
+          <p id="skills-import-status" class="hint" style="margin-top:0.5rem" aria-live="polite"></p>
+          <div id="admin-skills-list" class="reports-list" style="margin-top:0.8rem"></div>
+        </div>
+      </div>
+
+<div id="panel-admin-quiz-comp" class="panel">
+        <h2>Quiz Competition Questions</h2>
+        <p class="hint">Objective questions only (A B C D). These power the live online Quiz Arena for kids. Separate from Practice Exams.</p>
+
+        <div class="withdraw-box">
+          <h3>Match Settings (defaults for new matches)</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Seconds per question (20–60)</label>
+              <input type="number" id="comp-default-time" min="20" max="60" value="30" />
+            </div>
+            <div class="form-group">
+              <label>Questions per match (10–20)</label>
+              <input type="number" id="comp-default-count" min="10" max="20" value="10" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-save-comp-settings">Save Match Defaults</button>
+          <p id="comp-settings-status" class="hint" aria-live="polite"></p>
+        </div>
+
+        <div class="withdraw-box" style="margin-top:1.2rem">
+          <h3>Refresh question bank with AI</h3>
+          <p class="hint">Download the current bank as a text file → give it to an AI agent to replace items with fresh questions from current exam bodies (Cambridge, KS, US, Canada, China, France, Germany, Japan, South Africa, etc.) → upload the file back. The app <strong>replaces</strong> the whole competition bank so old questions are not reused.</p>
+          <div class="btn-row" style="flex-wrap:wrap;gap:0.5rem;margin-top:0.6rem">
+            <button type="button" class="btn btn-secondary" id="btn-download-comp-txt">Download quiz bank (.txt)</button>
+            <button type="button" class="btn btn-secondary" id="btn-download-comp-ai">Download for AI update</button>
+            <label class="btn btn-primary" style="cursor:pointer;margin:0">
+              Upload / Reload from file
+              <input type="file" id="comp-file-input" accept=".txt,text/plain" style="display:none" />
+            </label>
+          </div>
+          <p id="comp-import-status" class="hint" style="margin-top:0.6rem" aria-live="polite"></p>
+          <details style="margin-top:0.8rem">
+            <summary class="hint" style="cursor:pointer">Text format (for AI)</summary>
+            <pre style="white-space:pre-wrap;font-size:0.85rem;background:var(--bg,#f6f8fa);padding:0.75rem;border-radius:8px;margin-top:0.5rem"># One question per block. Fields required as shown.
+LEVEL: KS2
+SUBJECT: Maths
+QUESTION: What is 12 × 8?
+A: 84
+B: 96
+C: 108
+D: 80
+ANSWER: B
+
+LEVEL: KS3
+SUBJECT: Science
+QUESTION: ...
+A: ...
+B: ...
+C: ...
+D: ...
+ANSWER: C</pre>
+          </details>
+        </div>
+
+        <div class="withdraw-box" style="margin-top:1.2rem">
+          <h3>Add Competition Question</h3>
+          <form id="form-add-comp-q">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Key Stage / Level</label>
+                <select id="compq-level" required>
+                  <option value="KS1">Key Stage 1 (Ages 5–7)</option>
+                  <option value="KS2" selected>Key Stage 2 (Ages 8–11)</option>
+                  <option value="KS3">Key Stage 3 (Ages 12–14)</option>
+                  <option value="KS4">Key Stage 4 (Ages 15–16)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Grade Band</label>
+                <select id="compq-grade">
+                  <option value="Foundation">Foundation</option>
+                  <option value="Core" selected>Core</option>
+                  <option value="Higher">Higher</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select id="compq-subject" required>
+                <option value="Maths">Maths</option>
+                <option value="Science">Science</option>
+                <option value="Biology">Biology</option>
+                <option value="Geography">Geography</option>
+                <option value="History">History</option>
+                <option value="English">English</option>
+                <option value="Character / Values">Character / Values</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="French">French</option>
+                <option value="Spanish">Spanish</option>
+                <option value="Igbo">Igbo</option>
+                <option value="Yoruba">Yoruba</option>
+                <option value="Hausa">Hausa</option>
+                <option value="Efik">Efik</option>
+                <option value="Chinese">Chinese</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Question text</label>
+              <textarea id="compq-text" rows="2" required placeholder="What is 7 × 8?"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Option A</label>
+              <input type="text" id="compq-a" required placeholder="48" />
+            </div>
+            <div class="form-group">
+              <label>Option B</label>
+              <input type="text" id="compq-b" required placeholder="56" />
+            </div>
+            <div class="form-group">
+              <label>Option C</label>
+              <input type="text" id="compq-c" required placeholder="64" />
+            </div>
+            <div class="form-group">
+              <label>Option D</label>
+              <input type="text" id="compq-d" required placeholder="72" />
+            </div>
+            <div class="form-group">
+              <label>Correct answer</label>
+              <select id="compq-correct" required>
+                <option value="A">A</option>
+                <option value="B" selected>B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Competition Question</button>
+          </form>
+        </div>
+
+        <h3 style="margin-top:1.4rem;margin-bottom:0.7rem">Competition Question Bank (<span id="comp-q-count">0</span>)</h3>
+        <div id="admin-comp-q-list" class="reports-list"></div>
+      </div>
+
+      <div id="panel-admin-resources" class="panel">
+        <h2>Global Learning Resources</h2>
+        <p class="hint">Resources published here are shared with every signed-in family. Upload PDFs/images or publish YouTube learning and welcome videos.</p>
+        <form id="form-global-resource" class="withdraw-box" style="margin-top:1rem">
+          <div class="form-group"><label>Resource title</label><input id="global-resource-title" required maxlength="160" placeholder="e.g. Basic Mathematics – Fractions" /></div>
+          <div class="form-group"><label>Resource type</label><select id="global-resource-type"><option value="book">Book / PDF</option><option value="document">Document</option><option value="image">Image</option><option value="video">Learning video (YouTube)</option><option value="exam">Exam resource</option><option value="welcome">Welcome video (YouTube)</option></select></div>
+          <div class="form-row">
+            <div class="form-group"><label>Key Stage</label>
+              <select id="global-resource-ks">
+                <option value="">All stages</option>
+                <option value="KS1">Key Stage 1 (Ages 5–7)</option>
+                <option value="KS2">Key Stage 2 (Ages 8–11)</option>
+                <option value="KS3">Key Stage 3 (Ages 12–14)</option>
+                <option value="KS4">Key Stage 4 (Ages 15–16 · GCSE)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Level</label>
+              <select id="global-resource-grade">
+                <option value="Foundation">Foundation</option>
+                <option value="Core" selected>Core</option>
+                <option value="Higher">Higher</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Description</label><textarea id="global-resource-description" rows="2" placeholder="Short description for parents and children"></textarea></div>
+          <div class="form-group"><label>YouTube URL (for video types)</label><input id="global-resource-url" type="url" placeholder="https://www.youtube.com/watch?v=..." /></div>
+          <div class="form-group"><label>PDF or image file (up to 25 MB)</label><input id="global-resource-file" type="file" accept=".pdf,image/*,.gif,.webp" /></div>
+          <button class="btn btn-primary" type="submit">Publish Globally</button><p id="global-resource-status" class="hint" aria-live="polite"></p>
+        </form>
+        <h3 style="margin-top:1.5rem">Published resources</h3><div id="global-resource-list" class="reports-list"></div>
+      </div>
+
+      <div id="panel-progress" class="panel">
+        <h2>Family Dashboard & Statistics</h2>
+        <p class="hint">Usage, linked kids, and open family requests to admin.</p>
+        <div id="admin-family-stats" class="reports-list" style="margin-bottom:1rem"></div>
+        <div id="admin-progress-list"></div>
+      </div>
+
+      <div id="panel-backup-a" class="panel">
+        <h2>Backup & Cloud Sync</h2>
+
+        <div class="withdraw-box">
+          <p><strong>1. Local File Backup</strong></p>
+          <p style="font-size:0.9rem;margin-top:0.3rem">Download or restore a file saved on this device.</p>
+          <div class="btn-row" style="margin-top:0.8rem">
+            <button class="btn btn-primary" id="btn-export-admin">Download File</button>
+            <button class="btn btn-secondary" id="btn-import-admin-trigger">Restore File</button>
+          </div>
+          <input type="file" id="import-file-admin" accept=".json,application/json" style="display:none" />
+        </div>
+
+        <div class="withdraw-box" style="margin-top:1.2rem;background:linear-gradient(180deg,#F0FDF4,#DCFCE7);border-color:#86EFAC;">
+          <p><strong>2. Cloud Sync (across devices)</strong></p>
+          <p style="font-size:0.9rem;margin-top:0.3rem">Create or enter a <strong>Family Code</strong> so every phone can share the same data.</p>
+          
+          <div class="form-group" style="margin-top:0.9rem">
+            <label>Family Sync Code</label>
+            <input type="text" id="family-code-admin" placeholder="e.g. FAMILY-7K-ABC123" style="text-transform:uppercase" />
+          </div>
+          
+          <div class="btn-row">
+            <button class="btn btn-success" id="btn-cloud-upload-admin">Upload to Cloud</button>
+            <button class="btn btn-primary" id="btn-cloud-download-admin">Download from Cloud</button>
+          </div>
+          <p id="cloud-status-admin" class="hint" style="margin-top:0.8rem"></p>
+        </div>
+
+        <p class="hint" style="margin-top:1rem">Tip: Use the same Family Code on every phone in the house.</p>
+      </div>
+    
+      <div id="panel-admin-account" class="panel">
+        <h2>Admin Account</h2>
+
+        <div class="withdraw-box" style="margin-bottom:1.2rem;background:linear-gradient(180deg,#F0FDF4,#DCFCE7);border-color:#86EFAC;">
+          <p><strong>Support / Payment Account Details</strong></p>
+          <p class="hint" style="margin-top:0.3rem">Shown to users on the Support page when they want to fund the app.</p>
+          <div class="form-group" style="margin-top:0.8rem">
+            <label>Bank name</label>
+            <input type="text" id="support-bank" placeholder="e.g. First Bank of Nigeria" />
+          </div>
+          <div class="form-group">
+            <label>Account name</label>
+            <input type="text" id="support-account-name" placeholder="e.g. 7k Kid Project" />
+          </div>
+          <div class="form-group">
+            <label>Account number</label>
+            <input type="text" id="support-account-number" placeholder="e.g. 0123456789" />
+          </div>
+          <div class="form-group">
+            <label>Mobile money / other</label>
+            <input type="text" id="support-mobile" placeholder="e.g. +234 800 000 0000" />
+          </div>
+          <div class="form-group">
+            <label>Extra note for supporters</label>
+            <textarea id="support-extra-note" rows="2" placeholder="Optional message"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-save-support-details">Save Support Details</button>
+          <p id="support-details-status" class="hint" style="margin-top:0.5rem"></p>
+        </div>
+
+        <div class="withdraw-box">
+          <p><strong>Change Password</strong></p>
+          <p style="font-size:0.9rem;margin-top:0.3rem">After your first login, change the default password and keep it private.</p>
+          <div class="form-group" style="margin-top:0.9rem">
+            <label>Current Password</label>
+            <input type="password" id="admin-current-password" placeholder="Current password" autocomplete="current-password" />
+          </div>
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="admin-new-password" placeholder="New password (min 12 chars, mixed)" minlength="12" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label>Confirm New Password</label>
+            <input type="password" id="admin-new-password2" placeholder="Repeat new password" minlength="4" autocomplete="new-password" />
+          </div>
+          <button class="btn btn-primary" id="btn-admin-change-password">Update Password</button>
+          <p id="admin-password-status" class="hint" style="margin-top:0.8rem"></p>
+        </div>
+      </div>
+
+    
+      <div id="panel-activity-monitor" class="panel">
+        <h2>Traffic &amp; Security Monitoring</h2>
+        <p class="hint">All authentication attempts, successful/failed actions, IPs, countries and device details for security management (including suspected abuse).</p>
+        <div class="form-row" style="gap:0.5rem;margin:0.8rem 0;flex-wrap:wrap">
+          <input type="search" id="admin-log-q" placeholder="Search action, name, IP, country…" style="flex:1;min-width:180px" />
+          <button type="button" class="btn btn-secondary" id="btn-admin-refresh-logs">Refresh</button>
+        </div>
+        <div id="admin-activity-logs" class="list-box" style="max-height:60vh;overflow:auto;font-size:0.9rem"></div>
+      </div>
+
+      <div id="panel-admin-billing" class="panel">
+        <h2>Premium Billing Settings</h2>
+        <p class="hint">Default is $50 per kid per annum. Change the amount below (stored in app settings; Paystack uses subunit values, e.g. 5000 = $50.00).</p>
+        <div class="form-group">
+          <label>Amount (subunit / cents or kobo)</label>
+          <input type="number" id="admin-premium-amount" min="100" step="1" placeholder="5000" />
+        </div>
+        <div class="form-group">
+          <label>Currency</label>
+          <select id="admin-premium-currency">
+            <option value="USD">USD</option>
+            <option value="NGN">NGN</option>
+          </select>
+        </div>
+        <p class="hint" id="admin-premium-preview">Preview: $50/year per kid</p>
+        <button type="button" class="btn btn-primary" id="btn-admin-save-billing">Save billing settings</button>
+        <p id="admin-billing-status" class="hint" style="margin-top:0.5rem"></p>
+        <p class="hint" style="margin-top:1rem">Trial length is <strong>24 hours</strong> for kids without a subscribed parent/guardian link. After expiry they see a message asking them to tell parent/guardian to subscribe or link the account.</p>
+      </div>
+
+    
+      
+      <div id="panel-admin-spelling" class="panel">
+        <h2>🔤 Spelling word lists</h2>
+        <p class="hint">Upload a text file (or paste) so kids can practise by Key Stage (KS1–KS4), same as exams. One word per line:</p>
+        <pre style="background:#f8fafc;padding:0.6rem;border-radius:8px;font-size:0.85rem;overflow:auto"># grade|word|meaning
+1|cat|a small furry pet
+1|dog|an animal that barks
+2|apple|a round fruit
+3|because|for the reason that</pre>
+        <div class="form-group">
+          <label>Upload .txt file</label>
+          <input type="file" id="admin-spelling-file" accept=".txt,text/plain" />
+        </div>
+        <div class="form-group">
+          <label>Or paste text</label>
+          <textarea id="admin-spelling-text" rows="8" placeholder="KS1|cat|a small furry pet  (30 words per KS1–KS4 recommended)"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Mode</label>
+          <select id="admin-spelling-mode">
+            <option value="replace">Replace all words</option>
+            <option value="append">Append to existing</option>
+          </select>
+        </div>
+        <a class="btn btn-secondary" href="/7k-spelling-words-30-per-level.txt" download="7k-spelling-words-30-per-level.txt" style="margin-left:0.4rem">⬇ Download 30-words-per-level .txt</a>
+        <button type="button" class="btn btn-primary" id="btn-admin-spelling-upload">Upload spelling list</button>
+        <p id="admin-spelling-status" class="hint" style="margin-top:0.5rem"></p>
+        <div style="margin-top:1rem">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-admin-spelling-refresh">Refresh uploaded lists</button>
+          <div id="admin-spelling-list" class="reports-list" style="margin-top:0.75rem"></div>
+        </div>
+      </div>
+
+      <div id="panel-admin-free-sub" class="panel">
+        <h2>Grant free Premium</h2>
+        <p class="hint">Select a registered kid by name. Their unique code is used internally (not shown). No Paystack charge.</p>
+        <div class="form-group">
+          <label>Select kid</label>
+          <select id="admin-free-kid-select">
+            <option value="">— Loading kids… —</option>
+          </select>
+          <button type="button" class="btn btn-secondary" id="btn-admin-refresh-kids" style="margin-top:0.4rem;">Refresh list</button>
+        </div>
+        <div class="form-group">
+          <label>Or type username / code (optional fallback)</label>
+          <input type="text" id="admin-free-kid" placeholder="username or KID- code" />
+        </div>
+        <div class="form-group">
+          <label>Months (1–36)</label>
+          <input type="number" id="admin-free-months" min="1" max="36" value="12" />
+        </div>
+        <div class="form-group">
+          <label>Note (optional)</label>
+          <input type="text" id="admin-free-note" placeholder="Promotional / support" />
+        </div>
+        <button type="button" class="btn btn-success" id="btn-admin-grant-free">Grant free subscription</button>
+        <p id="admin-free-status" class="hint" style="margin-top:0.5rem"></p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== MODAL: Report Activity ===== -->
+  <div id="modal-report" class="modal hidden">
+    <div class="modal-content">
+      <h3>Report Activity Completed</h3>
+      <p id="modal-act-title" class="modal-sub"></p>
+      <div class="form-group">
+        <label>What did you do? (evidence / note)</label>
+        <textarea id="report-note" rows="3" placeholder="Describe what you did or attach evidence description..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-cancel-report">Cancel</button>
+        <button class="btn btn-success" id="btn-submit-report">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Suggest Activity ===== -->
+  <div id="modal-suggest" class="modal hidden">
+    <div class="modal-content">
+      <h3>Suggest a New Activity</h3>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="suggest-category"></select>
+      </div>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="suggest-title" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="suggest-desc" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Note for parent (optional)</label>
+        <input type="text" id="suggest-note" placeholder="Why this activity matters" />
+        <input type="hidden" id="suggest-reward" value="0" />
+        <p class="hint">Parents set the reward amount when they approve or create activities.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-cancel-suggest">Cancel</button>
+        <button class="btn btn-primary" id="btn-submit-suggest">Submit Suggestion</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Global book reader (works from Library and Languages) -->
+  <div id="global-book-reader" class="modal hidden">
+    <div class="modal-content book-reader-modal">
+      <div class="panel-header">
+        <h3 id="g-reader-title">Book</h3>
+        <button class="btn btn-sm btn-secondary" id="btn-close-g-reader">✕ Close</button>
+      </div>
+      <div class="book-reader-scroll-body">
+        <div class="book-slideshow book-slideshow-large" id="g-book-slideshow">
+          <img id="g-book-slide-img" alt="Book illustration" class="book-slide-img book-slide-img-large hidden" />
+          <p id="g-book-slide-caption" class="hint"></p>
+        </div>
+        <div id="g-reading-progress-bar-wrap" class="reading-progress-wrap">
+          <div class="reading-progress-label"><span id="g-reading-progress-text">Progress: 0%</span> <span id="g-reading-bookmark-text"></span></div>
+          <div class="reading-progress-track"><div id="g-reading-progress-fill" class="reading-progress-fill"></div></div>
+        </div>
+        <div id="g-reader-content" class="reader-box reader-box-tall"></div>
+        <div class="btn-row sticky-reader-actions" style="margin-top:1rem">
+          <button class="btn btn-success" id="btn-g-read-aloud">🔊 Read Aloud</button>
+          <button class="btn btn-secondary" id="btn-g-pause-reading">⏸ Pause</button>
+          <button class="btn btn-secondary" id="btn-g-stop-reading">⏹ Stop</button>
+          <button class="btn btn-primary" id="btn-g-continue-reading">▶ Continue</button>
+          <button class="btn btn-primary" id="btn-g-book-quiz">Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent emergency alarm modal -->
+  <div id="emergency-alarm-modal" class="modal hidden" role="alertdialog" aria-modal="true">
+    <div class="modal-content emergency-alarm-card">
+      <div class="emergency-pulse">🆘</div>
+      <h2 id="emergency-alarm-title">Child needs help</h2>
+      <p id="emergency-alarm-body" class="hint"></p>
+      <p id="emergency-alarm-location"></p>
+      <div class="btn-row" style="margin-top:1rem;justify-content:center;flex-wrap:wrap;gap:0.5rem">
+        <a id="emergency-alarm-maps" class="btn btn-primary" href="#" target="_blank" rel="noopener">Open location on Maps</a>
+        <button type="button" class="btn btn-success" id="btn-emergency-ack">I got it – stop alarm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <!-- Socket.io client from CDN (works even if server static path differs); connects to same origin /quiz-socket -->
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script>
+  <script src="countries-cities.js?v=3"></script>
+  <script src="app.js?v=26-cpu-dict-only"></script>
+  <script>
+    // Register Service Worker so the app works offline and can be installed
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js?v=16')
+          .then((reg) => console.log('7k Kid ready offline', reg.scope))
+          .catch((err) => console.log('SW registration failed', err));
+      });
+    }
+  </script>
+
+  <!-- Premium paywall: polite, dismissible; does not block sign-in or account recovery -->
+  <div id="paywall-modal" style="display:none;z-index:2147483000;background:rgba(15,23,42,0.55);position:fixed;inset:0;align-items:center;justify-content:center;padding:1.25rem;pointer-events:auto;">
+    <div class="card" style="max-width:440px;width:100%;background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 25px 50px rgba(0,0,0,0.35);color:#0f172a;position:relative;">
+      <button type="button" id="btn-paywall-dismiss" aria-label="Close" style="position:absolute;top:0.75rem;right:0.85rem;border:0;background:transparent;font-size:1.25rem;cursor:pointer;color:#64748b;">×</button>
+      <h2 style="margin:0 0 0.5rem;font-size:1.2rem;" id="paywall-title">Your free trial has ended</h2>
+      <p id="paywall-message" style="color:#475569;font-size:0.95rem;line-height:1.5;margin:0 0 1rem;">
+        Thanks for trying 7k Kid. Learning activities and rewards need a premium plan after the 24-hour free trial. If you already subscribe, please sign in again so we can unlock access.
+        You can still sign in as a parent, recover your account, and manage family settings.
+        Subscribe for as low as <strong id="paywall-price">$50/year per kid</strong> for full access for 12 calendar months from the month of payment.
+      </p>
+      <div class="form-group" style="margin-bottom:0.75rem;">
+        <label for="paywall-email" style="font-size:0.85rem;">Parent email for receipt</label>
+        <input type="email" id="paywall-email" placeholder="parent@email.com" style="width:100%;padding:0.65rem;border:1px solid #cbd5e1;border-radius:8px;" />
+      </div>
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label for="paywall-kid" style="font-size:0.85rem;">Kid seat (optional)</label>
+        <select id="paywall-kid" style="width:100%;padding:0.65rem;border:1px solid #cbd5e1;border-radius:8px;">
+          <option value="">Family / first seat</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-paywall-subscribe" style="width:100%;margin-bottom:0.5rem;">Subscribe with Paystack</button>
+      <button type="button" class="btn btn-secondary" id="btn-paywall-signin" style="width:100%;margin-bottom:0.5rem;">Parent sign in (always available)</button>
+      <button type="button" class="btn btn-sm btn-secondary" id="btn-paywall-continue" style="width:100%;margin-bottom:0.25rem;">Continue without premium</button>
+      <p id="paywall-status" class="hint" style="margin-top:0.6rem;font-size:0.85rem;color:#64748b;"></p>
+      <p style="margin-top:0.75rem;font-size:0.75rem;color:#94a3b8;">Parents only. Sign-in, password reset, and account recovery are never blocked by the trial.</p>
+    </div>
+  </div>
+
+
+  <!-- Login Account Security modal (visible from Login page) -->
+  <div id="login-security-modal" style="display:none;position:fixed;inset:0;z-index:2147483646;background:rgba(15,23,42,0.55);align-items:center;justify-content:center;padding:1rem;">
+    <div style="background:#fff;border-radius:16px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:1.25rem 1.35rem;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25)">
+      <button type="button" id="btn-close-login-security" aria-label="Close" style="position:absolute;top:0.6rem;right:0.75rem;border:0;background:transparent;font-size:1.35rem;cursor:pointer;color:#64748b">×</button>
+      <h2 style="margin:0 0 0.35rem;font-size:1.25rem">Account Security</h2>
+      <p class="hint" style="margin:0 0 1rem">Change password, set up authenticator, or reset password — same tools as in the parent Security panel.</p>
+
+      <div class="withdraw-box" style="margin-bottom:1rem;padding:0.85rem;border:1px solid #e2e8f0;border-radius:12px">
+        <p style="margin:0 0 0.5rem"><strong>Change password</strong></p>
+        <div class="form-group"><label>Username or email</label><input type="text" id="ls-username" placeholder="Email or username" /></div>
+        <div class="form-group"><label>I am a</label>
+          <select id="ls-role"><option value="parent">Parent</option><option value="kid">Kid</option></select>
+        </div>
+        <div class="form-group"><label>Current password</label><input type="password" id="ls-current" autocomplete="current-password" /></div>
+        <div class="form-group"><label>New password (min 8 chars)</label><input type="password" id="ls-new" autocomplete="new-password" /></div>
+        <div class="form-group"><label>Confirm new password</label><input type="password" id="ls-new2" autocomplete="new-password" /></div>
+        <button type="button" class="btn btn-primary" id="btn-ls-change-password">Update password</button>
+        <p id="ls-pw-status" class="hint" style="margin-top:0.45rem"></p>
+      </div>
+
+      <div class="withdraw-box" style="margin-bottom:1rem;padding:0.85rem;border:1px solid #e2e8f0;border-radius:12px">
+        <p style="margin:0 0 0.5rem"><strong>Authenticator (3FA)</strong></p>
+        <p class="hint">Google Authenticator / Authy for sensitive parent actions.</p>
+        <div class="form-group"><label>Parent username or email</label><input type="text" id="ls-totp-user" /></div>
+        <div class="form-group"><label>Parent password</label><input type="password" id="ls-totp-pass" /></div>
+        <button type="button" class="btn btn-primary" id="btn-ls-totp-setup">Set up authenticator</button>
+        <div id="ls-totp-box" class="hidden" style="margin-top:0.6rem">
+          <img id="ls-totp-qr" alt="QR" style="max-width:160px;display:block;margin:0.4rem 0" />
+          <p class="hint" id="ls-totp-secret"></p>
+          <div class="form-group"><label>Code from app</label><input type="text" id="ls-totp-code" inputmode="numeric" placeholder="123456" /></div>
+          <button type="button" class="btn btn-success" id="btn-ls-totp-confirm">Confirm &amp; enable</button>
+        </div>
+        <p id="ls-totp-status" class="hint" style="margin-top:0.45rem"></p>
+      </div>
+
+      <div class="withdraw-box" style="padding:0.85rem;border:1px solid #e2e8f0;border-radius:12px">
+        <p style="margin:0 0 0.5rem"><strong>Forgot password?</strong></p>
+        <div class="form-group"><label>Email or username</label><input type="text" id="ls-forgot" placeholder="you@example.com" /></div>
+        <button type="button" class="btn btn-secondary" id="btn-ls-forgot">Send reset link</button>
+        <p id="ls-forgot-status" class="hint" style="margin-top:0.45rem"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Persistent email verification code dialog (does not expire when switching apps) -->
+  <div id="modal-email-verify" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="email-verify-title">
+    <div class="modal-content" style="max-width:400px">
+      <h3 id="email-verify-title">Enter verification code</h3>
+      <p class="hint" id="email-verify-hint">A 6-digit code was sent to your email. You can leave this screen to open your email — this box will stay open.</p>
+      <div class="form-group">
+        <label for="email-verify-code">6-digit code</label>
+        <input type="text" id="email-verify-code" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="one-time-code" placeholder="123456" style="font-size:1.35rem;letter-spacing:0.2em;text-align:center;font-weight:700" />
+      </div>
+      <p id="email-verify-status" class="hint" style="min-height:1.2em"></p>
+      <div class="btn-row" style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" id="btn-email-verify-submit">Confirm registration</button>
+        <button type="button" class="btn btn-secondary" id="btn-email-verify-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Centralised feedback / confirm dialogs (mature panel) -->
+  <div id="modal-app-feedback" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="app-feedback-title">
+    <div class="modal-content app-feedback-panel" id="app-feedback-panel">
+      <div class="app-feedback-icon" id="app-feedback-icon" aria-hidden="true">💬</div>
+      <h3 id="app-feedback-title">Notice</h3>
+      <p class="app-feedback-message" id="app-feedback-message"></p>
+      <div class="app-feedback-actions" id="app-feedback-actions">
+        <button type="button" class="btn btn-primary" id="btn-app-feedback-ok">OK</button>
+        <button type="button" class="btn btn-secondary hidden" id="btn-app-feedback-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/spelling-competition-fix.js"></script>
+  <script src="/js/duo-session-hud.js"></script>
+</body>
+</html>

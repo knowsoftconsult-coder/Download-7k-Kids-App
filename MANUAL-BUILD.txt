@@ -1,0 +1,12 @@
+If BUILD-EXE.bat exits too fast, run these ONE LINE AT A TIME in CMD:
+
+  cd C:\7k-kids-standalone
+  node -v
+  npm -v
+  npm install
+  dir node_modules\electron\dist\electron.exe
+  npx electron --version
+  npx electron-builder --win nsis
+  dir dist
+
+The Setup .exe only appears AFTER the electron-builder line succeeds.

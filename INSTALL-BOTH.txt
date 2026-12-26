@@ -1,0 +1,17 @@
+Two installers, two names — neither removes the other
+======================================================
+
+User
+  Installed name:  7k Kid 1.0.0
+  Shortcut:        7k Kid
+  Setup file:      7k-Kid-1.0.0-Setup.exe
+  App id:          com.sevenk.kid.standalone
+
+Admin
+  Installed name:  7k Kid Admin 1.0.0
+  Shortcut:        7k Kid Admin
+  Setup file:      7k-Kid-Admin-1.0.0-Setup.exe
+  App id:          com.sevenk.kid.admin
+
+Build user:   npx electron-builder --win nsis
+Build admin:  BUILD-ADMIN.bat

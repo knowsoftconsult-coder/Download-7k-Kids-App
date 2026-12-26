@@ -1,0 +1,19 @@
+FIX for: spawn ... 7k Kid Standalone.exe ENOENT
+
+The installed app tried to launch a second copy of itself (broken).
+Code is fixed: server now starts inside the same process.
+
+REBUILD AND REINSTALL:
+1. Open NEW CMD
+2.  cd C:\7k-kids-standalone
+3. Copy the fixed files into this folder (main.js, server\local-api.js, package.json)
+   OR unzip the new 7k-kids-standalone.zip over the old folder
+4.  npm install
+5.  npx electron-builder --win nsis
+6. Uninstall the old "7k Kid Standalone" from Windows Settings → Apps
+7. Run the NEW Setup .exe from dist\
+8. Open 7k Kid from Desktop
+
+If you use Inno Setup:
+  npx electron-builder --win dir
+  then recompile installer\7k-kid-standalone.iss

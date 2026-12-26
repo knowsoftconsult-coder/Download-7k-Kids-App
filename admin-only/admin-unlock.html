@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>7k Kid — Admin unlock (do not give to users)</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:2rem; }
+    .card { max-width:520px; margin:0 auto; background:#fff; color:#0f172a; border-radius:16px; padding:1.4rem; }
+    input, button { width:100%; padding:.6rem; margin:.35rem 0; border-radius:8px; border:1px solid #cbd5e1; font-size:1rem; }
+    button { background:#15803d; color:#fff; border:0; font-weight:700; cursor:pointer; }
+    code { background:#f1f5f9; padding:.2rem .4rem; border-radius:6px; }
+    .warn { background:#fef3c7; padding:.6rem; border-radius:8px; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Admin only — unlock code</h2>
+    <p class="warn">Do not ship this file to families. Use it on your own PC to check a payment.</p>
+    <p>Enter the <strong>device number</strong> from the user’s lock panel and the <strong>Paystack reference</strong> they send on WhatsApp. This produces the same internal code the user app creates when they click “I have paid”.</p>
+    <label>Device / machine number</label>
+    <input id="dev" placeholder="7K-A1B2C3-XY12" />
+    <label>Payment reference</label>
+    <input id="ref" placeholder="Paystack reference" />
+    <button type="button" id="go">Generate code</button>
+    <p>Code: <code id="out">—</code></p>
+    <p class="hint">WhatsApp group: <a href="https://chat.whatsapp.com/LSUlMYFUt5198PHf0wEhcQ" target="_blank" rel="noopener">open admin chat</a></p>
+  </div>
+  <script>
+    function mix(device, reference) {
+      var s = '7K-PAY-2026|' + String(device).trim().toUpperCase() + '|' + String(reference).trim().toUpperCase();
+      var h = 0;
+      for (var i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i) | 0;
+      return 'OK-' + Math.abs(h).toString(36).toUpperCase().slice(0, 10);
+    }
+    document.getElementById('go').onclick = function () {
+      var d = document.getElementById('dev').value;
+      var r = document.getElementById('ref').value;
+      if (!d || !r) { document.getElementById('out').textContent = 'Enter both fields'; return; }
+      document.getElementById('out').textContent = mix(d, r);
+    };
+  </script>
+</body>
+</html>

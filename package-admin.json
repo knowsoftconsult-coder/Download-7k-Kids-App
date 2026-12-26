@@ -1,0 +1,36 @@
+{
+  "appId": "com.sevenk.kid.admin",
+  "productName": "7k Kid Admin",
+  "directories": {
+    "output": "dist-admin"
+  },
+  "files": [
+    "main.js",
+    "package.json",
+    "ADMIN-BUILD.flag",
+    "server/**/*",
+    "public/**/*",
+    "data/**/*"
+  ],
+  "win": {
+    "target": [
+      "nsis"
+    ],
+    "icon": "public/icon-512.png"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "7k Kid Admin",
+    "uninstallDisplayName": "7k Kid Admin 1.0.0",
+    "artifactName": "7k-Kid-Admin-1.0.0-Setup.exe",
+    "guid": "a7c3e1b2-4d5f-4a8e-9b01-7kadmin0001"
+  },
+  "asar": true,
+  "asarUnpack": [
+    "server/**/*",
+    "public/**/*"
+  ]
+}

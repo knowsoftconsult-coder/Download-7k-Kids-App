@@ -1,0 +1,945 @@
+/**
+ * 7k Kid Standalone – local API (no Railway / no GitHub)
+ * Runs on the kid (or parent) laptop and serves the LAN.
+ */
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const dgram = require('dgram');
+const crypto = require('crypto');
+const { Server } = require('socket.io');
+const deviceStore = require('./device-store');
+
+// Packaged Electron: prefer resources; DB always in userData (writable)
+const ROOT = process.env.SEVENK_ROOT
+  ? process.env.SEVENK_ROOT
+  : path.join(__dirname, '..');
+const PUBLIC = fs.existsSync(path.join(ROOT, 'public'))
+  ? path.join(ROOT, 'public')
+  : path.join(__dirname, '..', 'public');
+const DATA_DIR = process.env.SEVENK_USER_DATA
+  ? path.join(process.env.SEVENK_USER_DATA, 'data')
+  : path.join(ROOT, 'data');
+const DB_FILE = path.join(DATA_DIR, 'local-db.json');
+const PORT = Number(process.env.PORT) || 3080;
+const IS_ADMIN_BUILD = process.env.SEVENK_ADMIN_APP === '1' || fs.existsSync(path.join(ROOT, 'ADMIN-BUILD.flag')) || fs.existsSync(path.join(__dirname, '..', 'ADMIN-BUILD.flag'));
+
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+
+function loadDB() {
+  try {
+    if (fs.existsSync(DB_FILE)) return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+  } catch (_) {}
+  return {
+    users: [],
+    activities: [],
+    competitionQuestions: [],
+    appSettings: { mode: 'standalone', version: '1.0.0' }
+  };
+}
+
+function saveDB(db) {
+  fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2));
+}
+
+let DB = loadDB();
+
+// Seed rhyming library books (with 4-slide art) if none exist
+(function seedLibrary() {
+  try {
+    if (DB.books && DB.books.length) return;
+    const seedPath = path.join(PUBLIC, 'data', 'library-seed.json');
+    if (!fs.existsSync(seedPath)) return;
+    const seed = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+    DB.books = seed.books || [];
+    saveDB(DB);
+    console.log('Seeded', DB.books.length, 'library books on this device');
+  } catch (e) {
+    console.warn('library seed', e.message);
+  }
+})();
+
+
+// Seed competition questions from public file if empty
+try {
+  const seedPath = path.join(PUBLIC, 'competition-questions-seed.json');
+  if ((!DB.competitionQuestions || DB.competitionQuestions.length < 300) && fs.existsSync(seedPath)) {
+    DB.competitionQuestions = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+    saveDB(DB);
+    saveDB(DB);
+  }
+} catch (_) {}
+
+const tokens = new Map(); // token -> userId
+
+function id() {
+  return 'u_' + crypto.randomBytes(6).toString('hex');
+}
+
+function token() {
+  return crypto.randomBytes(24).toString('hex');
+}
+
+function hash(pw) {
+  return crypto.createHash('sha256').update(String(pw) + '7k-standalone-salt').digest('hex');
+}
+
+function normalizeKidCode(code) {
+  return String(code || '')
+    .trim()
+    .toUpperCase()
+    .replace(/^KID[-_\s]*/, '')
+    .replace(/\s+/g, '');
+}
+
+function findKidByCode(code) {
+  const want = normalizeKidCode(code);
+  if (!want) return null;
+  return (DB.users || []).find((u) => {
+    if (!u || u.role !== 'kid') return false;
+    const c = normalizeKidCode(u.uniqueCode || u.unique_code || '');
+    return c && c === want;
+  }) || null;
+}
+
+function linkParentToKid(parent, kid) {
+  parent.linkedKids = parent.linkedKids || [];
+  kid.linkedParents = kid.linkedParents || [];
+  if (!parent.linkedKids.map(String).includes(String(kid.id))) parent.linkedKids.push(kid.id);
+  if (!kid.linkedParents.map(String).includes(String(parent.id))) kid.linkedParents.push(parent.id);
+  kid.parentId = parent.id;
+  // persist into DB.users
+  const pi = DB.users.findIndex((u) => u.id === parent.id);
+  const ki = DB.users.findIndex((u) => u.id === kid.id);
+  if (pi >= 0) DB.users[pi] = parent;
+  if (ki >= 0) DB.users[ki] = kid;
+  saveDB(DB);
+}
+
+
+function authUser(req) {
+  const h = req.headers.authorization || '';
+  const t = h.startsWith('Bearer ') ? h.slice(7) : '';
+  const uid = tokens.get(t);
+  if (!uid) return null;
+  return (DB.users || []).find((u) => u.id === uid) || null;
+}
+
+function json(res, code, obj) {
+  const body = JSON.stringify(obj);
+  res.writeHead(code, {
+    'Content-Type': 'application/json',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS'
+  });
+  res.end(body);
+}
+
+function readBody(req) {
+  return new Promise((resolve) => {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => {
+      const raw = Buffer.concat(chunks).toString('utf8');
+      try {
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch (_) {
+        resolve({});
+      }
+    });
+  });
+}
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2'
+};
+
+function serveSocketIoClient(req, res) {
+  const candidates = [
+    path.join(ROOT, 'node_modules', 'socket.io', 'client-dist', 'socket.io.min.js'),
+    path.join(__dirname, '..', 'node_modules', 'socket.io', 'client-dist', 'socket.io.min.js'),
+    path.join(process.cwd(), 'node_modules', 'socket.io', 'client-dist', 'socket.io.min.js')
+  ];
+  for (const file of candidates) {
+    if (fs.existsSync(file)) {
+      res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=86400' });
+      res.end(fs.readFileSync(file));
+      return true;
+    }
+  }
+  // Minimal stub so page JS does not crash offline
+  res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
+  res.end('window.io=window.io||function(){return{on:function(){},emit:function(){},disconnect:function(){}};};');
+  return true;
+}
+
+function serveStatic(req, res, pathname) {
+  let rel = pathname === '/' ? '/index.html' : pathname;
+  rel = path.normalize(rel).replace(/^(\.\.[/\\])+/, '');
+  const file = path.join(PUBLIC, rel);
+  if (!file.startsWith(PUBLIC) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    const index = path.join(PUBLIC, 'index.html');
+    res.writeHead(200, { 'Content-Type': MIME['.html'] });
+    res.end(fs.readFileSync(index));
+    return;
+  }
+  const ext = path.extname(file).toLowerCase();
+  res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+  res.end(fs.readFileSync(file));
+}
+
+function getLanIPs() {
+  const os = require('os');
+  const ips = [];
+  const ifs = os.networkInterfaces();
+  for (const name of Object.keys(ifs)) {
+    for (const info of ifs[name] || []) {
+      if (info.family === 'IPv4' && !info.internal) ips.push(info.address);
+    }
+  }
+  return ips;
+}
+
+async function handleApi(req, res, pathname) {
+  if (req.method === 'OPTIONS') return json(res, 200, { ok: true });
+
+  // Health / LAN info
+  if (pathname === '/api/standalone/info' && req.method === 'GET') {
+    return json(res, 200, {
+      ok: true,
+      mode: 'standalone',
+      port: PORT,
+      lanUrls: getLanIPs().map((ip) => `http://${ip}:${PORT}`),
+      isAdmin: IS_ADMIN_BUILD,
+      appName: IS_ADMIN_BUILD ? '7k Kid Admin' : '7k Kid',
+      users: (DB.users || []).length,
+      message: 'Parents on the same Wi‑Fi open a LAN URL below on phone or PC.'
+    });
+  }
+
+  if (pathname === '/api/network/hosts' && req.method === 'GET') {
+    const list = Array.from(networkHosts.values());
+    return json(res, 200, { ok: true, hosts: list });
+  }
+
+  // Register
+  if (pathname === '/api/auth/register' && req.method === 'POST') {
+    const body = await readBody(req);
+    const username = String(body.username || body.email || '').trim().toLowerCase();
+    const password = String(body.password || '');
+    const fullName = String(body.fullName || body.name || username);
+    const role = body.role === 'parent' || body.role === 'admin' ? body.role : 'kid';
+    if (!username || password.length < 4) return json(res, 400, { error: 'Username and password required' });
+    if ((DB.users || []).some((u) => String(u.username).toLowerCase() === username)) {
+      return json(res, 400, { error: 'Username already exists on this device network' });
+    }
+    const user = {
+      id: id(),
+      username,
+      fullName,
+      role: body.role === 'parent' || body.role === 'admin' ? body.role : (role || 'kid'),
+      passwordHash: hash(password),
+      uniqueCode: String(body.uniqueCode || Math.floor(100000 + Math.random() * 900000)),
+      linkedParents: [],
+      linkedKids: [],
+      parentId: null,
+      dob: body.dob || null,
+      age: body.age || null,
+      sex: body.sex || null,
+      school: body.school || null,
+      class: body.class || null,
+      country: body.country || null,
+      state: body.state || null,
+      active: true,
+      totalEarned: 0,
+      potential: 0,
+      expended: 0,
+      balance: 0,
+      createdAt: new Date().toISOString()
+    };
+    DB.users.push(user);
+    saveDB(DB);
+    const t = token();
+    tokens.set(t, user.id);
+    const safe = Object.assign({}, user);
+    delete safe.passwordHash;
+    return json(res, 200, { ok: true, token: t, user: safe });
+  }
+
+  // Login (kid / parent / admin on same device)
+  if (pathname === '/api/auth/login' && req.method === 'POST') {
+    const body = await readBody(req);
+    const username = String(body.username || body.email || '').trim().toLowerCase();
+    const password = String(body.password || '');
+    const roleWanted = String(body.role || '').trim().toLowerCase();
+    let user = (DB.users || []).find((u) => String(u.username).toLowerCase() === username);
+    if (!user || user.passwordHash !== hash(password)) {
+      return json(res, 401, { error: 'Invalid username or password' });
+    }
+    if (user.active === false) {
+      return json(res, 403, { error: 'Account is paused. Ask a parent or admin.' });
+    }
+    // If UI sent a role, prefer matching user with that role when duplicates exist
+    if (roleWanted && String(user.role).toLowerCase() !== roleWanted) {
+      const alt = (DB.users || []).find(
+        (u) => String(u.username).toLowerCase() === username && String(u.role).toLowerCase() === roleWanted && u.passwordHash === hash(password)
+      );
+      if (alt) user = alt;
+      // else allow login anyway with actual role (same device standalone)
+    }
+    const t = token();
+    tokens.set(t, user.id);
+    const safe = Object.assign({}, user);
+    delete safe.passwordHash;
+    if (String(user.role) === 'parent') {
+      safe.isAdmin = true;
+      safe.canAccessAdmin = true;
+    }
+    if (String(user.role) === 'kid') {
+      safe.premium = true;
+      safe.paused = false;
+      safe.trialActive = true;
+    }
+    return json(res, 200, {
+      ok: true,
+      token: t,
+      user: safe,
+      mustChangePassword: false,
+      premiumCongrats: null,
+      access: { allowed: true, premium: true, trialActive: true, standalone: true }
+    });
+  }
+
+  // Me
+  if (pathname === '/api/auth/me' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const safe = Object.assign({}, user);
+    delete safe.passwordHash;
+    return json(res, 200, { ok: true, user: safe });
+  }
+
+  // Session check (kid device watch) – always OK in standalone
+  if (pathname === '/api/auth/session-check' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    return json(res, 200, { ok: true, pending: null, standalone: true });
+  }
+
+  if (pathname === '/api/auth/logout' && req.method === 'POST') {
+    const h = req.headers.authorization || '';
+    const t = h.startsWith('Bearer ') ? h.slice(7) : '';
+    if (t) tokens.delete(t);
+    return json(res, 200, { ok: true });
+  }
+
+  
+  if (pathname === '/api/auth/pending-login-status' && req.method === 'GET') {
+    return json(res, 200, { status: 'none', standalone: true });
+  }
+
+  // No subscription timeout in standalone
+  if (pathname === '/api/trial/start' && req.method === 'POST') {
+    return json(res, 200, { ok: true, trialActive: true, premium: true, allowed: true, standalone: true, daysLeft: 36500 });
+  }
+  if (pathname === '/api/access/status' && req.method === 'GET') {
+    return json(res, 200, {
+      ok: true,
+      allowed: true,
+      premium: true,
+      trialActive: true,
+      standalone: true,
+      daysLeft: 36500,
+      priceLabel: 'Standalone – unlimited'
+    });
+  }
+
+
+
+  // Family sync pull
+  if (pathname === '/api/family' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    // Return local family snapshot
+    return json(res, 200, {
+      ok: true,
+      users: (DB.users || []).map((u) => {
+        const s = Object.assign({}, u);
+        delete s.passwordHash;
+        return s;
+      }),
+      activities: DB.activities || [],
+      competitionQuestions: DB.competitionQuestions || [],
+      competitionSettings: DB.competitionSettings || {},
+      investments: DB.investments || [],
+      books: DB.books || [],
+      appSettings: DB.appSettings || {}
+    });
+  }
+
+  // Family sync push
+  if (pathname === '/api/family' && (req.method === 'POST' || req.method === 'PUT')) {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    if (Array.isArray(body.activities)) DB.activities = body.activities;
+    if (Array.isArray(body.investments)) DB.investments = body.investments;
+    if (Array.isArray(body.books)) DB.books = body.books;
+    if (body.competitionSettings) DB.competitionSettings = body.competitionSettings;
+    if (Array.isArray(body.users)) {
+      // merge non-password fields carefully
+      body.users.forEach((incoming) => {
+        if (!incoming || !incoming.id) return;
+        const idx = DB.users.findIndex((u) => u.id === incoming.id);
+        if (idx >= 0) {
+          const keepHash = DB.users[idx].passwordHash;
+          DB.users[idx] = Object.assign({}, DB.users[idx], incoming, { passwordHash: keepHash });
+        }
+      });
+    }
+    saveDB(DB);
+    return json(res, 200, { ok: true });
+  }
+
+  // Link parent to kid by unique code (both endpoint paths used by the UI)
+  async function handleLinkKid(req, res) {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    if (user.role !== 'parent' && user.role !== 'admin') {
+      return json(res, 403, { error: 'Only a parent (or admin) can link a child' });
+    }
+    const body = await readBody(req);
+    const code = body.code || body.uniqueCode || body.kidCode || '';
+    const kid = findKidByCode(code);
+    if (!kid) {
+      return json(res, 404, {
+        error: 'No kid found with that code on this device. Check the code (e.g. 123456 or KID-123456).'
+      });
+    }
+    linkParentToKid(user, kid);
+    const safeKid = Object.assign({}, kid);
+    delete safeKid.passwordHash;
+    return json(res, 200, {
+      ok: true,
+      message: 'Linked successfully',
+      kid: {
+        id: kid.id,
+        fullName: kid.fullName,
+        username: kid.username,
+        uniqueCode: kid.uniqueCode
+      }
+    });
+  }
+
+  if (pathname === '/api/family/link' && req.method === 'POST') {
+    return handleLinkKid(req, res);
+  }
+  if (pathname === '/api/parent/link-kid' && req.method === 'POST') {
+    return handleLinkKid(req, res);
+  }
+
+
+  // Family sync used by app.js (GET pull, POST push)
+  if (pathname === '/api/sync' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const users = (DB.users || []).map((u) => {
+      const s = Object.assign({}, u);
+      delete s.passwordHash;
+      return s;
+    });
+    return json(res, 200, {
+      users,
+      activities: DB.activities || [],
+      competitionQuestions: DB.competitionQuestions || [],
+      competitionSettings: DB.competitionSettings || {},
+      appSettings: DB.appSettings || {},
+      resources: DB.resources || [],
+      spellingWords: DB.spellingWords || []
+    });
+  }
+
+  if (pathname === '/api/sync' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { offline: true, error: 'Not logged in' });
+    const body = await readBody(req);
+    if (Array.isArray(body.activities)) DB.activities = body.activities;
+    if (body.competitionSettings) DB.competitionSettings = body.competitionSettings;
+    if (Array.isArray(body.users)) {
+      body.users.forEach((incoming) => {
+        if (!incoming || !incoming.id) return;
+        const idx = DB.users.findIndex((u) => u.id === incoming.id);
+        if (idx >= 0) {
+          const keepHash = DB.users[idx].passwordHash;
+          DB.users[idx] = Object.assign({}, DB.users[idx], incoming, { passwordHash: keepHash });
+        }
+      });
+    }
+    saveDB(DB);
+    return json(res, 200, { ok: true, standalone: true });
+  }
+
+
+  // Competition questions
+  if (pathname === '/api/competition/questions' && req.method === 'GET') {
+    return json(res, 200, { ok: true, questions: DB.competitionQuestions || [] });
+  }
+
+  if (pathname === '/api/admin/kids-for-premium' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    // Parent or admin can list kids
+    if (user.role !== 'admin' && user.role !== 'parent') {
+      return json(res, 403, { error: 'Parents and admins only' });
+    }
+    const kids = (DB.users || []).filter((u) => u.role === 'kid').map((u) => {
+      const s = Object.assign({}, u);
+      delete s.passwordHash;
+      s.premium = true;
+      s.paused = false;
+      return s;
+    });
+    return json(res, 200, { ok: true, kids });
+  }
+
+  // ----- Device storage (admin library, spelling, pictures) -----
+  if (pathname === '/api/admin/book-media' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user || (user.role !== 'admin' && user.role !== 'parent')) return json(res, 401, { error: 'Admin login required' });
+    const raw = await deviceStore.readRaw(req);
+    const parsed = deviceStore.parseMultipart(raw, req.headers['content-type'] || '');
+    if (!parsed.files.length) return json(res, 400, { error: 'No files received' });
+    const files = parsed.files.map((f) => deviceStore.saveFile(f));
+    return json(res, 200, { ok: true, files });
+  }
+
+  if (pathname === '/api/library' && req.method === 'GET') {
+    return json(res, 200, { ok: true, books: DB.books || [], resources: DB.resources || [] });
+  }
+
+  if (pathname === '/api/admin/books' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user || (user.role !== 'admin' && user.role !== 'parent')) return json(res, 401, { error: 'Admin login required' });
+    const body = await readBody(req);
+    DB.books = DB.books || [];
+    const book = Object.assign({}, body, { id: body.id || ('book_' + Date.now()) });
+    const i = DB.books.findIndex((b) => String(b.id) === String(book.id));
+    if (i >= 0) DB.books[i] = book;
+    else DB.books.unshift(book);
+    saveDB(DB);
+    return json(res, 200, { ok: true, book, message: 'Saved on this device' });
+  }
+
+  if (pathname.startsWith('/api/admin/books/') && req.method === 'DELETE') {
+    const user = authUser(req);
+    if (!user || (user.role !== 'admin' && user.role !== 'parent')) return json(res, 401, { error: 'Admin login required' });
+    const id = decodeURIComponent(pathname.split('/').pop());
+    DB.books = (DB.books || []).filter((b) => String(b.id) !== id);
+    saveDB(DB);
+    return json(res, 200, { ok: true });
+  }
+
+  if (pathname === '/api/admin/spelling/upload' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user || (user.role !== 'admin' && user.role !== 'parent')) return json(res, 401, { error: 'Admin login required' });
+    const body = await readBody(req);
+    const text = String(body.text || '');
+    const mode = body.mode || 'replace';
+    const rows = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    const words = [];
+    for (const line of rows) {
+      const parts = line.split('|').map((s) => s.trim());
+      if (parts.length < 2) continue;
+      words.push({ grade: parts[0] || 'KS1', word: parts[1], meaning: parts[2] || '', id: 'sp_' + Date.now() + '_' + words.length });
+    }
+    if (mode === 'replace') DB.spellingWords = words;
+    else DB.spellingWords = (DB.spellingWords || []).concat(words);
+    saveDB(DB);
+    return json(res, 200, { ok: true, count: DB.spellingWords.length, message: 'Saved ' + words.length + ' words on this device' });
+  }
+
+  if (pathname === '/api/spelling/words' && req.method === 'GET') {
+    const u = new URL(req.url, 'http://127.0.0.1');
+    const grade = u.searchParams.get('grade') || '';
+    let words = DB.spellingWords || [];
+    if (grade) words = words.filter((w) => String(w.grade).toLowerCase() === grade.toLowerCase());
+    return json(res, 200, { ok: true, words });
+  }
+
+  if (pathname === '/api/admin/resources' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user || (user.role !== 'admin' && user.role !== 'parent')) return json(res, 401, { error: 'Admin login required' });
+    const raw = await deviceStore.readRaw(req);
+    const parsed = deviceStore.parseMultipart(raw, req.headers['content-type'] || '');
+    let url = parsed.fields.url || '';
+    if (parsed.files.length) url = deviceStore.saveFile(parsed.files[0]).url;
+    const item = {
+      id: 'res_' + Date.now(),
+      title: parsed.fields.title || 'Untitled',
+      type: parsed.fields.type || 'file',
+      description: parsed.fields.description || '',
+      keyStage: parsed.fields.keyStage || '',
+      grade: parsed.fields.grade || '',
+      url,
+      createdAt: new Date().toISOString()
+    };
+    DB.resources = DB.resources || [];
+    DB.resources.unshift(item);
+    saveDB(DB);
+    return json(res, 200, { ok: true, resource: item, message: 'Saved on this device' });
+  }
+
+  if (pathname === '/api/resources' && req.method === 'GET') {
+    return json(res, 200, { ok: true, resources: DB.resources || [] });
+  }
+
+  if (pathname.startsWith('/api/admin/resources/') && req.method === 'DELETE') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Login required' });
+    const id = decodeURIComponent(pathname.split('/').pop());
+    DB.resources = (DB.resources || []).filter((r) => String(r.id) !== id);
+    saveDB(DB);
+    return json(res, 200, { ok: true });
+  }
+
+  // Catch-all soft OK for unknown API so UI does not hard-fail
+  if (pathname.startsWith('/api/')) {
+    return json(res, 200, {
+      ok: true,
+      standalone: true,
+      note: 'This endpoint is simplified in standalone mode',
+      path: pathname
+    });
+  }
+
+  return false;
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, 'http://127.0.0.1');
+    const pathname = url.pathname;
+    if (pathname.startsWith('/api/')) {
+      const handled = await handleApi(req, res, pathname);
+      if (handled === false) return;
+      return;
+    }
+    // Multi-page paths → SPA shell (standalone has no /kid/ folder)
+    if (pathname.startsWith('/uploads/')) {
+      if (deviceStore.serveUpload(res, pathname)) return;
+    }
+    if (pathname === '/quiz-socket/socket.io.js' || pathname === '/socket.io/socket.io.js' || pathname === '/socket.io/socket.io.min.js') {
+      return serveSocketIoClient(req, res);
+    }
+    if (
+      pathname === '/kid' || pathname === '/kid/' ||
+      pathname === '/parent' || pathname === '/parent/' ||
+      pathname === '/admin' || pathname === '/admin/' ||
+      pathname === '/login.html' || pathname === '/login' || pathname === '/login/'
+    ) {
+      return serveStatic(req, res, '/');
+    }
+    serveStatic(req, res, pathname);
+  } catch (e) {
+    json(res, 500, { error: String(e.message || e) });
+  }
+});
+
+// Socket.io for local multiplayer (same Wi‑Fi)
+const io = new Server(server, {
+  path: '/quiz-socket',
+  cors: { origin: '*' }
+});
+
+const queue = []; // { socketId, user }
+const rooms = new Map();
+
+const wifiRooms = new Map(); // code -> Set of socket ids
+
+function roomPlayers(code) {
+  const set = wifiRooms.get(code);
+  if (!set) return [];
+  const out = [];
+  for (const id of set) {
+    const s = io.sockets.sockets.get(id);
+    if (s) out.push({ id, name: s.data.name || 'Player', code });
+  }
+  return out;
+}
+
+io.on('connection', (socket) => {
+  socket.on('quiz:join-queue', (payload) => {
+    const name = (payload && (payload.name || payload.username)) || 'Player';
+    const code = String((payload && payload.code) || '').trim().toUpperCase();
+    socket.data.name = name;
+    socket.data.userId = payload && payload.userId;
+    queue.push({ socketId: socket.id, name, userId: payload && payload.userId, code, subject: payload && payload.subject, level: payload && payload.level });
+    socket.emit('quiz:queued', { ok: true, position: queue.length });
+    tryMatch();
+    setTimeout(() => {
+      const still = queue.find((q) => q.socketId === socket.id);
+      if (still) {
+        const i = queue.findIndex((q) => q.socketId === socket.id);
+        if (i >= 0) queue.splice(i, 1);
+        startLiveQuiz([socket], still.subject, still.level);
+      }
+    }, 120000);
+  });
+
+  socket.on('quiz:submit-answer', (payload) => {
+    const room = rooms.get(socket.data.roomId || (payload && payload.roomId));
+    if (!room) return;
+    const q = room.questions[room.index];
+    if (!q) return;
+    if (room.answers[socket.id]) return;
+    const answer = String((payload && payload.answer) || '').toUpperCase();
+    room.answers[socket.id] = answer;
+    const player = room.players.find((p) => p.id === socket.id);
+    if (player && answer === q.correct) {
+      player.score += 10;
+      player.correctCount += 1;
+      io.to(room.roomId).emit('quiz:score-update', {
+        scores: room.players.map((p) => ({ name: p.name, userId: p.userId, score: p.score })),
+        firstCorrect: player.name,
+        pointsAwarded: 10,
+        maxScore: room.questions.length * 10
+      });
+    }
+    if (Object.keys(room.answers).length >= room.players.length) endQuestion(room);
+  });
+
+  socket.on('wifi:data', (payload) => {
+    const code = socket.data.code || 'LAN';
+    socket.to('wifi:' + code).emit('wifi:data', Object.assign({}, payload || {}, { from: socket.data.name || 'Player' }));
+  });
+
+  // Two installs: join by kid unique code (same Wi-Fi, connected to this host)
+  socket.on('wifi:join', (payload) => {
+    const code = String((payload && payload.code) || '').trim().toUpperCase().replace(/^KID[-_\s]*/, '');
+    const name = (payload && payload.name) || 'Player';
+    const game = (payload && payload.game) || 'quiz';
+    if (!code) code = 'LAN';
+    socket.data.code = code;
+    socket.data.name = name;
+    socket.data.game = game;
+    if (!wifiRooms.has(code)) wifiRooms.set(code, new Set());
+    wifiRooms.get(code).add(socket.id);
+    socket.join('wifi:' + code);
+    const players = roomPlayers(code);
+    socket.emit('wifi:joined', { code, players, you: name });
+    socket.to('wifi:' + code).emit('wifi:peer', { code, players, name });
+    if (players.length >= 2) {
+      io.to('wifi:' + code).emit('wifi:matched', { code, game, players });
+    } else {
+      setTimeout(() => {
+        if (roomPlayers(code).length < 2 && socket.connected) {
+          socket.emit('wifi:solo', { code, message: 'No second player. Starting individual play.' });
+        }
+      }, 120000);
+    }
+  });
+
+  socket.on('wifi:move', (payload) => {
+    const code = socket.data.code;
+    if (!code) return;
+    socket.to('wifi:' + code).emit('wifi:move', Object.assign({}, payload || {}, { from: socket.data.name }));
+  });
+
+  socket.on('disconnect', () => {
+    const i = queue.findIndex((q) => q.socketId === socket.id);
+    if (i >= 0) queue.splice(i, 1);
+    const code = socket.data.code;
+    if (code && wifiRooms.has(code)) {
+      wifiRooms.get(code).delete(socket.id);
+      socket.to('wifi:' + code).emit('wifi:peer-left', { code, name: socket.data.name });
+      if (wifiRooms.get(code).size === 0) wifiRooms.delete(code);
+    }
+  });
+});
+
+function pickQuestions(subject, level) {
+  let qs = DB.competitionQuestions || [];
+  if (subject && subject !== 'mix') qs = qs.filter((q) => (q.subject || '') === subject);
+  if (level) qs = qs.filter((q) => (q.level || '') === level);
+  if (qs.length < 5) qs = DB.competitionQuestions || [];
+  return qs.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+}
+
+function startLiveQuiz(playerSockets, subject, level) {
+  const roomId = 'room_' + crypto.randomBytes(4).toString('hex');
+  const questions = pickQuestions(subject, level);
+  const players = playerSockets.map((s) => ({
+    id: s.id,
+    userId: s.data.userId || s.id,
+    name: s.data.name || 'Player',
+    score: 0,
+    correctCount: 0
+  }));
+  const room = { roomId, questions, index: 0, players, answers: {}, timer: null, subject, level };
+  rooms.set(roomId, room);
+  playerSockets.forEach((s) => { s.join(roomId); s.data.roomId = roomId; });
+  const names = players.map((p) => ({ name: p.name, userId: p.userId }));
+  io.to(roomId).emit('quiz:matched', { roomId, opponent: names.map((n) => n.name).join(' & ') });
+  io.to(roomId).emit('quiz:room-formed', { roomId, players: names, countdownSec: 3, timeSec: 25 });
+  setTimeout(() => {
+    io.to(roomId).emit('quiz:start', { roomId, players: names, timeSec: 25 });
+    sendQuestion(room);
+  }, 3000);
+}
+
+function sendQuestion(room) {
+  if (!room || room.index >= room.questions.length) return finishQuiz(room);
+  const q = room.questions[room.index];
+  room.answers = {};
+  io.to(room.roomId).emit('quiz:question', {
+    index: room.index,
+    total: room.questions.length,
+    question: q.question,
+    options: q.options,
+    timeSec: 25,
+    roomId: room.roomId
+  });
+  clearTimeout(room.timer);
+  room.timer = setTimeout(() => endQuestion(room), 25000);
+}
+
+function endQuestion(room) {
+  if (!room) return;
+  const q = room.questions[room.index];
+  const correct = q && q.correct;
+  const correctText = (q.options || []).find((o) => o.letter === correct);
+  const scores = room.players.map((p) => ({ name: p.name, userId: p.userId, score: p.score, correctCount: p.correctCount }));
+  io.to(room.roomId).emit('quiz:question-end', {
+    correct,
+    correctText: correctText ? correctText.text : '',
+    scores,
+    index: room.index
+  });
+  room.index += 1;
+  setTimeout(() => sendQuestion(room), 1500);
+}
+
+function finishQuiz(room) {
+  if (!room) return;
+  clearTimeout(room.timer);
+  const ranking = room.players
+    .map((p) => ({ name: p.name, userId: p.userId, score: p.score, correctCount: p.correctCount }))
+    .sort((a, b) => b.score - a.score)
+    .map((p, i) => Object.assign({}, p, { rank: i + 1, prize: i === 0 ? '1st' : i === 1 ? '2nd' : String(i + 1) }));
+  io.to(room.roomId).emit('quiz:finished', {
+    ranking,
+    maxScore: room.questions.length * 10,
+    totalQuestions: room.questions.length,
+    pointsPerQuestion: 10
+  });
+  rooms.delete(room.roomId);
+}
+
+function tryMatch() {
+  while (queue.length >= 2) {
+    const a = queue.shift();
+    const b = queue.shift();
+    const sa = io.sockets.sockets.get(a.socketId);
+    const sb = io.sockets.sockets.get(b.socketId);
+    if (!sa || !sb) continue;
+    sa.data.name = a.name;
+    sb.data.name = b.name;
+    sa.data.userId = a.userId;
+    sb.data.userId = b.userId;
+    startLiveQuiz([sa, sb], a.subject, a.level);
+  }
+}
+
+
+function ensureBootstrapUsers() {
+  DB.users = DB.users || [];
+  const has = (u) => DB.users.some((x) => String(x.username).toLowerCase() === u);
+  if (!has('admin')) {
+    DB.users.push({
+      id: id(), username: 'admin', fullName: 'Administrator', role: 'admin',
+      passwordHash: hash('Admin123!'), uniqueCode: '000000', active: true,
+      passwordChanged: false, createdAt: new Date().toISOString()
+    });
+  }
+  if (!has('parent')) {
+    DB.users.push({
+      id: id(), username: 'parent', fullName: 'Demo Parent', role: 'parent',
+      passwordHash: hash('Parent123!'), linkedKids: [], active: true,
+      createdAt: new Date().toISOString()
+    });
+  }
+  if (!has('kid')) {
+    DB.users.push({
+      id: id(), username: 'kid', fullName: 'Demo Kid', role: 'kid',
+      passwordHash: hash('Kid12345!'), uniqueCode: 'KID-123456', linkedParents: [],
+      active: true, totalEarned: 0, potential: 0, expended: 0, balance: 0,
+      createdAt: new Date().toISOString()
+    });
+  }
+  const parent = DB.users.find((u) => u.username === 'parent');
+  const kid = DB.users.find((u) => u.username === 'kid');
+  if (parent && kid) {
+    parent.linkedKids = Array.from(new Set([...(parent.linkedKids || []), kid.id]));
+    kid.linkedParents = Array.from(new Set([...(kid.linkedParents || []), parent.id]));
+  }
+  saveDB(DB);
+}
+ensureBootstrapUsers();
+
+
+// LAN discovery: host appears as "7k Kid Host" (like a wireless display)
+const networkHosts = new Map();
+const DISCOVERY_PORT = 43080;
+function startDiscovery() {
+  const sock = dgram.createSocket({ type: 'udp4', reuseAddr: true });
+  sock.on('message', (msg, rinfo) => {
+    try {
+      const data = JSON.parse(msg.toString());
+      if (data && data.app === '7k-kid-host') {
+        networkHosts.set(data.url, { name: data.name || '7k Kid Host', url: data.url, ip: rinfo.address, seen: Date.now() });
+      }
+    } catch (_) {}
+  });
+  sock.on('error', () => {});
+  sock.bind(DISCOVERY_PORT, () => {
+    try { sock.setBroadcast(true); } catch (_) {}
+  });
+  setInterval(() => {
+    const ips = getLanIPs();
+    const ip = ips[0];
+    if (!ip) return;
+    const payload = Buffer.from(JSON.stringify({
+      app: '7k-kid-host',
+      name: '7k Kid Host',
+      url: 'http://' + ip + ':' + PORT,
+      port: PORT
+    }));
+    sock.send(payload, 0, payload.length, DISCOVERY_PORT, '255.255.255.255', () => {});
+  }, 2000);
+  setInterval(() => {
+    const now = Date.now();
+    for (const [k, v] of networkHosts) if (now - v.seen > 10000) networkHosts.delete(k);
+  }, 5000);
+}
+
+startDiscovery();
+server.listen(PORT, '0.0.0.0', () => {
+  const ips = getLanIPs();
+  console.log('========================================');
+  console.log(' 7k Kid STANDALONE (no Railway/GitHub)');
+  console.log(' Local:  http://127.0.0.1:' + PORT);
+  ips.forEach((ip) => console.log(' Wi‑Fi:  http://' + ip + ':' + PORT));
+  console.log(' Parent: open the Wi‑Fi URL on phone/PC');
+  console.log('========================================');
+});
+
+module.exports = { server, PORT, getLanIPs };

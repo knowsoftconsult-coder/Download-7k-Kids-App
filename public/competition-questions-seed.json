@@ -1,0 +1,9282 @@
+[
+  {
+    "id": "cq-brit-0001",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is 8 + 7?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "14"
+      },
+      {
+        "letter": "B",
+        "text": "15"
+      },
+      {
+        "letter": "C",
+        "text": "16"
+      },
+      {
+        "letter": "D",
+        "text": "13"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0002",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is 20 \u2212 6?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "12"
+      },
+      {
+        "letter": "B",
+        "text": "14"
+      },
+      {
+        "letter": "C",
+        "text": "16"
+      },
+      {
+        "letter": "D",
+        "text": "13"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0003",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "How many sides does a triangle have?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "3"
+      },
+      {
+        "letter": "C",
+        "text": "4"
+      },
+      {
+        "letter": "D",
+        "text": "5"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0004",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Which is an even number?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "7"
+      },
+      {
+        "letter": "B",
+        "text": "9"
+      },
+      {
+        "letter": "C",
+        "text": "12"
+      },
+      {
+        "letter": "D",
+        "text": "15"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0005",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is half of 10?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "4"
+      },
+      {
+        "letter": "C",
+        "text": "5"
+      },
+      {
+        "letter": "D",
+        "text": "8"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0006",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is 5 \u00d7 2?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "7"
+      },
+      {
+        "letter": "B",
+        "text": "8"
+      },
+      {
+        "letter": "C",
+        "text": "10"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0007",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Which coin is worth the most?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1p"
+      },
+      {
+        "letter": "B",
+        "text": "5p"
+      },
+      {
+        "letter": "C",
+        "text": "10p"
+      },
+      {
+        "letter": "D",
+        "text": "\u00a31"
+      }
+    ],
+    "correct": "D",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0008",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What comes next: 2, 4, 6, ?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "7"
+      },
+      {
+        "letter": "B",
+        "text": "8"
+      },
+      {
+        "letter": "C",
+        "text": "9"
+      },
+      {
+        "letter": "D",
+        "text": "10"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0009",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "How many minutes in one hour?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "30"
+      },
+      {
+        "letter": "B",
+        "text": "45"
+      },
+      {
+        "letter": "C",
+        "text": "60"
+      },
+      {
+        "letter": "D",
+        "text": "100"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0010",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Which shape has 4 equal sides?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "circle"
+      },
+      {
+        "letter": "B",
+        "text": "triangle"
+      },
+      {
+        "letter": "C",
+        "text": "square"
+      },
+      {
+        "letter": "D",
+        "text": "oval"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0011",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is 36 \u00f7 6?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5"
+      },
+      {
+        "letter": "B",
+        "text": "6"
+      },
+      {
+        "letter": "C",
+        "text": "7"
+      },
+      {
+        "letter": "D",
+        "text": "8"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0012",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is 3/4 of 20?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "12"
+      },
+      {
+        "letter": "C",
+        "text": "15"
+      },
+      {
+        "letter": "D",
+        "text": "16"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0013",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Round 47 to the nearest 10.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "40"
+      },
+      {
+        "letter": "B",
+        "text": "45"
+      },
+      {
+        "letter": "C",
+        "text": "50"
+      },
+      {
+        "letter": "D",
+        "text": "47"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0014",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is 12 \u00d7 8?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "84"
+      },
+      {
+        "letter": "B",
+        "text": "96"
+      },
+      {
+        "letter": "C",
+        "text": "108"
+      },
+      {
+        "letter": "D",
+        "text": "86"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0015",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "A right angle is how many degrees?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "45"
+      },
+      {
+        "letter": "B",
+        "text": "90"
+      },
+      {
+        "letter": "C",
+        "text": "180"
+      },
+      {
+        "letter": "D",
+        "text": "360"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0016",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is the perimeter of a 5 cm square?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10 cm"
+      },
+      {
+        "letter": "B",
+        "text": "15 cm"
+      },
+      {
+        "letter": "C",
+        "text": "20 cm"
+      },
+      {
+        "letter": "D",
+        "text": "25 cm"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0017",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Which is a prime number?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "9"
+      },
+      {
+        "letter": "B",
+        "text": "15"
+      },
+      {
+        "letter": "C",
+        "text": "17"
+      },
+      {
+        "letter": "D",
+        "text": "21"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0018",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is 0.5 as a fraction?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1/5"
+      },
+      {
+        "letter": "B",
+        "text": "1/2"
+      },
+      {
+        "letter": "C",
+        "text": "1/4"
+      },
+      {
+        "letter": "D",
+        "text": "2/5"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0019",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is 1000 \u2212 275?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "725"
+      },
+      {
+        "letter": "B",
+        "text": "775"
+      },
+      {
+        "letter": "C",
+        "text": "825"
+      },
+      {
+        "letter": "D",
+        "text": "675"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0020",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Mean of 4, 6 and 8?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5"
+      },
+      {
+        "letter": "B",
+        "text": "6"
+      },
+      {
+        "letter": "C",
+        "text": "7"
+      },
+      {
+        "letter": "D",
+        "text": "8"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0021",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Solve 2x + 3 = 11.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "x=3"
+      },
+      {
+        "letter": "B",
+        "text": "x=4"
+      },
+      {
+        "letter": "C",
+        "text": "x=5"
+      },
+      {
+        "letter": "D",
+        "text": "x=7"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0022",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is 15% of 80?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "8"
+      },
+      {
+        "letter": "B",
+        "text": "10"
+      },
+      {
+        "letter": "C",
+        "text": "12"
+      },
+      {
+        "letter": "D",
+        "text": "15"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0023",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Expand 3(x + 4).",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3x+4"
+      },
+      {
+        "letter": "B",
+        "text": "3x+12"
+      },
+      {
+        "letter": "C",
+        "text": "x+12"
+      },
+      {
+        "letter": "D",
+        "text": "3x+7"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0024",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Gradient of y = 2x + 1?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "\u22122"
+      },
+      {
+        "letter": "D",
+        "text": "0"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0025",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Area of a circle uses which formula?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2\u03c0r"
+      },
+      {
+        "letter": "B",
+        "text": "\u03c0r\u00b2"
+      },
+      {
+        "letter": "C",
+        "text": "\u03c0d"
+      },
+      {
+        "letter": "D",
+        "text": "r\u00b2"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0026",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "What is (\u22123) \u00d7 (\u22124)?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "\u221212"
+      },
+      {
+        "letter": "B",
+        "text": "\u22127"
+      },
+      {
+        "letter": "C",
+        "text": "7"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      }
+    ],
+    "correct": "D",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0027",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Simplify 12/18.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3/4"
+      },
+      {
+        "letter": "B",
+        "text": "2/3"
+      },
+      {
+        "letter": "C",
+        "text": "6/9"
+      },
+      {
+        "letter": "D",
+        "text": "4/6"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0028",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "A fair coin, P(heads)?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0"
+      },
+      {
+        "letter": "B",
+        "text": "1/4"
+      },
+      {
+        "letter": "C",
+        "text": "1/2"
+      },
+      {
+        "letter": "D",
+        "text": "1"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0029",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Volume of a 2\u00d73\u00d74 cuboid?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "9"
+      },
+      {
+        "letter": "B",
+        "text": "14"
+      },
+      {
+        "letter": "C",
+        "text": "24"
+      },
+      {
+        "letter": "D",
+        "text": "48"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0030",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Solve x\u00b2 = 49.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "x=7 only"
+      },
+      {
+        "letter": "B",
+        "text": "x=\u22127 only"
+      },
+      {
+        "letter": "C",
+        "text": "x=\u00b17"
+      },
+      {
+        "letter": "D",
+        "text": "x=14"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0031",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Solve x\u00b2 \u2212 5x + 6 = 0.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 6"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3"
+      },
+      {
+        "letter": "C",
+        "text": "\u22122 and \u22123"
+      },
+      {
+        "letter": "D",
+        "text": "5 and 6"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0032",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Sin 30\u00b0 equals?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0"
+      },
+      {
+        "letter": "B",
+        "text": "1/2"
+      },
+      {
+        "letter": "C",
+        "text": "\u221a3/2"
+      },
+      {
+        "letter": "D",
+        "text": "1"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0033",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Gradient of a perpendicular to y=2x?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "\u22122"
+      },
+      {
+        "letter": "C",
+        "text": "1/2"
+      },
+      {
+        "letter": "D",
+        "text": "\u22121/2"
+      }
+    ],
+    "correct": "D",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0034",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Compound interest uses?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "simple %"
+      },
+      {
+        "letter": "B",
+        "text": "(1+r)^n"
+      },
+      {
+        "letter": "C",
+        "text": "average"
+      },
+      {
+        "letter": "D",
+        "text": "ratio only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0035",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Standard form of 4500?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4.5\u00d710\u00b2"
+      },
+      {
+        "letter": "B",
+        "text": "4.5\u00d710\u00b3"
+      },
+      {
+        "letter": "C",
+        "text": "45\u00d710\u00b2"
+      },
+      {
+        "letter": "D",
+        "text": "0.45\u00d710\u2074"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0036",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Complete the square: x\u00b2 + 6x.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "(x+3)\u00b2\u22129"
+      },
+      {
+        "letter": "B",
+        "text": "(x+6)\u00b2\u221236"
+      },
+      {
+        "letter": "C",
+        "text": "(x+3)\u00b2+9"
+      },
+      {
+        "letter": "D",
+        "text": "(x\u22123)\u00b2\u22129"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0037",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "P(A and B) if independent?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "P(A)+P(B)"
+      },
+      {
+        "letter": "B",
+        "text": "P(A)\u00d7P(B)"
+      },
+      {
+        "letter": "C",
+        "text": "P(A)\u2212P(B)"
+      },
+      {
+        "letter": "D",
+        "text": "1"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0038",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Histogram frequency density is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "freq\u00f7class width"
+      },
+      {
+        "letter": "B",
+        "text": "freq\u00d7width"
+      },
+      {
+        "letter": "C",
+        "text": "midpoint"
+      },
+      {
+        "letter": "D",
+        "text": "range"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0039",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "nth term of 3, 7, 11, 15?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4n\u22121"
+      },
+      {
+        "letter": "B",
+        "text": "4n+3"
+      },
+      {
+        "letter": "C",
+        "text": "3n+1"
+      },
+      {
+        "letter": "D",
+        "text": "n+4"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0040",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Maths",
+    "question": "Cos 60\u00b0 equals?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0"
+      },
+      {
+        "letter": "B",
+        "text": "1/2"
+      },
+      {
+        "letter": "C",
+        "text": "\u221a3/2"
+      },
+      {
+        "letter": "D",
+        "text": "1"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0041",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Which is a noun?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "run"
+      },
+      {
+        "letter": "B",
+        "text": "happy"
+      },
+      {
+        "letter": "C",
+        "text": "dog"
+      },
+      {
+        "letter": "D",
+        "text": "quickly"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0042",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Choose the correct sentence.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "i am happy."
+      },
+      {
+        "letter": "B",
+        "text": "I am happy."
+      },
+      {
+        "letter": "C",
+        "text": "i Am happy."
+      },
+      {
+        "letter": "D",
+        "text": "I am Happy"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0043",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A question ends with?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "."
+      },
+      {
+        "letter": "B",
+        "text": "!"
+      },
+      {
+        "letter": "C",
+        "text": "?"
+      },
+      {
+        "letter": "D",
+        "text": ","
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0044",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Opposite of hot?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "warm"
+      },
+      {
+        "letter": "B",
+        "text": "cold"
+      },
+      {
+        "letter": "C",
+        "text": "big"
+      },
+      {
+        "letter": "D",
+        "text": "soft"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0045",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Which word rhymes with cat?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "dog"
+      },
+      {
+        "letter": "B",
+        "text": "hat"
+      },
+      {
+        "letter": "C",
+        "text": "sun"
+      },
+      {
+        "letter": "D",
+        "text": "ball"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0046",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Capital letter is needed for?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a toy"
+      },
+      {
+        "letter": "B",
+        "text": "a name"
+      },
+      {
+        "letter": "C",
+        "text": "a colour word always"
+      },
+      {
+        "letter": "D",
+        "text": "a number"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0047",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Which is a verb?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "table"
+      },
+      {
+        "letter": "B",
+        "text": "jump"
+      },
+      {
+        "letter": "C",
+        "text": "red"
+      },
+      {
+        "letter": "D",
+        "text": "book"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0048",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Plural of child?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "childs"
+      },
+      {
+        "letter": "B",
+        "text": "childes"
+      },
+      {
+        "letter": "C",
+        "text": "children"
+      },
+      {
+        "letter": "D",
+        "text": "childrens"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0049",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Which is an adjective?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "quickly"
+      },
+      {
+        "letter": "B",
+        "text": "blue"
+      },
+      {
+        "letter": "C",
+        "text": "run"
+      },
+      {
+        "letter": "D",
+        "text": "and"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0050",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Full stop is used to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "ask"
+      },
+      {
+        "letter": "B",
+        "text": "end a sentence"
+      },
+      {
+        "letter": "C",
+        "text": "shout"
+      },
+      {
+        "letter": "D",
+        "text": "join words"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0051",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A synonym of happy is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "sad"
+      },
+      {
+        "letter": "B",
+        "text": "joyful"
+      },
+      {
+        "letter": "C",
+        "text": "angry"
+      },
+      {
+        "letter": "D",
+        "text": "tired"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0052",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Which is a fronted adverbial?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The dog."
+      },
+      {
+        "letter": "B",
+        "text": "Yesterday, we left."
+      },
+      {
+        "letter": "C",
+        "text": "Blue."
+      },
+      {
+        "letter": "D",
+        "text": "And then."
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0053",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Direct speech needs?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "brackets"
+      },
+      {
+        "letter": "B",
+        "text": "speech marks"
+      },
+      {
+        "letter": "C",
+        "text": "dashes only"
+      },
+      {
+        "letter": "D",
+        "text": "no punctuation"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0054",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Antonym of ancient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "old"
+      },
+      {
+        "letter": "B",
+        "text": "modern"
+      },
+      {
+        "letter": "C",
+        "text": "historic"
+      },
+      {
+        "letter": "D",
+        "text": "past"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0055",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A metaphor says something?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "is like"
+      },
+      {
+        "letter": "B",
+        "text": "is something else"
+      },
+      {
+        "letter": "C",
+        "text": "happened once"
+      },
+      {
+        "letter": "D",
+        "text": "is a list"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0056",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Which is a subordinate clause?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "She ran."
+      },
+      {
+        "letter": "B",
+        "text": "because it rained"
+      },
+      {
+        "letter": "C",
+        "text": "The cat."
+      },
+      {
+        "letter": "D",
+        "text": "Stop!"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0057",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Past tense of go?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "goed"
+      },
+      {
+        "letter": "B",
+        "text": "went"
+      },
+      {
+        "letter": "C",
+        "text": "gone"
+      },
+      {
+        "letter": "D",
+        "text": "going"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0058",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A paragraph is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "one word"
+      },
+      {
+        "letter": "B",
+        "text": "a group of sentences on one idea"
+      },
+      {
+        "letter": "C",
+        "text": "a comma"
+      },
+      {
+        "letter": "D",
+        "text": "a title only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0059",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Which is formal?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "gonna"
+      },
+      {
+        "letter": "B",
+        "text": "cannot"
+      },
+      {
+        "letter": "C",
+        "text": "yeah"
+      },
+      {
+        "letter": "D",
+        "text": "wanna"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0060",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Homophones sound?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "different"
+      },
+      {
+        "letter": "B",
+        "text": "the same"
+      },
+      {
+        "letter": "C",
+        "text": "silent"
+      },
+      {
+        "letter": "D",
+        "text": "like numbers"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0061",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A protagonist is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "the setting"
+      },
+      {
+        "letter": "B",
+        "text": "the main character"
+      },
+      {
+        "letter": "C",
+        "text": "the villain only"
+      },
+      {
+        "letter": "D",
+        "text": "the narrator always"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0062",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Alliteration is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "repeated sounds"
+      },
+      {
+        "letter": "B",
+        "text": "a rhyme scheme"
+      },
+      {
+        "letter": "C",
+        "text": "a paragraph"
+      },
+      {
+        "letter": "D",
+        "text": "a comma"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0063",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Which is a complex sentence?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I ran."
+      },
+      {
+        "letter": "B",
+        "text": "I ran and jumped."
+      },
+      {
+        "letter": "C",
+        "text": "I ran because I was late."
+      },
+      {
+        "letter": "D",
+        "text": "Run!"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0064",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Inference means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "copying"
+      },
+      {
+        "letter": "B",
+        "text": "reading between the lines"
+      },
+      {
+        "letter": "C",
+        "text": "spelling"
+      },
+      {
+        "letter": "D",
+        "text": "listing"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0065",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A soliloquy is spoken?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "to the audience alone"
+      },
+      {
+        "letter": "B",
+        "text": "by a crowd"
+      },
+      {
+        "letter": "C",
+        "text": "in a letter"
+      },
+      {
+        "letter": "D",
+        "text": "as a stage direction"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0066",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Which is persuasive?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "perhaps"
+      },
+      {
+        "letter": "B",
+        "text": "must"
+      },
+      {
+        "letter": "C",
+        "text": "maybe"
+      },
+      {
+        "letter": "D",
+        "text": "sometimes only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0067",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Personification gives objects?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "numbers"
+      },
+      {
+        "letter": "B",
+        "text": "human qualities"
+      },
+      {
+        "letter": "C",
+        "text": "dates"
+      },
+      {
+        "letter": "D",
+        "text": "titles"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0068",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A semicolon can join?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "unrelated words"
+      },
+      {
+        "letter": "B",
+        "text": "two related independent clauses"
+      },
+      {
+        "letter": "C",
+        "text": "a question only"
+      },
+      {
+        "letter": "D",
+        "text": "a title"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0069",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Genre of Macbeth?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "comedy"
+      },
+      {
+        "letter": "B",
+        "text": "tragedy"
+      },
+      {
+        "letter": "C",
+        "text": "sci-fi"
+      },
+      {
+        "letter": "D",
+        "text": "diary"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0070",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Tone means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "the writer's attitude"
+      },
+      {
+        "letter": "B",
+        "text": "the font"
+      },
+      {
+        "letter": "C",
+        "text": "the page number"
+      },
+      {
+        "letter": "D",
+        "text": "the plot only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0071",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "An unreliable narrator?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "always tells truth"
+      },
+      {
+        "letter": "B",
+        "text": "may mislead the reader"
+      },
+      {
+        "letter": "C",
+        "text": "is the author"
+      },
+      {
+        "letter": "D",
+        "text": "is silent"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0072",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Iambic pentameter has?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5 stressed beats a line"
+      },
+      {
+        "letter": "B",
+        "text": "10 paragraphs"
+      },
+      {
+        "letter": "C",
+        "text": "3 acts"
+      },
+      {
+        "letter": "D",
+        "text": "one rhyme"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0073",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A rhetorical question expects?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a long essay"
+      },
+      {
+        "letter": "B",
+        "text": "no direct answer"
+      },
+      {
+        "letter": "C",
+        "text": "a number"
+      },
+      {
+        "letter": "D",
+        "text": "a map"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0074",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Juxtaposition places ideas?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "apart forever"
+      },
+      {
+        "letter": "B",
+        "text": "side by side for contrast"
+      },
+      {
+        "letter": "C",
+        "text": "in a list of dates"
+      },
+      {
+        "letter": "D",
+        "text": "in footnotes"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0075",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "GCSE English Language Paper 1 focuses on?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "19th-century non-fiction only"
+      },
+      {
+        "letter": "B",
+        "text": "fiction reading and creative writing"
+      },
+      {
+        "letter": "C",
+        "text": "only speaking"
+      },
+      {
+        "letter": "D",
+        "text": "only spelling"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0076",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A motif is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a repeated idea or image"
+      },
+      {
+        "letter": "B",
+        "text": "a single comma"
+      },
+      {
+        "letter": "C",
+        "text": "the title page"
+      },
+      {
+        "letter": "D",
+        "text": "a bibliography"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0077",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Active voice: the subject?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "receives the action"
+      },
+      {
+        "letter": "B",
+        "text": "does the action"
+      },
+      {
+        "letter": "C",
+        "text": "is missing"
+      },
+      {
+        "letter": "D",
+        "text": "is the object"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0078",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Context in literature means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "historical and social setting"
+      },
+      {
+        "letter": "B",
+        "text": "only the font"
+      },
+      {
+        "letter": "C",
+        "text": "the exam time"
+      },
+      {
+        "letter": "D",
+        "text": "the cover"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0079",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "A thesis statement is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a random fact"
+      },
+      {
+        "letter": "B",
+        "text": "the main argument"
+      },
+      {
+        "letter": "C",
+        "text": "a quotation mark"
+      },
+      {
+        "letter": "D",
+        "text": "a stage direction"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0080",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "English",
+    "question": "Catharsis is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a rhyme"
+      },
+      {
+        "letter": "B",
+        "text": "emotional release in tragedy"
+      },
+      {
+        "letter": "C",
+        "text": "a comma splice"
+      },
+      {
+        "letter": "D",
+        "text": "a footnote"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0081",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Plants need what to grow?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "only darkness"
+      },
+      {
+        "letter": "B",
+        "text": "light and water"
+      },
+      {
+        "letter": "C",
+        "text": "only salt"
+      },
+      {
+        "letter": "D",
+        "text": "only plastic"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0082",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Which is a living thing?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "rock"
+      },
+      {
+        "letter": "B",
+        "text": "tree"
+      },
+      {
+        "letter": "C",
+        "text": "cup"
+      },
+      {
+        "letter": "D",
+        "text": "shoe"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0083",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Ice is water in which state?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "gas"
+      },
+      {
+        "letter": "B",
+        "text": "solid"
+      },
+      {
+        "letter": "C",
+        "text": "liquid"
+      },
+      {
+        "letter": "D",
+        "text": "plasma"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0084",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "We hear with our?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "eyes"
+      },
+      {
+        "letter": "B",
+        "text": "ears"
+      },
+      {
+        "letter": "C",
+        "text": "knees"
+      },
+      {
+        "letter": "D",
+        "text": "elbows"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0085",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "The Sun rises in the?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "west"
+      },
+      {
+        "letter": "B",
+        "text": "east"
+      },
+      {
+        "letter": "C",
+        "text": "north"
+      },
+      {
+        "letter": "D",
+        "text": "south"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0086",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Which material is waterproof?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "tissue"
+      },
+      {
+        "letter": "B",
+        "text": "plastic"
+      },
+      {
+        "letter": "C",
+        "text": "sponge"
+      },
+      {
+        "letter": "D",
+        "text": "paper towel"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0087",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Animals that eat plants are?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "herbivores"
+      },
+      {
+        "letter": "B",
+        "text": "carnivores"
+      },
+      {
+        "letter": "C",
+        "text": "metals"
+      },
+      {
+        "letter": "D",
+        "text": "rocks"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0088",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "A push or a pull is a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "force"
+      },
+      {
+        "letter": "B",
+        "text": "colour"
+      },
+      {
+        "letter": "C",
+        "text": "season"
+      },
+      {
+        "letter": "D",
+        "text": "shadow"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0089",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Shadows are made when light is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "blocked"
+      },
+      {
+        "letter": "B",
+        "text": "created by ice"
+      },
+      {
+        "letter": "C",
+        "text": "a sound"
+      },
+      {
+        "letter": "D",
+        "text": "a smell"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0090",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Humans need air to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "float"
+      },
+      {
+        "letter": "B",
+        "text": "breathe"
+      },
+      {
+        "letter": "C",
+        "text": "rust"
+      },
+      {
+        "letter": "D",
+        "text": "dissolve"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0091",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "The force that pulls objects down is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "magnetism"
+      },
+      {
+        "letter": "B",
+        "text": "gravity"
+      },
+      {
+        "letter": "C",
+        "text": "friction only"
+      },
+      {
+        "letter": "D",
+        "text": "electricity"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0092",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "A complete circuit needs?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a gap"
+      },
+      {
+        "letter": "B",
+        "text": "a closed loop"
+      },
+      {
+        "letter": "C",
+        "text": "only a bulb"
+      },
+      {
+        "letter": "D",
+        "text": "only tape"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0093",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Water boils at?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0\u00b0C"
+      },
+      {
+        "letter": "B",
+        "text": "50\u00b0C"
+      },
+      {
+        "letter": "C",
+        "text": "100\u00b0C"
+      },
+      {
+        "letter": "D",
+        "text": "200\u00b0C"
+      }
+    ],
+    "correct": "C",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0094",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "The Earth orbits the?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Moon"
+      },
+      {
+        "letter": "B",
+        "text": "Sun"
+      },
+      {
+        "letter": "C",
+        "text": "Mars"
+      },
+      {
+        "letter": "D",
+        "text": "Venus"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0095",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Which is a conductor?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "wood"
+      },
+      {
+        "letter": "B",
+        "text": "copper"
+      },
+      {
+        "letter": "C",
+        "text": "rubber"
+      },
+      {
+        "letter": "D",
+        "text": "plastic"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0096",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Solids keep their?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "shape"
+      },
+      {
+        "letter": "B",
+        "text": "smell only"
+      },
+      {
+        "letter": "C",
+        "text": "orbit"
+      },
+      {
+        "letter": "D",
+        "text": "voltage"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0097",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Teeth used for cutting are?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "molars"
+      },
+      {
+        "letter": "B",
+        "text": "incisors"
+      },
+      {
+        "letter": "C",
+        "text": "roots"
+      },
+      {
+        "letter": "D",
+        "text": "gums"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0098",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Day and night are caused by?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Earth's rotation"
+      },
+      {
+        "letter": "B",
+        "text": "the Moon eating the Sun"
+      },
+      {
+        "letter": "C",
+        "text": "clouds"
+      },
+      {
+        "letter": "D",
+        "text": "tides only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0099",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "A food chain starts with a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "predator"
+      },
+      {
+        "letter": "B",
+        "text": "producer"
+      },
+      {
+        "letter": "C",
+        "text": "rock"
+      },
+      {
+        "letter": "D",
+        "text": "metal"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0100",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Friction can?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "slow things down"
+      },
+      {
+        "letter": "B",
+        "text": "remove gravity"
+      },
+      {
+        "letter": "C",
+        "text": "create planets"
+      },
+      {
+        "letter": "D",
+        "text": "boil water alone"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0101",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "An atom's nucleus contains?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "only electrons"
+      },
+      {
+        "letter": "B",
+        "text": "protons and neutrons"
+      },
+      {
+        "letter": "C",
+        "text": "only photons"
+      },
+      {
+        "letter": "D",
+        "text": "only ions"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0102",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Speed = ?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "mass \u00d7 acceleration"
+      },
+      {
+        "letter": "B",
+        "text": "distance \u00f7 time"
+      },
+      {
+        "letter": "C",
+        "text": "force \u00d7 distance"
+      },
+      {
+        "letter": "D",
+        "text": "voltage \u00d7 current"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0103",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Acids turn universal indicator?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "blue/green to red"
+      },
+      {
+        "letter": "B",
+        "text": "always purple"
+      },
+      {
+        "letter": "C",
+        "text": "clear"
+      },
+      {
+        "letter": "D",
+        "text": "magnetic"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0104",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Photosynthesis produces?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "carbon dioxide only"
+      },
+      {
+        "letter": "B",
+        "text": "glucose and oxygen"
+      },
+      {
+        "letter": "C",
+        "text": "salt"
+      },
+      {
+        "letter": "D",
+        "text": "nitrogen only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0105",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "A series circuit has?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "one path"
+      },
+      {
+        "letter": "B",
+        "text": "many independent paths"
+      },
+      {
+        "letter": "C",
+        "text": "no current"
+      },
+      {
+        "letter": "D",
+        "text": "only magnets"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0106",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Density = ?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "mass \u00f7 volume"
+      },
+      {
+        "letter": "B",
+        "text": "volume \u00f7 mass"
+      },
+      {
+        "letter": "C",
+        "text": "force \u00f7 area"
+      },
+      {
+        "letter": "D",
+        "text": "energy \u00f7 time"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0107",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Which is a chemical change?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "melting ice"
+      },
+      {
+        "letter": "B",
+        "text": "burning wood"
+      },
+      {
+        "letter": "C",
+        "text": "dissolving sugar"
+      },
+      {
+        "letter": "D",
+        "text": "bending wire"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0108",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "White light is split by a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "magnet"
+      },
+      {
+        "letter": "B",
+        "text": "prism"
+      },
+      {
+        "letter": "C",
+        "text": "resistor"
+      },
+      {
+        "letter": "D",
+        "text": "thermometer"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0109",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Respiration releases energy from?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "metal"
+      },
+      {
+        "letter": "B",
+        "text": "glucose"
+      },
+      {
+        "letter": "C",
+        "text": "rock"
+      },
+      {
+        "letter": "D",
+        "text": "glass"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0110",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "The periodic table arranges elements by?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "colour"
+      },
+      {
+        "letter": "B",
+        "text": "atomic number"
+      },
+      {
+        "letter": "C",
+        "text": "price"
+      },
+      {
+        "letter": "D",
+        "text": "size of jar"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0111",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Newton's second law is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "F=ma"
+      },
+      {
+        "letter": "B",
+        "text": "V=IR"
+      },
+      {
+        "letter": "C",
+        "text": "E=mc\u00b2 only as chemistry"
+      },
+      {
+        "letter": "D",
+        "text": "P=IV only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0112",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "A catalyst?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "is used up fully"
+      },
+      {
+        "letter": "B",
+        "text": "speeds a reaction"
+      },
+      {
+        "letter": "C",
+        "text": "stops all reactions"
+      },
+      {
+        "letter": "D",
+        "text": "changes mass of products"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0113",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Ionising radiation includes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "sound"
+      },
+      {
+        "letter": "B",
+        "text": "alpha, beta, gamma"
+      },
+      {
+        "letter": "C",
+        "text": "only visible light"
+      },
+      {
+        "letter": "D",
+        "text": "only radio"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0114",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Specific heat capacity is energy to raise?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 kg by 1\u00b0C"
+      },
+      {
+        "letter": "B",
+        "text": "1 g by 10\u00b0C"
+      },
+      {
+        "letter": "C",
+        "text": "any mass by 100\u00b0C"
+      },
+      {
+        "letter": "D",
+        "text": "volume only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0115",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Homeostasis keeps?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "internal conditions stable"
+      },
+      {
+        "letter": "B",
+        "text": "orbits circular"
+      },
+      {
+        "letter": "C",
+        "text": "metals shiny"
+      },
+      {
+        "letter": "D",
+        "text": "acids strong"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0116",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Ohm's law is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "V=IR"
+      },
+      {
+        "letter": "B",
+        "text": "F=ma"
+      },
+      {
+        "letter": "C",
+        "text": "pV=nRT only"
+      },
+      {
+        "letter": "D",
+        "text": "E=hf"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0117",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "A covalent bond shares?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "electrons"
+      },
+      {
+        "letter": "B",
+        "text": "protons only"
+      },
+      {
+        "letter": "C",
+        "text": "neutrons"
+      },
+      {
+        "letter": "D",
+        "text": "nuclei"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0118",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Momentum = ?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "mass \u00d7 velocity"
+      },
+      {
+        "letter": "B",
+        "text": "force \u00d7 time only"
+      },
+      {
+        "letter": "C",
+        "text": "energy \u00d7 distance"
+      },
+      {
+        "letter": "D",
+        "text": "charge \u00d7 voltage"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0119",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Biodiversity means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "one species"
+      },
+      {
+        "letter": "B",
+        "text": "variety of life"
+      },
+      {
+        "letter": "C",
+        "text": "only plants"
+      },
+      {
+        "letter": "D",
+        "text": "only climate"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0120",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Science",
+    "question": "Half-life is time for activity to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "double"
+      },
+      {
+        "letter": "B",
+        "text": "halve"
+      },
+      {
+        "letter": "C",
+        "text": "stop forever"
+      },
+      {
+        "letter": "D",
+        "text": "become light"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0121",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Which part of a plant takes in water?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "flower"
+      },
+      {
+        "letter": "B",
+        "text": "root"
+      },
+      {
+        "letter": "C",
+        "text": "petal"
+      },
+      {
+        "letter": "D",
+        "text": "seed coat only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0122",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Fish live in?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "nests in trees"
+      },
+      {
+        "letter": "B",
+        "text": "water"
+      },
+      {
+        "letter": "C",
+        "text": "deserts only"
+      },
+      {
+        "letter": "D",
+        "text": "ovens"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0123",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Baby plants grow from?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "rocks"
+      },
+      {
+        "letter": "B",
+        "text": "seeds"
+      },
+      {
+        "letter": "C",
+        "text": "clouds"
+      },
+      {
+        "letter": "D",
+        "text": "metal"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0124",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "We use our nose to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "see"
+      },
+      {
+        "letter": "B",
+        "text": "smell"
+      },
+      {
+        "letter": "C",
+        "text": "hear"
+      },
+      {
+        "letter": "D",
+        "text": "taste only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0125",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "A bird has?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "fur"
+      },
+      {
+        "letter": "B",
+        "text": "feathers"
+      },
+      {
+        "letter": "C",
+        "text": "scales only"
+      },
+      {
+        "letter": "D",
+        "text": "shells"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0126",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Leaves are usually?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "blue"
+      },
+      {
+        "letter": "B",
+        "text": "green"
+      },
+      {
+        "letter": "C",
+        "text": "metal"
+      },
+      {
+        "letter": "D",
+        "text": "glass"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0127",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Humans are?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "plants"
+      },
+      {
+        "letter": "B",
+        "text": "animals"
+      },
+      {
+        "letter": "C",
+        "text": "rocks"
+      },
+      {
+        "letter": "D",
+        "text": "machines"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0128",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Milk comes from?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "trees"
+      },
+      {
+        "letter": "B",
+        "text": "mammals such as cows"
+      },
+      {
+        "letter": "C",
+        "text": "stones"
+      },
+      {
+        "letter": "D",
+        "text": "the Sun"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0129",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "A habitat is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "where something lives"
+      },
+      {
+        "letter": "B",
+        "text": "a type of cloud"
+      },
+      {
+        "letter": "C",
+        "text": "a number"
+      },
+      {
+        "letter": "D",
+        "text": "a tool"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0130",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Bees help plants by?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "pollinating"
+      },
+      {
+        "letter": "B",
+        "text": "painting"
+      },
+      {
+        "letter": "C",
+        "text": "digging metal"
+      },
+      {
+        "letter": "D",
+        "text": "freezing"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0131",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "The heart pumps?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "air only"
+      },
+      {
+        "letter": "B",
+        "text": "blood"
+      },
+      {
+        "letter": "C",
+        "text": "soil"
+      },
+      {
+        "letter": "D",
+        "text": "light"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0132",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Lungs are for?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "digestion"
+      },
+      {
+        "letter": "B",
+        "text": "gas exchange"
+      },
+      {
+        "letter": "C",
+        "text": "hearing"
+      },
+      {
+        "letter": "D",
+        "text": "balance only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0133",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "A vertebrate has a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "shell only"
+      },
+      {
+        "letter": "B",
+        "text": "backbone"
+      },
+      {
+        "letter": "C",
+        "text": "no cells"
+      },
+      {
+        "letter": "D",
+        "text": "no organs"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0134",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Photosynthesis happens in?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "roots only"
+      },
+      {
+        "letter": "B",
+        "text": "leaves"
+      },
+      {
+        "letter": "C",
+        "text": "bones"
+      },
+      {
+        "letter": "D",
+        "text": "teeth"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0135",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Predators?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "hunt other animals"
+      },
+      {
+        "letter": "B",
+        "text": "only make food"
+      },
+      {
+        "letter": "C",
+        "text": "are always plants"
+      },
+      {
+        "letter": "D",
+        "text": "are rocks"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0136",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Seeds are dispersed by?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "wind, animals or water"
+      },
+      {
+        "letter": "B",
+        "text": "only magnets"
+      },
+      {
+        "letter": "C",
+        "text": "only electricity"
+      },
+      {
+        "letter": "D",
+        "text": "only glass"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0137",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "The skeleton?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "supports and protects"
+      },
+      {
+        "letter": "B",
+        "text": "makes oxygen"
+      },
+      {
+        "letter": "C",
+        "text": "is liquid"
+      },
+      {
+        "letter": "D",
+        "text": "is a habitat"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0138",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Amphibians can live?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "only in fire"
+      },
+      {
+        "letter": "B",
+        "text": "on land and in water"
+      },
+      {
+        "letter": "C",
+        "text": "only in space"
+      },
+      {
+        "letter": "D",
+        "text": "only in metal"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0139",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "A food web shows?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "feeding relationships"
+      },
+      {
+        "letter": "B",
+        "text": "only weather"
+      },
+      {
+        "letter": "C",
+        "text": "only maps"
+      },
+      {
+        "letter": "D",
+        "text": "only bones"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0140",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Germination is a seed?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "dying"
+      },
+      {
+        "letter": "B",
+        "text": "starting to grow"
+      },
+      {
+        "letter": "C",
+        "text": "melting"
+      },
+      {
+        "letter": "D",
+        "text": "rusting"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0141",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "The basic unit of life is the?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "atom only"
+      },
+      {
+        "letter": "B",
+        "text": "cell"
+      },
+      {
+        "letter": "C",
+        "text": "organ only"
+      },
+      {
+        "letter": "D",
+        "text": "tissue only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0142",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "DNA is found in the?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "cell wall only"
+      },
+      {
+        "letter": "B",
+        "text": "nucleus"
+      },
+      {
+        "letter": "C",
+        "text": "vacuole only"
+      },
+      {
+        "letter": "D",
+        "text": "chloroplast only in animals"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0143",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Mitosis produces?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "gametes"
+      },
+      {
+        "letter": "B",
+        "text": "genetically identical cells"
+      },
+      {
+        "letter": "C",
+        "text": "only sperm"
+      },
+      {
+        "letter": "D",
+        "text": "only eggs"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0144",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Enzymes are?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "biological catalysts"
+      },
+      {
+        "letter": "B",
+        "text": "types of bone"
+      },
+      {
+        "letter": "C",
+        "text": "planets"
+      },
+      {
+        "letter": "D",
+        "text": "metals"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0145",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Diffusion is movement from?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "low to high"
+      },
+      {
+        "letter": "B",
+        "text": "high to low concentration"
+      },
+      {
+        "letter": "C",
+        "text": "cold to hot only"
+      },
+      {
+        "letter": "D",
+        "text": "solid to plasma"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0146",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Xylem transports?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "sugars down"
+      },
+      {
+        "letter": "B",
+        "text": "water and minerals up"
+      },
+      {
+        "letter": "C",
+        "text": "blood"
+      },
+      {
+        "letter": "D",
+        "text": "air only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0147",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Aerobic respiration needs?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "oxygen"
+      },
+      {
+        "letter": "B",
+        "text": "no oxygen"
+      },
+      {
+        "letter": "C",
+        "text": "only nitrogen"
+      },
+      {
+        "letter": "D",
+        "text": "only helium"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0148",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Pathogens include?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "viruses and bacteria"
+      },
+      {
+        "letter": "B",
+        "text": "only rocks"
+      },
+      {
+        "letter": "C",
+        "text": "only vitamins"
+      },
+      {
+        "letter": "D",
+        "text": "only fibres"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0149",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "The menstrual cycle is about?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "reproduction"
+      },
+      {
+        "letter": "B",
+        "text": "digestion of metal"
+      },
+      {
+        "letter": "C",
+        "text": "vision"
+      },
+      {
+        "letter": "D",
+        "text": "hearing"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0150",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Classification groups organisms by?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "shared features"
+      },
+      {
+        "letter": "B",
+        "text": "price"
+      },
+      {
+        "letter": "C",
+        "text": "colour of book"
+      },
+      {
+        "letter": "D",
+        "text": "exam board"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0151",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Meiosis produces?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "identical body cells"
+      },
+      {
+        "letter": "B",
+        "text": "gametes with half the chromosomes"
+      },
+      {
+        "letter": "C",
+        "text": "only muscle"
+      },
+      {
+        "letter": "D",
+        "text": "only bone"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0152",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Natural selection favours?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "traits that aid survival"
+      },
+      {
+        "letter": "B",
+        "text": "random unused traits always"
+      },
+      {
+        "letter": "C",
+        "text": "only size"
+      },
+      {
+        "letter": "D",
+        "text": "only colour of fur always"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0153",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "A gene is a section of?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "lipid"
+      },
+      {
+        "letter": "B",
+        "text": "DNA"
+      },
+      {
+        "letter": "C",
+        "text": "starch"
+      },
+      {
+        "letter": "D",
+        "text": "water"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0154",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Osmosis is diffusion of?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "water across a membrane"
+      },
+      {
+        "letter": "B",
+        "text": "solids through bone"
+      },
+      {
+        "letter": "C",
+        "text": "light through glass"
+      },
+      {
+        "letter": "D",
+        "text": "sound through air"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0155",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "The endocrine system uses?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "hormones"
+      },
+      {
+        "letter": "B",
+        "text": "only nerves"
+      },
+      {
+        "letter": "C",
+        "text": "only bones"
+      },
+      {
+        "letter": "D",
+        "text": "only tendons"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0156",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Antibiotics treat?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "bacterial infections"
+      },
+      {
+        "letter": "B",
+        "text": "viral colds reliably"
+      },
+      {
+        "letter": "C",
+        "text": "broken bones"
+      },
+      {
+        "letter": "D",
+        "text": "poor eyesight"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0157",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "A trophic level is a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "feeding level"
+      },
+      {
+        "letter": "B",
+        "text": "bone type"
+      },
+      {
+        "letter": "C",
+        "text": "blood group"
+      },
+      {
+        "letter": "D",
+        "text": "eye colour"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0158",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Stem cells can?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "differentiate into other cell types"
+      },
+      {
+        "letter": "B",
+        "text": "only die"
+      },
+      {
+        "letter": "C",
+        "text": "only make bone always"
+      },
+      {
+        "letter": "D",
+        "text": "only make chlorophyll in humans"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0159",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Homeostasis example?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "keeping body temperature stable"
+      },
+      {
+        "letter": "B",
+        "text": "changing species"
+      },
+      {
+        "letter": "C",
+        "text": "orbiting"
+      },
+      {
+        "letter": "D",
+        "text": "rusting"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0160",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Biology",
+    "question": "Genetic engineering changes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "an organism's DNA"
+      },
+      {
+        "letter": "B",
+        "text": "only its name"
+      },
+      {
+        "letter": "C",
+        "text": "only its habitat label"
+      },
+      {
+        "letter": "D",
+        "text": "only its mass on a scale"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0161",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "The UK is in which continent?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Africa"
+      },
+      {
+        "letter": "B",
+        "text": "Europe"
+      },
+      {
+        "letter": "C",
+        "text": "Asia"
+      },
+      {
+        "letter": "D",
+        "text": "South America"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0162",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A map key explains?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "symbols"
+      },
+      {
+        "letter": "B",
+        "text": "the weather tomorrow only"
+      },
+      {
+        "letter": "C",
+        "text": "prices"
+      },
+      {
+        "letter": "D",
+        "text": "exam marks"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0163",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "The sea is made of?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "sand only"
+      },
+      {
+        "letter": "B",
+        "text": "salt water"
+      },
+      {
+        "letter": "C",
+        "text": "milk"
+      },
+      {
+        "letter": "D",
+        "text": "oil only"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0164",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "North is shown on a compass as?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "S"
+      },
+      {
+        "letter": "B",
+        "text": "N"
+      },
+      {
+        "letter": "C",
+        "text": "E"
+      },
+      {
+        "letter": "D",
+        "text": "W"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0165",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A city is usually?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "larger than a village"
+      },
+      {
+        "letter": "B",
+        "text": "smaller than a house"
+      },
+      {
+        "letter": "C",
+        "text": "a type of cloud"
+      },
+      {
+        "letter": "D",
+        "text": "a river"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0166",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Rain comes from?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "clouds"
+      },
+      {
+        "letter": "B",
+        "text": "rocks"
+      },
+      {
+        "letter": "C",
+        "text": "roads"
+      },
+      {
+        "letter": "D",
+        "text": "books"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0167",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Which is a country in the UK?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Spain"
+      },
+      {
+        "letter": "B",
+        "text": "Wales"
+      },
+      {
+        "letter": "C",
+        "text": "France"
+      },
+      {
+        "letter": "D",
+        "text": "Italy"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0168",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A beach is next to the?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "sea"
+      },
+      {
+        "letter": "B",
+        "text": "mountain top only"
+      },
+      {
+        "letter": "C",
+        "text": "desert centre"
+      },
+      {
+        "letter": "D",
+        "text": "cave only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0169",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Winter is usually?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "hotter"
+      },
+      {
+        "letter": "B",
+        "text": "colder"
+      },
+      {
+        "letter": "C",
+        "text": "always dry everywhere"
+      },
+      {
+        "letter": "D",
+        "text": "always sunny"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0170",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "We use an atlas to find?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "places"
+      },
+      {
+        "letter": "B",
+        "text": "spellings only"
+      },
+      {
+        "letter": "C",
+        "text": "equations"
+      },
+      {
+        "letter": "D",
+        "text": "songs"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0171",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "The River Thames flows through?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Manchester"
+      },
+      {
+        "letter": "B",
+        "text": "London"
+      },
+      {
+        "letter": "C",
+        "text": "Edinburgh"
+      },
+      {
+        "letter": "D",
+        "text": "Belfast"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0172",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A volcano erupts?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "lava"
+      },
+      {
+        "letter": "B",
+        "text": "ice only"
+      },
+      {
+        "letter": "C",
+        "text": "sand only"
+      },
+      {
+        "letter": "D",
+        "text": "salt"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0173",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "The equator is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a line around the middle of Earth"
+      },
+      {
+        "letter": "B",
+        "text": "the North Pole"
+      },
+      {
+        "letter": "C",
+        "text": "a UK county"
+      },
+      {
+        "letter": "D",
+        "text": "a sea"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0174",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Deforestation means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "planting only"
+      },
+      {
+        "letter": "B",
+        "text": "cutting down forests"
+      },
+      {
+        "letter": "C",
+        "text": "building rivers"
+      },
+      {
+        "letter": "D",
+        "text": "freezing seas"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0175",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A drought is a long time with little?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "rain"
+      },
+      {
+        "letter": "B",
+        "text": "wind only"
+      },
+      {
+        "letter": "C",
+        "text": "snow in the Sahara always"
+      },
+      {
+        "letter": "D",
+        "text": "traffic"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0176",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Contour lines show?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "height"
+      },
+      {
+        "letter": "B",
+        "text": "population only"
+      },
+      {
+        "letter": "C",
+        "text": "bus routes only"
+      },
+      {
+        "letter": "D",
+        "text": "rainfall only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0177",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Which is a renewable resource?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "coal"
+      },
+      {
+        "letter": "B",
+        "text": "wind"
+      },
+      {
+        "letter": "C",
+        "text": "oil"
+      },
+      {
+        "letter": "D",
+        "text": "natural gas"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0178",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "An earthquake is caused by?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "moving plates"
+      },
+      {
+        "letter": "B",
+        "text": "the Moon landing"
+      },
+      {
+        "letter": "C",
+        "text": "tides only"
+      },
+      {
+        "letter": "D",
+        "text": "clouds"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0179",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Biomes include?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "desert and rainforest"
+      },
+      {
+        "letter": "B",
+        "text": "only cities"
+      },
+      {
+        "letter": "C",
+        "text": "only roads"
+      },
+      {
+        "letter": "D",
+        "text": "only ports"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0180",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Grid references help you?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "locate a place on a map"
+      },
+      {
+        "letter": "B",
+        "text": "cook"
+      },
+      {
+        "letter": "C",
+        "text": "spell"
+      },
+      {
+        "letter": "D",
+        "text": "count money"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0181",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Plate tectonics explains?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "movement of Earth's plates"
+      },
+      {
+        "letter": "B",
+        "text": "only weather"
+      },
+      {
+        "letter": "C",
+        "text": "only population"
+      },
+      {
+        "letter": "D",
+        "text": "only trade"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0182",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Urbanisation is growth of?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "cities"
+      },
+      {
+        "letter": "B",
+        "text": "forests only"
+      },
+      {
+        "letter": "C",
+        "text": "ice sheets only"
+      },
+      {
+        "letter": "D",
+        "text": "deserts only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0183",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A meander is a bend in a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "river"
+      },
+      {
+        "letter": "B",
+        "text": "road sign"
+      },
+      {
+        "letter": "C",
+        "text": "cloud"
+      },
+      {
+        "letter": "D",
+        "text": "coastal cliff only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0184",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "HDI measures?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "development"
+      },
+      {
+        "letter": "B",
+        "text": "only rainfall"
+      },
+      {
+        "letter": "C",
+        "text": "only height"
+      },
+      {
+        "letter": "D",
+        "text": "only wind"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0185",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Prevailing wind is the wind that?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "blows most often"
+      },
+      {
+        "letter": "B",
+        "text": "never blows"
+      },
+      {
+        "letter": "C",
+        "text": "is only at night"
+      },
+      {
+        "letter": "D",
+        "text": "is only at sea"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0186",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A delta forms where a river?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "meets the sea and drops sediment"
+      },
+      {
+        "letter": "B",
+        "text": "starts"
+      },
+      {
+        "letter": "C",
+        "text": "freezes"
+      },
+      {
+        "letter": "D",
+        "text": "goes underground always"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0187",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Globalisation means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "increasing worldwide connections"
+      },
+      {
+        "letter": "B",
+        "text": "only local farming"
+      },
+      {
+        "letter": "C",
+        "text": "only one language forever"
+      },
+      {
+        "letter": "D",
+        "text": "only one city"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0188",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Which is a primary industry?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "farming"
+      },
+      {
+        "letter": "B",
+        "text": "banking"
+      },
+      {
+        "letter": "C",
+        "text": "teaching"
+      },
+      {
+        "letter": "D",
+        "text": "retail"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0189",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Climate is weather over a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "long period"
+      },
+      {
+        "letter": "B",
+        "text": "single hour"
+      },
+      {
+        "letter": "C",
+        "text": "single cloud"
+      },
+      {
+        "letter": "D",
+        "text": "single street"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0190",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Sustainable development meets needs without?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "harming future generations"
+      },
+      {
+        "letter": "B",
+        "text": "using any resources"
+      },
+      {
+        "letter": "C",
+        "text": "any jobs"
+      },
+      {
+        "letter": "D",
+        "text": "any maps"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0191",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A constructive plate boundary?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "plates move apart"
+      },
+      {
+        "letter": "B",
+        "text": "plates only collide"
+      },
+      {
+        "letter": "C",
+        "text": "plates never move"
+      },
+      {
+        "letter": "D",
+        "text": "is only under cities"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0192",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Demographic transition describes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "population change over time"
+      },
+      {
+        "letter": "B",
+        "text": "only rainfall"
+      },
+      {
+        "letter": "C",
+        "text": "only soil"
+      },
+      {
+        "letter": "D",
+        "text": "only trade routes"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0193",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Longshore drift moves?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "beach material along the coast"
+      },
+      {
+        "letter": "B",
+        "text": "magma only"
+      },
+      {
+        "letter": "C",
+        "text": "glaciers uphill always"
+      },
+      {
+        "letter": "D",
+        "text": "cities inland"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0194",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A mega-city has over?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10 million people"
+      },
+      {
+        "letter": "B",
+        "text": "10 thousand"
+      },
+      {
+        "letter": "C",
+        "text": "100 people"
+      },
+      {
+        "letter": "D",
+        "text": "1 million houses only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0195",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Carbon footprint measures?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "greenhouse gas impact"
+      },
+      {
+        "letter": "B",
+        "text": "shoe size"
+      },
+      {
+        "letter": "C",
+        "text": "map scale"
+      },
+      {
+        "letter": "D",
+        "text": "river speed"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0196",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "A flood plain is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "flat land beside a river that can flood"
+      },
+      {
+        "letter": "B",
+        "text": "a mountain peak"
+      },
+      {
+        "letter": "C",
+        "text": "a desert dune"
+      },
+      {
+        "letter": "D",
+        "text": "an urban CBD"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0197",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Fair trade aims to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "give producers a fairer price"
+      },
+      {
+        "letter": "B",
+        "text": "ban all trade"
+      },
+      {
+        "letter": "C",
+        "text": "remove all farms"
+      },
+      {
+        "letter": "D",
+        "text": "fix exchange rates only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0198",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "GIS is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "geographic information systems"
+      },
+      {
+        "letter": "B",
+        "text": "a type of glacier"
+      },
+      {
+        "letter": "C",
+        "text": "a soil"
+      },
+      {
+        "letter": "D",
+        "text": "a wind"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0199",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "Regeneration improves?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a run-down area"
+      },
+      {
+        "letter": "B",
+        "text": "only the equator"
+      },
+      {
+        "letter": "C",
+        "text": "only the poles"
+      },
+      {
+        "letter": "D",
+        "text": "only the seabed"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0200",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Geography",
+    "question": "An ecosystem service example is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "forests storing carbon"
+      },
+      {
+        "letter": "B",
+        "text": "a bus timetable"
+      },
+      {
+        "letter": "C",
+        "text": "a postcode"
+      },
+      {
+        "letter": "D",
+        "text": "a compass bearing"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0201",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "A king or queen is a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "monarch"
+      },
+      {
+        "letter": "B",
+        "text": "farmer only"
+      },
+      {
+        "letter": "C",
+        "text": "sailor only"
+      },
+      {
+        "letter": "D",
+        "text": "baker only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0202",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Great Fire of London was in?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1066"
+      },
+      {
+        "letter": "B",
+        "text": "1666"
+      },
+      {
+        "letter": "C",
+        "text": "1966"
+      },
+      {
+        "letter": "D",
+        "text": "1866"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0203",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Castles were built for?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "defence"
+      },
+      {
+        "letter": "B",
+        "text": "swimming"
+      },
+      {
+        "letter": "C",
+        "text": "flying"
+      },
+      {
+        "letter": "D",
+        "text": "printing"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0204",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Remembrance Day remembers?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "people who served in wars"
+      },
+      {
+        "letter": "B",
+        "text": "only birthdays"
+      },
+      {
+        "letter": "C",
+        "text": "only harvest"
+      },
+      {
+        "letter": "D",
+        "text": "only sports"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0205",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "A timeline shows events in?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "order of time"
+      },
+      {
+        "letter": "B",
+        "text": "order of colour"
+      },
+      {
+        "letter": "C",
+        "text": "order of size only"
+      },
+      {
+        "letter": "D",
+        "text": "order of price"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0206",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Queen Victoria's time is called?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Victorian"
+      },
+      {
+        "letter": "B",
+        "text": "Tudor"
+      },
+      {
+        "letter": "C",
+        "text": "Roman"
+      },
+      {
+        "letter": "D",
+        "text": "Stone Age"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0207",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Romans came to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Britain"
+      },
+      {
+        "letter": "B",
+        "text": "only the Moon"
+      },
+      {
+        "letter": "C",
+        "text": "only Antarctica"
+      },
+      {
+        "letter": "D",
+        "text": "only Japan in 43 AD as their first landing"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0208",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "A source from the time is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "primary"
+      },
+      {
+        "letter": "B",
+        "text": "always a novel"
+      },
+      {
+        "letter": "C",
+        "text": "always a film"
+      },
+      {
+        "letter": "D",
+        "text": "always a website"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0209",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Florence Nightingale improved?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "nursing"
+      },
+      {
+        "letter": "B",
+        "text": "railways only"
+      },
+      {
+        "letter": "C",
+        "text": "farming only"
+      },
+      {
+        "letter": "D",
+        "text": "mining only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0210",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Toys in the past were often made of?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "wood and cloth"
+      },
+      {
+        "letter": "B",
+        "text": "only plastic computers"
+      },
+      {
+        "letter": "C",
+        "text": "only smartphones"
+      },
+      {
+        "letter": "D",
+        "text": "only LEDs"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0211",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "1066 is linked to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "the Norman Conquest"
+      },
+      {
+        "letter": "B",
+        "text": "the Moon landing"
+      },
+      {
+        "letter": "C",
+        "text": "the EU"
+      },
+      {
+        "letter": "D",
+        "text": "the internet"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0212",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Henry VIII is a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tudor king"
+      },
+      {
+        "letter": "B",
+        "text": "Roman emperor"
+      },
+      {
+        "letter": "C",
+        "text": "Victorian inventor"
+      },
+      {
+        "letter": "D",
+        "text": "Saxon farmer"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0213",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Ancient Egyptians are known for?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "pyramids"
+      },
+      {
+        "letter": "B",
+        "text": "skyscrapers"
+      },
+      {
+        "letter": "C",
+        "text": "railways"
+      },
+      {
+        "letter": "D",
+        "text": "smartphones"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0214",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "World War Two ended in?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1918"
+      },
+      {
+        "letter": "B",
+        "text": "1945"
+      },
+      {
+        "letter": "C",
+        "text": "1969"
+      },
+      {
+        "letter": "D",
+        "text": "2000"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0215",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "A pharaoh was a ruler of?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Egypt"
+      },
+      {
+        "letter": "B",
+        "text": "Rome only"
+      },
+      {
+        "letter": "C",
+        "text": "Britain only"
+      },
+      {
+        "letter": "D",
+        "text": "China only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0216",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Industrial Revolution brought?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "factories and machines"
+      },
+      {
+        "letter": "B",
+        "text": "only farming by hand"
+      },
+      {
+        "letter": "C",
+        "text": "only castles"
+      },
+      {
+        "letter": "D",
+        "text": "only monasteries"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0217",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Boudica resisted the?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Romans"
+      },
+      {
+        "letter": "B",
+        "text": "Victorians"
+      },
+      {
+        "letter": "C",
+        "text": "Normans in 1066 only as a queen of Egypt"
+      },
+      {
+        "letter": "D",
+        "text": "Tudors"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0218",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Parliament makes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "laws"
+      },
+      {
+        "letter": "B",
+        "text": "weather"
+      },
+      {
+        "letter": "C",
+        "text": "rivers"
+      },
+      {
+        "letter": "D",
+        "text": "mountains"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0219",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Stone Age came?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "before metal tools were common"
+      },
+      {
+        "letter": "B",
+        "text": "after the internet"
+      },
+      {
+        "letter": "C",
+        "text": "after Victoria"
+      },
+      {
+        "letter": "D",
+        "text": "after 1945"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0220",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Evacuees in WW2 were often?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "children sent to safer areas"
+      },
+      {
+        "letter": "B",
+        "text": "only soldiers"
+      },
+      {
+        "letter": "C",
+        "text": "only kings"
+      },
+      {
+        "letter": "D",
+        "text": "only sailors"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0221",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Magna Carta (1215) limited?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "the king's power"
+      },
+      {
+        "letter": "B",
+        "text": "the Moon"
+      },
+      {
+        "letter": "C",
+        "text": "trade with Mars"
+      },
+      {
+        "letter": "D",
+        "text": "only farming tools"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0222",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Black Death was a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "pandemic"
+      },
+      {
+        "letter": "B",
+        "text": "type of castle"
+      },
+      {
+        "letter": "C",
+        "text": "battle formation"
+      },
+      {
+        "letter": "D",
+        "text": "coin"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0223",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Reformation changed?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "the Church in England"
+      },
+      {
+        "letter": "B",
+        "text": "only farming crops"
+      },
+      {
+        "letter": "C",
+        "text": "only ship design"
+      },
+      {
+        "letter": "D",
+        "text": "only coin size"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0224",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Empire means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "rule over other lands"
+      },
+      {
+        "letter": "B",
+        "text": "a single village"
+      },
+      {
+        "letter": "C",
+        "text": "a type of plough"
+      },
+      {
+        "letter": "D",
+        "text": "a river bend"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0225",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The slave trade involved?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "forced transport and sale of people"
+      },
+      {
+        "letter": "B",
+        "text": "only spices"
+      },
+      {
+        "letter": "C",
+        "text": "only maps"
+      },
+      {
+        "letter": "D",
+        "text": "only wool"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0226",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Causes of WW1 include?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "alliances and tensions in Europe"
+      },
+      {
+        "letter": "B",
+        "text": "the internet"
+      },
+      {
+        "letter": "C",
+        "text": "the Moon landing"
+      },
+      {
+        "letter": "D",
+        "text": "Brexit"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0227",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "A revolution is a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "major, often sudden change in power or society"
+      },
+      {
+        "letter": "B",
+        "text": "small spelling change"
+      },
+      {
+        "letter": "C",
+        "text": "weather front"
+      },
+      {
+        "letter": "D",
+        "text": "map symbol"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0228",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Holocaust was?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "the genocide of Jews and others by the Nazis"
+      },
+      {
+        "letter": "B",
+        "text": "a battle in 1066"
+      },
+      {
+        "letter": "C",
+        "text": "a Tudor law"
+      },
+      {
+        "letter": "D",
+        "text": "a Roman road"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0229",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Suffragettes campaigned for?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "women's right to vote"
+      },
+      {
+        "letter": "B",
+        "text": "only lower bread prices"
+      },
+      {
+        "letter": "C",
+        "text": "only new castles"
+      },
+      {
+        "letter": "D",
+        "text": "only Latin in schools"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0230",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Interpretations in history are?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "different views of the past"
+      },
+      {
+        "letter": "B",
+        "text": "only dates"
+      },
+      {
+        "letter": "C",
+        "text": "only maps"
+      },
+      {
+        "letter": "D",
+        "text": "only artefacts"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0231",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "GCSE history uses sources to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "support or challenge an interpretation"
+      },
+      {
+        "letter": "B",
+        "text": "replace all facts"
+      },
+      {
+        "letter": "C",
+        "text": "avoid evidence"
+      },
+      {
+        "letter": "D",
+        "text": "ignore context"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0232",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Treaty of Versailles (1919)?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "punished Germany after WW1"
+      },
+      {
+        "letter": "B",
+        "text": "ended WW2"
+      },
+      {
+        "letter": "C",
+        "text": "started the Romans"
+      },
+      {
+        "letter": "D",
+        "text": "created the NHS"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0233",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Appeasement in the 1930s meant?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "giving in to Hitler's demands to avoid war"
+      },
+      {
+        "letter": "B",
+        "text": "declaring war in 1914"
+      },
+      {
+        "letter": "C",
+        "text": "building the Wall in 1961 only"
+      },
+      {
+        "letter": "D",
+        "text": "joining the EEC in 1973"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0234",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The Cold War was rivalry between?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "USA and USSR"
+      },
+      {
+        "letter": "B",
+        "text": "Rome and Egypt"
+      },
+      {
+        "letter": "C",
+        "text": "Tudors and Stuarts"
+      },
+      {
+        "letter": "D",
+        "text": "only France and Spain in 1066"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0235",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Devolution in the UK gave powers to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Scotland, Wales and Northern Ireland assemblies"
+      },
+      {
+        "letter": "B",
+        "text": "only parish councils in 1215"
+      },
+      {
+        "letter": "C",
+        "text": "only the House of Lords forever"
+      },
+      {
+        "letter": "D",
+        "text": "only the monarchy"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0236",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "A turning point is an event that?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "significantly changes what follows"
+      },
+      {
+        "letter": "B",
+        "text": "has no effect"
+      },
+      {
+        "letter": "C",
+        "text": "is only a date"
+      },
+      {
+        "letter": "D",
+        "text": "is only a name"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0237",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Propaganda aims to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "influence opinion"
+      },
+      {
+        "letter": "B",
+        "text": "record temperature"
+      },
+      {
+        "letter": "C",
+        "text": "map contours"
+      },
+      {
+        "letter": "D",
+        "text": "count population only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0238",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "The NHS was founded in?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1948"
+      },
+      {
+        "letter": "B",
+        "text": "1918"
+      },
+      {
+        "letter": "C",
+        "text": "1969"
+      },
+      {
+        "letter": "D",
+        "text": "1997"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0239",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Weimar Germany faced?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "economic and political crisis after WW1"
+      },
+      {
+        "letter": "B",
+        "text": "the Norman Conquest"
+      },
+      {
+        "letter": "C",
+        "text": "the Black Death as its main 1920s event"
+      },
+      {
+        "letter": "D",
+        "text": "the Roman invasion"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0240",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "History",
+    "question": "Significance asks?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "why an event mattered"
+      },
+      {
+        "letter": "B",
+        "text": "only when it happened"
+      },
+      {
+        "letter": "C",
+        "text": "only where on a map"
+      },
+      {
+        "letter": "D",
+        "text": "only who signed"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0241",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Kindness means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "being mean"
+      },
+      {
+        "letter": "B",
+        "text": "being helpful and gentle"
+      },
+      {
+        "letter": "C",
+        "text": "taking without asking"
+      },
+      {
+        "letter": "D",
+        "text": "laughing at mistakes"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0242",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "We say thank you to show?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "rudeness"
+      },
+      {
+        "letter": "B",
+        "text": "gratitude"
+      },
+      {
+        "letter": "C",
+        "text": "anger"
+      },
+      {
+        "letter": "D",
+        "text": "fear"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0243",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Sharing means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "keeping everything"
+      },
+      {
+        "letter": "B",
+        "text": "letting others have some"
+      },
+      {
+        "letter": "C",
+        "text": "hiding toys"
+      },
+      {
+        "letter": "D",
+        "text": "shouting"
+      }
+    ],
+    "correct": "B",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0244",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Honesty means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "telling the truth"
+      },
+      {
+        "letter": "B",
+        "text": "hiding the truth"
+      },
+      {
+        "letter": "C",
+        "text": "copying"
+      },
+      {
+        "letter": "D",
+        "text": "teasing"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0245",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "A good friend?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "includes others"
+      },
+      {
+        "letter": "B",
+        "text": "leaves people out"
+      },
+      {
+        "letter": "C",
+        "text": "takes and never gives"
+      },
+      {
+        "letter": "D",
+        "text": "laughs at pain"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0246",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "We listen so we can?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "understand"
+      },
+      {
+        "letter": "B",
+        "text": "interrupt always"
+      },
+      {
+        "letter": "C",
+        "text": "ignore"
+      },
+      {
+        "letter": "D",
+        "text": "shout over"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0247",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Sorry is said when we?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "hurt someone"
+      },
+      {
+        "letter": "B",
+        "text": "win a game"
+      },
+      {
+        "letter": "C",
+        "text": "eat lunch"
+      },
+      {
+        "letter": "D",
+        "text": "draw"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0248",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Taking turns is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "fair"
+      },
+      {
+        "letter": "B",
+        "text": "unfair"
+      },
+      {
+        "letter": "C",
+        "text": "only for adults"
+      },
+      {
+        "letter": "D",
+        "text": "a type of food"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0249",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Respect means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "treating people well"
+      },
+      {
+        "letter": "B",
+        "text": "being rude"
+      },
+      {
+        "letter": "C",
+        "text": "pushing in"
+      },
+      {
+        "letter": "D",
+        "text": "cheating"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0250",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Helping at home shows?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "responsibility"
+      },
+      {
+        "letter": "B",
+        "text": "laziness"
+      },
+      {
+        "letter": "C",
+        "text": "greed"
+      },
+      {
+        "letter": "D",
+        "text": "fear"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0251",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Empathy is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "understanding how someone feels"
+      },
+      {
+        "letter": "B",
+        "text": "ignoring feelings"
+      },
+      {
+        "letter": "C",
+        "text": "only winning"
+      },
+      {
+        "letter": "D",
+        "text": "only scoring"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0252",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Integrity means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "doing right even when no one watches"
+      },
+      {
+        "letter": "B",
+        "text": "cheating if hidden"
+      },
+      {
+        "letter": "C",
+        "text": "copying answers"
+      },
+      {
+        "letter": "D",
+        "text": "blaming others"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0253",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "A bystander should?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "get help if someone is hurt"
+      },
+      {
+        "letter": "B",
+        "text": "join in bullying"
+      },
+      {
+        "letter": "C",
+        "text": "film and laugh"
+      },
+      {
+        "letter": "D",
+        "text": "walk away always without help"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0254",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Perseverance means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "keeping going"
+      },
+      {
+        "letter": "B",
+        "text": "giving up at once"
+      },
+      {
+        "letter": "C",
+        "text": "cheating"
+      },
+      {
+        "letter": "D",
+        "text": "hiding"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0255",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Fairness means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "treating people justly"
+      },
+      {
+        "letter": "B",
+        "text": "always favouring friends"
+      },
+      {
+        "letter": "C",
+        "text": "ignoring rules"
+      },
+      {
+        "letter": "D",
+        "text": "taking more"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0256",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Cyber-kindness means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "being polite online"
+      },
+      {
+        "letter": "B",
+        "text": "insulting in chats"
+      },
+      {
+        "letter": "C",
+        "text": "sharing private photos"
+      },
+      {
+        "letter": "D",
+        "text": "excluding people in group chats"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0257",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Responsibility for homework is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "the pupil's"
+      },
+      {
+        "letter": "B",
+        "text": "nobody's"
+      },
+      {
+        "letter": "C",
+        "text": "only the bus driver's"
+      },
+      {
+        "letter": "D",
+        "text": "only a stranger's"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0258",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Courage can be?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "telling the truth when it is hard"
+      },
+      {
+        "letter": "B",
+        "text": "hiding every mistake"
+      },
+      {
+        "letter": "C",
+        "text": "blaming a friend"
+      },
+      {
+        "letter": "D",
+        "text": "cheating"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0259",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Gratitude is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "being thankful"
+      },
+      {
+        "letter": "B",
+        "text": "being jealous"
+      },
+      {
+        "letter": "C",
+        "text": "being rude"
+      },
+      {
+        "letter": "D",
+        "text": "being careless"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0260",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "A team works best when people?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "cooperate"
+      },
+      {
+        "letter": "B",
+        "text": "argue to win only"
+      },
+      {
+        "letter": "C",
+        "text": "hide the ball"
+      },
+      {
+        "letter": "D",
+        "text": "ignore the plan"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0261",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Consent means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a clear, free yes"
+      },
+      {
+        "letter": "B",
+        "text": "pressure"
+      },
+      {
+        "letter": "C",
+        "text": "silence always"
+      },
+      {
+        "letter": "D",
+        "text": "a dare"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0262",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Prejudice is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "judging before knowing"
+      },
+      {
+        "letter": "B",
+        "text": "fair evidence"
+      },
+      {
+        "letter": "C",
+        "text": "a scientific method"
+      },
+      {
+        "letter": "D",
+        "text": "a timetable"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0263",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Digital footprint is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "what you leave online"
+      },
+      {
+        "letter": "B",
+        "text": "a shoe size"
+      },
+      {
+        "letter": "C",
+        "text": "a map scale"
+      },
+      {
+        "letter": "D",
+        "text": "a bus pass"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0264",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Resilience is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "recovering from setbacks"
+      },
+      {
+        "letter": "B",
+        "text": "never trying"
+      },
+      {
+        "letter": "C",
+        "text": "blaming everyone"
+      },
+      {
+        "letter": "D",
+        "text": "giving up"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0265",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Equality means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "fair access and treatment"
+      },
+      {
+        "letter": "B",
+        "text": "identical lives forced"
+      },
+      {
+        "letter": "C",
+        "text": "ignoring difference"
+      },
+      {
+        "letter": "D",
+        "text": "only sport"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0266",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "A role model?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "sets a positive example"
+      },
+      {
+        "letter": "B",
+        "text": "encourages cheating"
+      },
+      {
+        "letter": "C",
+        "text": "mocks effort"
+      },
+      {
+        "letter": "D",
+        "text": "hides help"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0267",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Critical thinking means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "checking evidence"
+      },
+      {
+        "letter": "B",
+        "text": "believing every post"
+      },
+      {
+        "letter": "C",
+        "text": "copying"
+      },
+      {
+        "letter": "D",
+        "text": "guessing always"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0268",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Conflict can be handled by?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "calm talk and compromise"
+      },
+      {
+        "letter": "B",
+        "text": "shouting first"
+      },
+      {
+        "letter": "C",
+        "text": "excluding"
+      },
+      {
+        "letter": "D",
+        "text": "rumours"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0269",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Stewardship means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "caring for people and the planet"
+      },
+      {
+        "letter": "B",
+        "text": "wasting on purpose"
+      },
+      {
+        "letter": "C",
+        "text": "ignoring litter"
+      },
+      {
+        "letter": "D",
+        "text": "hoarding"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0270",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Accountability means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "owning your actions"
+      },
+      {
+        "letter": "B",
+        "text": "blaming others"
+      },
+      {
+        "letter": "C",
+        "text": "hiding"
+      },
+      {
+        "letter": "D",
+        "text": "denying always"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0271",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Ethics asks?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "what is right and why"
+      },
+      {
+        "letter": "B",
+        "text": "only what is easy"
+      },
+      {
+        "letter": "C",
+        "text": "only what is popular"
+      },
+      {
+        "letter": "D",
+        "text": "only what is fast"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0272",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Human rights are?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "basic protections for every person"
+      },
+      {
+        "letter": "B",
+        "text": "only for adults in one country"
+      },
+      {
+        "letter": "C",
+        "text": "optional rewards"
+      },
+      {
+        "letter": "D",
+        "text": "exam grades"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0273",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Plagiarism is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "presenting others' work as your own"
+      },
+      {
+        "letter": "B",
+        "text": "quoting with credit"
+      },
+      {
+        "letter": "C",
+        "text": "collaborating fairly"
+      },
+      {
+        "letter": "D",
+        "text": "citing sources"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0274",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Whistleblowing is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "reporting serious wrongdoing"
+      },
+      {
+        "letter": "B",
+        "text": "spreading gossip"
+      },
+      {
+        "letter": "C",
+        "text": "hiding evidence"
+      },
+      {
+        "letter": "D",
+        "text": "cheating"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0275",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Informed consent needs?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "clear information and a free choice"
+      },
+      {
+        "letter": "B",
+        "text": "pressure and silence"
+      },
+      {
+        "letter": "C",
+        "text": "a dare"
+      },
+      {
+        "letter": "D",
+        "text": "a rumour"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0276",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Bias in media means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a slanted presentation"
+      },
+      {
+        "letter": "B",
+        "text": "perfect neutrality always"
+      },
+      {
+        "letter": "C",
+        "text": "only facts"
+      },
+      {
+        "letter": "D",
+        "text": "only maps"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0277",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Civic duty includes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "voting and obeying just laws"
+      },
+      {
+        "letter": "B",
+        "text": "ignoring community"
+      },
+      {
+        "letter": "C",
+        "text": "only personal gain"
+      },
+      {
+        "letter": "D",
+        "text": "only sport"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0278",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Restorative justice focuses on?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "repairing harm"
+      },
+      {
+        "letter": "B",
+        "text": "only punishment with no repair"
+      },
+      {
+        "letter": "C",
+        "text": "hiding the victim"
+      },
+      {
+        "letter": "D",
+        "text": "ignoring impact"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0279",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Sustainable choices consider?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "future impact"
+      },
+      {
+        "letter": "B",
+        "text": "only today"
+      },
+      {
+        "letter": "C",
+        "text": "only price"
+      },
+      {
+        "letter": "D",
+        "text": "only speed"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0280",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Character / Values",
+    "question": "Moral courage is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "acting rightly despite cost"
+      },
+      {
+        "letter": "B",
+        "text": "following the crowd"
+      },
+      {
+        "letter": "C",
+        "text": "staying silent always"
+      },
+      {
+        "letter": "D",
+        "text": "cheating to win"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0281",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A computer follows?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "instructions"
+      },
+      {
+        "letter": "B",
+        "text": "dreams"
+      },
+      {
+        "letter": "C",
+        "text": "weather"
+      },
+      {
+        "letter": "D",
+        "text": "tides"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0282",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "We keep passwords?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "secret"
+      },
+      {
+        "letter": "B",
+        "text": "on the classroom wall"
+      },
+      {
+        "letter": "C",
+        "text": "shared with strangers"
+      },
+      {
+        "letter": "D",
+        "text": "in a public chat"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0283",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "An algorithm is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a set of steps"
+      },
+      {
+        "letter": "B",
+        "text": "a type of paint"
+      },
+      {
+        "letter": "C",
+        "text": "a river"
+      },
+      {
+        "letter": "D",
+        "text": "a coin"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0284",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "The mouse or touchscreen is an?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "input"
+      },
+      {
+        "letter": "B",
+        "text": "output only"
+      },
+      {
+        "letter": "C",
+        "text": "battery"
+      },
+      {
+        "letter": "D",
+        "text": "printer only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0285",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A screen is an?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "output"
+      },
+      {
+        "letter": "B",
+        "text": "input only"
+      },
+      {
+        "letter": "C",
+        "text": "algorithm"
+      },
+      {
+        "letter": "D",
+        "text": "password"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0286",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "We save work so we can?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "open it again"
+      },
+      {
+        "letter": "B",
+        "text": "delete the computer"
+      },
+      {
+        "letter": "C",
+        "text": "lose it on purpose"
+      },
+      {
+        "letter": "D",
+        "text": "hide the keyboard"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0287",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Bee-Bot style robots follow?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a sequence"
+      },
+      {
+        "letter": "B",
+        "text": "the weather"
+      },
+      {
+        "letter": "C",
+        "text": "a recipe only"
+      },
+      {
+        "letter": "D",
+        "text": "a song only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0288",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "E-safety means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "staying safe online"
+      },
+      {
+        "letter": "B",
+        "text": "sharing your address"
+      },
+      {
+        "letter": "C",
+        "text": "meeting strangers"
+      },
+      {
+        "letter": "D",
+        "text": "clicking every link"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0289",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A bug in a program is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a mistake"
+      },
+      {
+        "letter": "B",
+        "text": "a feature always"
+      },
+      {
+        "letter": "C",
+        "text": "a password"
+      },
+      {
+        "letter": "D",
+        "text": "a printer"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0290",
+    "level": "KS1",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Debug means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "find and fix a mistake"
+      },
+      {
+        "letter": "B",
+        "text": "delete the device"
+      },
+      {
+        "letter": "C",
+        "text": "share a password"
+      },
+      {
+        "letter": "D",
+        "text": "print twice"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0291",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A variable stores?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a value that can change"
+      },
+      {
+        "letter": "B",
+        "text": "only a picture frame"
+      },
+      {
+        "letter": "C",
+        "text": "only a cable"
+      },
+      {
+        "letter": "D",
+        "text": "only a mouse"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0292",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A loop repeats?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "instructions"
+      },
+      {
+        "letter": "B",
+        "text": "only the title"
+      },
+      {
+        "letter": "C",
+        "text": "only the password"
+      },
+      {
+        "letter": "D",
+        "text": "only the printer"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0293",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Selection in code uses?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "if"
+      },
+      {
+        "letter": "B",
+        "text": "only print forever"
+      },
+      {
+        "letter": "C",
+        "text": "only hardware"
+      },
+      {
+        "letter": "D",
+        "text": "only paper"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0294",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Binary uses?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0 and 1"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3"
+      },
+      {
+        "letter": "C",
+        "text": "A and B only as numbers"
+      },
+      {
+        "letter": "D",
+        "text": "10 and 11 as the only digits in binary"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0295",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "The internet is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a network of networks"
+      },
+      {
+        "letter": "B",
+        "text": "a single computer"
+      },
+      {
+        "letter": "C",
+        "text": "a printer"
+      },
+      {
+        "letter": "D",
+        "text": "a keyboard"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0296",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A search engine?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "finds web pages"
+      },
+      {
+        "letter": "B",
+        "text": "prints essays"
+      },
+      {
+        "letter": "C",
+        "text": "charges the battery"
+      },
+      {
+        "letter": "D",
+        "text": "draws in pencil"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0297",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Decomposition means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "breaking a problem into parts"
+      },
+      {
+        "letter": "B",
+        "text": "deleting files"
+      },
+      {
+        "letter": "C",
+        "text": "sharing passwords"
+      },
+      {
+        "letter": "D",
+        "text": "printing"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0298",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "HTML is used to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "structure web pages"
+      },
+      {
+        "letter": "B",
+        "text": "cook"
+      },
+      {
+        "letter": "C",
+        "text": "map rivers"
+      },
+      {
+        "letter": "D",
+        "text": "count money"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0299",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "We cite sources to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "give credit"
+      },
+      {
+        "letter": "B",
+        "text": "hide authors"
+      },
+      {
+        "letter": "C",
+        "text": "copy freely"
+      },
+      {
+        "letter": "D",
+        "text": "avoid truth"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0300",
+    "level": "KS2",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A strong password is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "long and hard to guess"
+      },
+      {
+        "letter": "B",
+        "text": "your name"
+      },
+      {
+        "letter": "C",
+        "text": "1234"
+      },
+      {
+        "letter": "D",
+        "text": "password"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0301",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "CPU stands for?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Central Processing Unit"
+      },
+      {
+        "letter": "B",
+        "text": "Computer Personal Unit"
+      },
+      {
+        "letter": "C",
+        "text": "Central Print Unit"
+      },
+      {
+        "letter": "D",
+        "text": "Code Program Utility"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0302",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "RAM is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "temporary working memory"
+      },
+      {
+        "letter": "B",
+        "text": "permanent only storage always"
+      },
+      {
+        "letter": "C",
+        "text": "a printer"
+      },
+      {
+        "letter": "D",
+        "text": "a mouse"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0303",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "An IP address identifies a?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "device on a network"
+      },
+      {
+        "letter": "B",
+        "text": "keyboard key"
+      },
+      {
+        "letter": "C",
+        "text": "font"
+      },
+      {
+        "letter": "D",
+        "text": "paragraph"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0304",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Lossless compression?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "keeps all original data"
+      },
+      {
+        "letter": "B",
+        "text": "always loses detail"
+      },
+      {
+        "letter": "C",
+        "text": "deletes the file"
+      },
+      {
+        "letter": "D",
+        "text": "encrypts only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0305",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A Boolean can be?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "true or false"
+      },
+      {
+        "letter": "B",
+        "text": "any sentence"
+      },
+      {
+        "letter": "C",
+        "text": "any image"
+      },
+      {
+        "letter": "D",
+        "text": "any sound only"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0306",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Phishing tries to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "trick you into giving private data"
+      },
+      {
+        "letter": "B",
+        "text": "fix your printer"
+      },
+      {
+        "letter": "C",
+        "text": "update the OS honestly"
+      },
+      {
+        "letter": "D",
+        "text": "back up files"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0307",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "An array stores?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a list of values"
+      },
+      {
+        "letter": "B",
+        "text": "only one pixel"
+      },
+      {
+        "letter": "C",
+        "text": "only a password"
+      },
+      {
+        "letter": "D",
+        "text": "only a font"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0308",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Pseudocode is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a plain-language plan of a program"
+      },
+      {
+        "letter": "B",
+        "text": "machine code only"
+      },
+      {
+        "letter": "C",
+        "text": "a virus"
+      },
+      {
+        "letter": "D",
+        "text": "a cable"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0309",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Encryption?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "scrambles data so others cannot read it"
+      },
+      {
+        "letter": "B",
+        "text": "deletes data"
+      },
+      {
+        "letter": "C",
+        "text": "prints data"
+      },
+      {
+        "letter": "D",
+        "text": "draws data"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0310",
+    "level": "KS3",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Open-source software?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "can have its code inspected"
+      },
+      {
+        "letter": "B",
+        "text": "is always illegal"
+      },
+      {
+        "letter": "C",
+        "text": "has no licence"
+      },
+      {
+        "letter": "D",
+        "text": "cannot be shared"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0311",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A CPU fetch-execute cycle?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "fetches, decodes and executes instructions"
+      },
+      {
+        "letter": "B",
+        "text": "only prints"
+      },
+      {
+        "letter": "C",
+        "text": "only scans"
+      },
+      {
+        "letter": "D",
+        "text": "only cools"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0312",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "SQL is used to?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "query databases"
+      },
+      {
+        "letter": "B",
+        "text": "draw bitmaps"
+      },
+      {
+        "letter": "C",
+        "text": "compress audio only"
+      },
+      {
+        "letter": "D",
+        "text": "boot the BIOS"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0313",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Time complexity describes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "how runtime grows with input size"
+      },
+      {
+        "letter": "B",
+        "text": "only battery life"
+      },
+      {
+        "letter": "C",
+        "text": "only screen size"
+      },
+      {
+        "letter": "D",
+        "text": "only font size"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0314",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A protocol is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "an agreed set of rules for communication"
+      },
+      {
+        "letter": "B",
+        "text": "a keyboard"
+      },
+      {
+        "letter": "C",
+        "text": "a monitor"
+      },
+      {
+        "letter": "D",
+        "text": "a chair"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0315",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Two's complement represents?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "signed integers"
+      },
+      {
+        "letter": "B",
+        "text": "only colours"
+      },
+      {
+        "letter": "C",
+        "text": "only sound"
+      },
+      {
+        "letter": "D",
+        "text": "only HTML"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0316",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Normalization in databases reduces?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "redundancy"
+      },
+      {
+        "letter": "B",
+        "text": "security"
+      },
+      {
+        "letter": "C",
+        "text": "all data"
+      },
+      {
+        "letter": "D",
+        "text": "all users"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0317",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "A hash function is?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "one-way mapping used in integrity and passwords"
+      },
+      {
+        "letter": "B",
+        "text": "a sort that always reverses"
+      },
+      {
+        "letter": "C",
+        "text": "a printer driver"
+      },
+      {
+        "letter": "D",
+        "text": "a font"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0318",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "TCP provides?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "reliable ordered delivery"
+      },
+      {
+        "letter": "B",
+        "text": "only wireless signal"
+      },
+      {
+        "letter": "C",
+        "text": "only graphics"
+      },
+      {
+        "letter": "D",
+        "text": "only storage"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0319",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "Abstraction means?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "hiding unnecessary detail"
+      },
+      {
+        "letter": "B",
+        "text": "printing everything"
+      },
+      {
+        "letter": "C",
+        "text": "storing passwords in plain text"
+      },
+      {
+        "letter": "D",
+        "text": "sharing admin rights"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  },
+  {
+    "id": "cq-brit-0320",
+    "level": "KS4",
+    "grade": "Core",
+    "subject": "Computer Science",
+    "question": "GDPR protects?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "personal data"
+      },
+      {
+        "letter": "B",
+        "text": "only hardware warranties"
+      },
+      {
+        "letter": "C",
+        "text": "only fonts"
+      },
+      {
+        "letter": "D",
+        "text": "only game scores"
+      }
+    ],
+    "correct": "A",
+    "createdAt": "2026-12-26T00:00:00.000Z",
+    "seeded": true,
+    "curriculum": "British"
+  }
+]

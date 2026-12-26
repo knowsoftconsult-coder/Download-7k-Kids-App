@@ -1,0 +1,256 @@
+{
+  "books": [
+    {
+      "id": "seed-noah",
+      "subject": "Story",
+      "year": "KS1",
+      "grade": "Foundation",
+      "title": "Noah and the Rainbow Promise",
+      "author": "7k Kid Library",
+      "content": "The clouds grew dark, the rain came down,\nIt tapped and drummed all over town.\nNoah built a boat so wide,\nAnd called the creatures come inside.\n\nTwo by two they climbed aboard,\nThe lion, lamb, and hopping bird.\nThe waters rose, the ark held fast,\nThrough stormy days the ride would last.\n\nThen sun returned, the waves grew still,\nA dove brought hope from a green hill.\nA rainbow arched from side to side,\nA promise painted in the sky.",
+      "images": [
+        {
+          "src": "/library-art/noah-1.svg",
+          "name": "The rain begins"
+        },
+        {
+          "src": "/library-art/noah-2.svg",
+          "name": "Two by two"
+        },
+        {
+          "src": "/library-art/noah-3.svg",
+          "name": "Safe inside"
+        },
+        {
+          "src": "/library-art/noah-4.svg",
+          "name": "The rainbow"
+        }
+      ],
+      "questions": "Who built the big boat? | Noah\nWhat sign came after the rain? | A rainbow"
+    },
+    {
+      "id": "seed-david",
+      "subject": "Story",
+      "year": "KS1",
+      "grade": "Core",
+      "title": "David and the Giant",
+      "author": "7k Kid Library",
+      "content": "A giant stood and shouted loud,\nHis shadow stretched above the crowd.\nThe soldiers shook and hid their eyes,\nAfraid to meet him, man or boy.\n\nYoung David walked beside the stream,\nAnd chose five stones that shone and gleamed.\nHe said, \u201cI will not run away,\nThe Lord has kept me safe today.\u201d\n\nOne stone flew true, the giant fell,\nAnd all the field grew quiet and still.\nCourage is not how tall you stand,\nBut doing right with heart and hand.",
+      "images": [
+        {
+          "src": "/library-art/david-1.svg",
+          "name": "The giant"
+        },
+        {
+          "src": "/library-art/david-2.svg",
+          "name": "Five stones"
+        },
+        {
+          "src": "/library-art/david-3.svg",
+          "name": "One true aim"
+        },
+        {
+          "src": "/library-art/david-4.svg",
+          "name": "Courage wins"
+        }
+      ],
+      "questions": "What did David pick up? | Stones\nWhat does the story teach? | Courage"
+    },
+    {
+      "id": "seed-math",
+      "subject": "Maths",
+      "year": "KS1",
+      "grade": "Foundation",
+      "title": "Numbers That Rhyme",
+      "author": "7k Kid Library",
+      "content": "One little bird upon the tree,\nTwo more come \u2014 now there are three.\nAdd them slowly, do not race,\nEvery number has a place.\n\nTwo plus two is four, we know,\nCount the apples in a row.\nShare them fairly, piece by piece,\nEqual shares will bring us peace.\n\nCircles roll and squares sit still,\nTriangles point up every hill.\nShapes and numbers, side by side,\nHelp us measure, count, and divide.",
+      "images": [
+        {
+          "src": "/library-art/math-1.svg",
+          "name": "One and two"
+        },
+        {
+          "src": "/library-art/math-2.svg",
+          "name": "Add them up"
+        },
+        {
+          "src": "/library-art/math-3.svg",
+          "name": "Shapes"
+        },
+        {
+          "src": "/library-art/math-4.svg",
+          "name": "Share fairly"
+        }
+      ],
+      "questions": "What is two plus two? | Four\nName a shape that rolls. | Circle"
+    },
+    {
+      "id": "seed-water",
+      "subject": "Science",
+      "year": "KS2",
+      "grade": "Core",
+      "title": "The Water Cycle Song",
+      "author": "7k Kid Library",
+      "content": "The sun shines warm upon the sea,\nAnd lifts the water quietly.\nIt rises up as vapour light,\nInvisible, but pure and bright.\n\nHigh in the sky the vapour cools,\nAnd gathers into cloudy pools.\nThe clouds grow heavy, dark, and grey,\nThen rain comes tapping on the way.\n\nThe rain runs down the hill and stream,\nAnd fills the rivers, clear and clean.\nAround it goes, again, again \u2014\nThe water cycle without end.",
+      "images": [
+        {
+          "src": "/library-art/water-1.svg",
+          "name": "Sun on the sea"
+        },
+        {
+          "src": "/library-art/water-2.svg",
+          "name": "Clouds form"
+        },
+        {
+          "src": "/library-art/water-3.svg",
+          "name": "Rain falls"
+        },
+        {
+          "src": "/library-art/water-4.svg",
+          "name": "The cycle"
+        }
+      ],
+      "questions": "What lifts water from the sea? | The sun\nWhat falls from the clouds? | Rain"
+    },
+    {
+      "id": "seed-riddles",
+      "subject": "English",
+      "year": "KS1",
+      "grade": "Core",
+      "title": "Riddles in Rhyme",
+      "author": "7k Kid Library",
+      "content": "I have keys but open no door,\nI make music and nothing more.\nPress me gently, hear me play \u2014\nWhat am I? Can you say?\n\nI have hands but cannot clap,\nI tell the time with tick and tap.\nHang me high upon the wall \u2014\nWhat am I? Guess, one and all.\n\nI have a face but cannot smile,\nI travel pockets mile by mile.\nSpend me, save me, count me true \u2014\nThe answers wait below for you.\n\n(A piano, a clock, and a coin.)",
+      "images": [
+        {
+          "src": "/library-art/riddle-1.svg",
+          "name": "Keys but no door"
+        },
+        {
+          "src": "/library-art/riddle-2.svg",
+          "name": "Hands but no clap"
+        },
+        {
+          "src": "/library-art/riddle-3.svg",
+          "name": "A face that is still"
+        },
+        {
+          "src": "/library-art/riddle-4.svg",
+          "name": "You found it"
+        }
+      ],
+      "questions": "What has keys but opens no door? | A piano\nWhat has hands but cannot clap? | A clock"
+    },
+    {
+      "id": "seed-kind",
+      "subject": "Character",
+      "year": "KS1",
+      "grade": "Foundation",
+      "title": "Little Acts of Kindness",
+      "author": "7k Kid Library",
+      "content": "A small hello, a friendly wave,\nCan brighten someone else\u2019s day.\nA snack split fairly, half and half,\nIs better than a lonely laugh.\n\nWhen bags are heavy, lend a hand,\nAnd walk together, side by side.\nWhen words are sharp, choose gentle ones,\nAnd let the anger slip and slide.\n\nKind hearts are built from little things,\nA door held open, a song to sing.\nDo one good deed before you sleep,\nAnd plant a kindness you can keep.",
+      "images": [
+        {
+          "src": "/library-art/kind-1.svg",
+          "name": "A small hello"
+        },
+        {
+          "src": "/library-art/kind-2.svg",
+          "name": "Sharing snacks"
+        },
+        {
+          "src": "/library-art/kind-3.svg",
+          "name": "Helping hands"
+        },
+        {
+          "src": "/library-art/kind-4.svg",
+          "name": "Kind hearts"
+        }
+      ],
+      "questions": "Name one kind act from the story. | Sharing or helping\nWhat do little deeds grow into? | Big kindness"
+    },
+    {
+      "id": "seed-ks2-history",
+      "subject": "History",
+      "year": "KS2",
+      "grade": "Core",
+      "title": "Romans in Britain (KS2)",
+      "author": "7k Kid \u00b7 British Curriculum",
+      "content": "The Romans sailed across the sea,\nAnd built long roads for you and me.\nThey taught new words, they laid down stone,\nAnd left their marks in every town.\n\nHadrian\u2019s Wall still stands today,\nA line of stone along the way.\nWe learn their stories, clear and true,\nOf Britain long ago, and new.",
+      "images": [
+        {
+          "src": "/library-art/kind-1.svg",
+          "name": "Arrival"
+        },
+        {
+          "src": "/library-art/kind-2.svg",
+          "name": "Roads"
+        },
+        {
+          "src": "/library-art/kind-3.svg",
+          "name": "Towns"
+        },
+        {
+          "src": "/library-art/kind-4.svg",
+          "name": "What remains"
+        }
+      ],
+      "questions": "Who built long roads in Britain? | The Romans"
+    },
+    {
+      "id": "seed-ks3-science",
+      "subject": "Science",
+      "year": "KS3",
+      "grade": "Core",
+      "title": "Forces and Motion (KS3)",
+      "author": "7k Kid \u00b7 British Curriculum",
+      "content": "A force can push or pull a thing,\nAnd change the way it moves or swings.\nFriction slows a rolling ball,\nWhile gravity will make it fall.\n\nBalanced forces keep us still,\nUnbalanced forces move at will.\nMeasure speed as distance over time,\nAnd draw the graph, a tidy line.",
+      "images": [
+        {
+          "src": "/library-art/water-1.svg",
+          "name": "Push and pull"
+        },
+        {
+          "src": "/library-art/water-2.svg",
+          "name": "Friction"
+        },
+        {
+          "src": "/library-art/water-3.svg",
+          "name": "Gravity"
+        },
+        {
+          "src": "/library-art/water-4.svg",
+          "name": "Graphs"
+        }
+      ],
+      "questions": "What force slows a rolling ball? | Friction"
+    },
+    {
+      "id": "seed-ks4-english",
+      "subject": "English",
+      "year": "KS4",
+      "grade": "Higher",
+      "title": "Writing to Persuade (GCSE)",
+      "author": "7k Kid \u00b7 British Curriculum",
+      "content": "Open with a clear, strong view,\nThen give three reasons, sound and true.\nUse facts, a short example too,\nAnd end by telling what to do.\n\nConnect your points with therefore, so,\nAnd keep the tone both firm and fair.\nA good conclusion does not stray \u2014\nIt answers what you set to say.",
+      "images": [
+        {
+          "src": "/library-art/riddle-1.svg",
+          "name": "Opening"
+        },
+        {
+          "src": "/library-art/riddle-2.svg",
+          "name": "Reasons"
+        },
+        {
+          "src": "/library-art/riddle-3.svg",
+          "name": "Evidence"
+        },
+        {
+          "src": "/library-art/riddle-4.svg",
+          "name": "Conclusion"
+        }
+      ],
+      "questions": "How many reasons should you give? | Three"
+    }
+  ]
+}

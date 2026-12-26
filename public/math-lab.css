@@ -1,0 +1,51 @@
+/* 7k Kid – Math Lab styles */
+.math-lab-box select,
+.math-lab-box input[type="number"] {
+  width: 100%;
+  max-width: 420px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  border: 2px solid #93c5fd;
+}
+.math-lab-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.35rem;
+}
+.math-lab-fields .form-group {
+  margin: 0 !important;
+}
+.math-lab-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.math-lab-step {
+  padding: 0.45rem 0.65rem;
+  background: #fff;
+  border-radius: 10px;
+  border-left: 4px solid #6366f1;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: #0f172a;
+}
+.math-lab-step-n {
+  font-weight: 800;
+  color: #4f46e5;
+  margin-right: 0.25rem;
+}
+.math-lab-graph-wrap canvas {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border-radius: 14px;
+  border: 2px solid #334155;
+  background: #0b1220;
+  display: block;
+}
+.game-fs .math-lab-graph-wrap canvas {
+  max-width: min(96vw, 720px);
+}

@@ -1,0 +1,24 @@
+How the 12-month device unlock works
+=====================================
+
+1. The app gives 48 hours free use on first open (stored on this device).
+2. After 48 hours a panel asks the user to support the developer
+   and buy the full package (N50,000) for THIS device.
+3. Subscribe opens: https://paystack.shop/pay/pmbcd27kp6
+4. The panel shows a Device number, e.g. 7K-A1B2C3-XY12
+5. After payment, you generate an unlock code FROM that device number.
+   The code only works on the machine that shows that number.
+6. User enters the code. The app unlocks for 12 months on that device.
+
+Generate a code (Node):
+-----------------------
+node -e "const id=process.argv[1];let h=0;const s='7K-LIC-2026|'+id+'|12M';for(let i=0;i<s.length;i++)h=((h<<5)-h)+s.charCodeAt(i)|0;console.log(('UNLOCK-'+Math.abs(h).toString(36).toUpperCase()).slice(0,16))" 7K-A1B2C3-XY12
+
+Replace 7K-A1B2C3-XY12 with the device number shown on the user's panel.
+
+Notes
+-----
+- Paystack does not automatically tell an offline app that payment succeeded.
+  You confirm payment in Paystack, then send the user the code for their device number.
+- The code is tied to the device number. It will not unlock a different PC.
+- All of this runs on the user's machine. No data is sent to GitHub.

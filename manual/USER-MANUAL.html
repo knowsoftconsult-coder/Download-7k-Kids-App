@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>7k Kid — User Manual</title>
+<style>
+  body { font-family: Segoe UI, sans-serif; background:#f8fafc; color:#0f172a; margin:0; }
+  header { background:#1e3a8a; color:#fff; padding:1.4rem 1.2rem; }
+  main { max-width:860px; margin:0 auto; padding:1rem 1rem 3rem; }
+  section { background:#fff; border-radius:14px; padding:1rem 1.1rem; margin:0.9rem 0; box-shadow:0 4px 16px rgba(15,23,42,.06); }
+  h1 { margin:0; font-size:1.7rem; }
+  h2 { margin:0 0 .5rem; color:#1e3a8a; }
+  ol, ul { line-height:1.55; }
+  .fig { background:#eff6ff; border-radius:12px; padding:.6rem; margin:.6rem 0; text-align:center; }
+  .fig svg { max-width:100%; height:auto; }
+  .note { background:#fef3c7; border-radius:8px; padding:.55rem .7rem; }
+  code { background:#e2e8f0; padding:.1rem .35rem; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { border-bottom:1px solid #e2e8f0; text-align:left; padding:.4rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>7k Kid — User Manual</h1>
+  <p>Install, subscribe, connect on Wi‑Fi, and use every main feature. Works offline on the device.</p>
+</header>
+<main>
+
+<section>
+  <h2>1. Two apps</h2>
+  <table>
+    <tr><th></th><th>User app</th><th>Admin app</th></tr>
+    <tr><td>Name</td><td>7k Kid 1.0.0</td><td>7k Kid Admin 1.0.0</td></tr>
+    <tr><td>Who</td><td>Families</td><td>You only</td></tr>
+    <tr><td>Build</td><td><code>npm install</code> then <code>npx electron-builder --win nsis</code></td><td><code>BUILD-ADMIN.bat</code> only</td></tr>
+    <tr><td>Setup file</td><td>7k-Kid-1.0.0-Setup.exe</td><td>7k-Kid-Admin-1.0.0-Setup.exe</td></tr>
+  </table>
+  <p>Install both on one PC. Different names, so one does not uninstall the other.</p>
+  <div class="fig">
+    <svg viewBox="0 0 640 140" width="640" height="140">
+      <rect x="20" y="30" width="250" height="80" rx="12" fill="#1d4ed8"/>
+      <text x="145" y="78" text-anchor="middle" fill="#fff" font-size="20">7k Kid</text>
+      <rect x="360" y="30" width="250" height="80" rx="12" fill="#7c2d12"/>
+      <text x="485" y="78" text-anchor="middle" fill="#fff" font-size="20">7k Kid Admin</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2>2. First open and demo logins</h2>
+  <ol>
+    <li>Install and open <strong>7k Kid</strong>.</li>
+    <li>On the welcome page click <strong>Login</strong>.</li>
+    <li>Use a demo account, or register a new one.</li>
+  </ol>
+  <table>
+    <tr><th>Who</th><th>Username</th><th>Password</th></tr>
+    <tr><td>Kid</td><td>kid</td><td>Kid12345!</td></tr>
+    <tr><td>Parent</td><td>parent</td><td>Parent123!</td></tr>
+    <tr><td>Admin</td><td>admin</td><td>Admin123!</td></tr>
+  </table>
+  <p>The device number is saved on first open. That starts the <strong>48-hour free use</strong>.</p>
+</section>
+
+<section>
+  <h2>3. Subscribe (after 48 hours)</h2>
+  <ol>
+    <li>When free use ends, the support panel appears.</li>
+    <li>Note the <strong>device number</strong> (example <code>7K-A1B2C3-XY12</code>).</li>
+    <li>Click <strong>Subscribe — open Paystack</strong>. Pay <strong>₦50,000</strong> for this device.</li>
+    <li>Copy the Paystack <strong>payment reference</strong>.</li>
+    <li>Paste it and click <strong>I have paid — create unlock code</strong>.</li>
+    <li>The app mixes the reference with this machine number and unlocks <strong>12 months</strong> on this device only.</li>
+  </ol>
+  <div class="fig">
+    <svg viewBox="0 0 640 120" width="640" height="120">
+      <rect x="10" y="30" width="140" height="60" rx="8" fill="#15803d"/><text x="80" y="66" text-anchor="middle" fill="#fff" font-size="13">Pay ₦50,000</text>
+      <text x="175" y="66" font-size="22">→</text>
+      <rect x="200" y="30" width="160" height="60" rx="8" fill="#1d4ed8"/><text x="280" y="66" text-anchor="middle" fill="#fff" font-size="13">Enter reference</text>
+      <text x="385" y="66" font-size="22">→</text>
+      <rect x="410" y="30" width="200" height="60" rx="8" fill="#0f766e"/><text x="510" y="66" text-anchor="middle" fill="#fff" font-size="13">Unlocked 12 months</text>
+    </svg>
+  </div>
+  <p class="note">Paystack cannot tell an offline app that payment succeeded. Confirm the payment, then enter the real reference.</p>
+</section>
+
+<section>
+  <h2>4. Contact admin</h2>
+  <ol>
+    <li>On the lock panel click <strong>WhatsApp admin for help</strong>.</li>
+    <li>Group: <a href="https://chat.whatsapp.com/LSUlMYFUt5198PHf0wEhcQ">https://chat.whatsapp.com/LSUlMYFUt5198PHf0wEhcQ</a></li>
+    <li>Send your <strong>device number</strong> and <strong>Paystack reference</strong>.</li>
+    <li>Admin opens <strong>7k Kid Admin</strong>, uses <strong>Admin — create unlock code</strong>, and can confirm the same code.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>5. Change password</h2>
+  <ol>
+    <li>Sign in.</li>
+    <li>Open <strong>Account</strong> or <strong>Security</strong> (parent) / profile password section.</li>
+    <li>Enter current password, new password, confirm.</li>
+    <li>Save. Sign in again with the new password.</li>
+  </ol>
+  <p>Kid password can also be reset by the linked parent from the parent dashboard.</p>
+</section>
+
+<section>
+  <h2>6. Parent links a kid (same device)</h2>
+  <ol>
+    <li>Kid signs in and notes the <strong>unique code</strong> (demo <code>KID-123456</code>).</li>
+    <li>Sign out. Sign in as parent.</li>
+    <li>Open <strong>My Kids</strong> / <strong>Link a Kid</strong>.</li>
+    <li>Enter the code and click <strong>Link Kid</strong>.</li>
+  </ol>
+  <div class="fig">
+    <svg viewBox="0 0 640 110" width="640" height="110">
+      <circle cx="90" cy="55" r="36" fill="#38bdf8"/><text x="90" y="60" text-anchor="middle" font-size="14">Kid</text>
+      <text x="250" y="60" text-anchor="middle" font-size="16">code KID-123456</text>
+      <circle cx="470" cy="55" r="36" fill="#a78bfa"/><text x="470" y="60" text-anchor="middle" font-size="13">Parent</text>
+      <path d="M130 55 H420" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2>7. Parent uploads books and spelling (no admin login)</h2>
+  <p>On the parent dashboard, extra tabs:</p>
+  <ul>
+    <li>Library Books</li>
+    <li>Spelling Lists</li>
+    <li>Learning Videos</li>
+    <li>Quiz Competition</li>
+    <li>Music & Skills</li>
+    <li>Add Activity</li>
+  </ul>
+  <p>Spelling format: <code>grade|word|meaning</code> (one per line). Pictures and PDFs are stored on this device.</p>
+</section>
+
+<section>
+  <h2>8. Library, Maths slideshow, drawing</h2>
+  <ul>
+    <li><strong>Library:</strong> open a book. Each seeded book has 4 slides and rhyming text (Bible stories, Maths, Science, riddles, character, British curriculum KS1–KS4).</li>
+    <li><strong>Math Board:</strong> shows the Maths book slideshow.</li>
+    <li><strong>Draw:</strong> drag stamp icons onto the board. Brushes: Pen, Marker, Crayon, Spray, Eraser.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>9. Quiz — one player or two</h2>
+  <ol>
+    <li>Kid opens <strong>Quiz Arena</strong> and joins.</li>
+    <li>If another kid joins within 2 minutes, they play together.</li>
+    <li>If nobody joins, after <strong>2 minutes</strong> the quiz starts for the initiator alone.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>10. Wi‑Fi: find the host and connect</h2>
+  <ol>
+    <li>Both devices on the <strong>same Wi‑Fi</strong>. App open on the host PC.</li>
+    <li>On the other device open <strong>Network connect</strong>.</li>
+    <li>The host appears as <strong>7k Kid Host</strong> (like a wireless display).</li>
+    <li>Tap it to connect. Quiz, spelling, and games can then be shared.</li>
+  </ol>
+  <div class="fig">
+    <svg viewBox="0 0 640 130" width="640" height="130">
+      <rect x="30" y="35" width="160" height="70" rx="10" fill="#14532d"/>
+      <text x="110" y="75" text-anchor="middle" fill="#fff" font-size="14">7k Kid Host</text>
+      <text x="280" y="75" font-size="28">📡</text>
+      <rect x="360" y="35" width="220" height="70" rx="10" fill="#1e3a8a"/>
+      <text x="470" y="75" text-anchor="middle" fill="#fff" font-size="14">Second device</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2>11. Desktop icon and Android</h2>
+  <ol>
+    <li>On the host, Network connect → <strong>Save desktop icon</strong>.</li>
+    <li><strong>Windows:</strong> you get <code>7k Kid Host.url</code>. Put it on the other PC desktop. Double-click opens the host address (example <code>http://172.20.10.5:3080</code>) with the 7k icon.</li>
+    <li><strong>Android:</strong> a Windows shortcut cannot install on a phone. Use Chrome menu → <strong>Add to Home screen</strong>. The home-screen icon opens the same host address.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>12. Investment</h2>
+  <ol>
+    <li>Kid → Profile → propose amount and purpose.</li>
+    <li>Parent accepts or rejects (same idea as withdrawal).</li>
+    <li>Parent can add income (ROI). The graph shows capital (blue) and income (green).</li>
+  </ol>
+</section>
+
+<section>
+  <h2>13. Admin app only</h2>
+  <ul>
+    <li>Brown bar: <strong>7k KID ADMIN</strong>.</li>
+    <li>No 48-hour lock. No Free Premium, Billing, Account, or Paystack sections.</li>
+    <li>Unlock card: enter the user’s machine number + Paystack reference (or leave reference blank to use the admin machine number).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>14. Offline</h2>
+  <p>After install, the app runs from this PC. Internet is not required for login, library, spelling, quiz (solo), or parent tools. Internet is only needed for Paystack, WhatsApp, and YouTube.</p>
+</section>
+
+</main>
+</body>
+</html>

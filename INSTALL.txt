@@ -1,0 +1,79 @@
+============================================================
+7k Kid STANDALONE – Windows desktop app
+NO Railway · NO GitHub required after first setup
+Parents connect to the kid laptop over the same Wi‑Fi
+============================================================
+
+WHAT YOU GET
+  • Desktop window on Windows
+  • All core learning UI (bundled app.js + content)
+  • Local accounts (parent + kid) saved on this PC
+  • Parent phone/PC opens the kid laptop’s Wi‑Fi address
+  • Local Quiz matching on the same network
+  • Data stored in data\local-db.json on the host PC
+
+----------------------------------------------------------
+INSTALL (once)
+----------------------------------------------------------
+1. Install Node.js LTS: https://nodejs.org
+2. Unzip this folder, e.g. C:\7k-kids-standalone
+3. Double-click START.bat
+4. Wait for first-time npm install (needs internet ONCE only)
+5. App window opens
+
+----------------------------------------------------------
+HOW PARENT CONNECTS TO KID (same Wi‑Fi)
+----------------------------------------------------------
+1. Kid laptop: run START.bat (this PC is the HOST)
+2. Menu:  Wi‑Fi Parent Link → Show parent connection URLs
+   Example: http://192.168.1.20:3080
+3. Parent phone or another PC: join the SAME Wi‑Fi
+4. Parent opens that URL in Chrome/Edge
+5. On kid laptop: register / login as Kid
+6. On parent device: register / login as Parent
+7. Link family using the kid’s unique code shown in the app
+
+Optional: parent can also install this same package on their PC
+and we can later point it at the kid host IP (advanced).
+
+----------------------------------------------------------
+BUILD REAL .EXE INSTALLER (optional)
+----------------------------------------------------------
+  cd C:\7k-kids-standalone
+  npm install
+  npm run dist
+
+  Installer is created in the dist\ folder.
+
+----------------------------------------------------------
+IMPORTANT
+----------------------------------------------------------
+• Internet is only needed the first time to download Electron.
+• Day-to-day use: offline / local Wi‑Fi only.
+• Paystack cloud payments / email server features need a
+  cloud host; in standalone those are not used.
+• Live Quiz works between devices on the SAME Wi‑Fi via the
+  host laptop server.
+• Keep the kid laptop ON and this app running while parents
+  connect.
+
+----------------------------------------------------------
+CMD MANUAL START
+----------------------------------------------------------
+  cd C:\7k-kids-standalone
+  npm install
+  npm start
+
+----------------------------------------------------------
+DEMO LOGINS (same app on kid device)
+----------------------------------------------------------
+After rebuild, default accounts (change passwords later):
+
+  Admin:   username admin    password Admin123!
+  Parent:  username parent   password Parent123!
+  Kid:     username kid      password Kid12345!
+
+On the login form pick the matching Role (admin / parent / kid).
+All three work on the same installed app on the kid laptop.
+Parents can also open http://<kid-pc-ip>:3080 from another device.
+

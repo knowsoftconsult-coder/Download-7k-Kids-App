@@ -1,0 +1,54 @@
+{
+  "name": "7k-kids-standalone",
+  "version": "1.0.0",
+  "description": "Complete standalone 7k Kid desktop app \u2013 local Wi\u2011Fi parent/kid, no Railway/GitHub required",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/local-api.js",
+    "dist": "electron-builder --win nsis",
+    "build-exe": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.sevenk.kid.standalone",
+    "productName": "7k Kid",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "server/**/*",
+      "public/**/*",
+      "data/**/*"
+    ],
+    "extraResources": [],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "public/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "7k Kid",
+      "uninstallDisplayName": "7k Kid 1.0.0",
+      "artifactName": "7k-Kid-1.0.0-Setup.exe"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "server/**/*",
+      "public/**/*"
+    ]
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}

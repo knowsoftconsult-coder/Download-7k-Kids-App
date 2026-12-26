@@ -1,0 +1,32 @@
+PACKAGE 7k KID WITH INNO SETUP
+==============================
+
+QUICKEST PATH (no Inno needed)
+------------------------------
+Your electron-builder already made:
+  C:\7k-kids-standalone\dist\7k Kid Standalone Setup 1.0.0.exe
+
+Copy THAT file to any other Windows PC and install it.
+That is already a complete installer.
+
+INNO SETUP PATH
+---------------
+1) Prepare app files:
+     cd C:\7k-kids-standalone
+     npx electron-builder --win dir
+
+   Confirm:
+     C:\7k-kids-standalone\dist\win-unpacked\7k Kid Standalone.exe
+
+2) Install Inno Setup 6:
+     https://jrsoftware.org/isinfo.php
+
+3) Open Inno Setup Compiler
+   File → Open →
+     C:\7k-kids-standalone\installer\7k-kid-standalone.iss
+   Build → Compile
+
+4) Result:
+     C:\7k-kids-standalone\installer\Output\7kKidStandaloneSetup.exe
+
+5) Copy 7kKidStandaloneSetup.exe to other PCs and run it.
