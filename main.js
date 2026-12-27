@@ -124,14 +124,48 @@ async function createWindow() {
               dialog.showMessageBox(mainWindow, {
                 type: 'info',
                 title: 'Parent / friend on same Wi‑Fi',
-                message: 'On this PC the app is the host.\n\nParent phone or PC (same Wi‑Fi) should open:',
-                detail: lanLines + '\n\nRegister as Parent on that device; kid uses this PC.\nLink with the kid unique code in the app.'
+                message: 'On this PC the app is the HOST server.\n\nUp to 10 clients can join.\n\nParent phone or PC (same Wi‑Fi) should open:',
+                detail: lanLines + '\n\nThen use Multi-Client panel → Join as Client.\nRegister as Parent; kid uses this PC.\nLink with the kid unique code in the app.'
               });
             }
           },
           {
             label: 'Open in browser',
             click: () => shell.openExternal('http://127.0.0.1:' + PORT)
+          },
+          {
+            label: 'Connected clients (1–10)',
+            click: async () => {
+              try {
+                const http = require('http');
+                const data = await new Promise((resolve, reject) => {
+                  http.get({ host: '127.0.0.1', port: PORT, path: '/api/clients/list', timeout: 3000 }, (res) => {
+                    let b = '';
+                    res.on('data', (c) => (b += c));
+                    res.on('end', () => {
+                      try { resolve(JSON.parse(b)); } catch (e) { reject(e); }
+                    });
+                  }).on('error', reject);
+                });
+                const lines = (data.clients || []).map((c) => {
+                  if (c.online) return 'Client ' + c.slot + ': ONLINE — ' + (c.name || '') + (c.role ? ' (' + c.role + ')' : '');
+                  return 'Client ' + c.slot + ': free';
+                });
+                dialog.showMessageBox(mainWindow, {
+                  type: 'info',
+                  title: 'Connected clients',
+                  message: 'Join code: ' + (data.joinCode || '????') + '\nOnline: ' + (data.online || 0) + ' / 10',
+                  detail: lines.join('\n')
+                });
+              } catch (e) {
+                dialog.showMessageBox(mainWindow, {
+                  type: 'warning',
+                  title: 'Connected clients',
+                  message: 'Could not read client list. Is the server running?',
+                  detail: String(e && e.message ? e.message : e)
+                });
+              }
+            }
           }
         ]
       },

@@ -3814,3 +3814,170 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
   height: 0;
   display: none;
 }
+
+
+/* ===== MULTI-CLIENT CLEAN UI ===== */
+/* Hide legacy network bars if any script re-creates them */
+#wifi-play-bar,
+#standalone-lan-bar {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Header + logout + Help (alarm) always above Multi-Client panel */
+.app-header,
+.parent-header,
+.admin-header {
+  position: relative;
+  z-index: 20000 !important;
+}
+.header-right {
+  position: relative;
+  z-index: 20001 !important;
+  pointer-events: auto !important;
+}
+.btn-logout-icon,
+.btn-emergency,
+#btn-kid-logout,
+#btn-parent-logout,
+#btn-admin-logout,
+#btn-kid-emergency {
+  position: relative;
+  z-index: 20002 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* Multi-Client sits low; does not cover header */
+#mc-panel {
+  z-index: 900 !important;
+}
+#mc-fab {
+  pointer-events: auto;
+}
+
+/* Emergency alarm modal above everything */
+#emergency-alarm-modal {
+  z-index: 2147483000 !important;
+}
+
+/* =====================================================
+   App background = landing picture on ALL screens
+   No solid white full-page background after login
+   ===================================================== */
+
+html, body {
+  background-color: #0f172a;
+  background-image: url('bg-team.png');
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  min-height: 100%;
+}
+
+/* Landing cover */
+#screen-landing,
+#screen-landing .hero,
+#screen-landing .hero-fullscreen,
+#welcome-hero,
+.hero.hero-fullscreen {
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.38) 100%),
+    url('bg-team.png') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+
+#screen-landing .hero::after {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.25), transparent) !important;
+  height: 50px !important;
+}
+
+/* After login — SAME picture, no white page fill */
+#screen-kid,
+#screen-parent,
+#screen-admin,
+#screen-register-kid,
+#screen-register-parent,
+#screen-thanks {
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.20) 0%, rgba(15, 23, 42, 0.35) 100%),
+    url('bg-team.png') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+
+/* Theme variants still show the photo underneath a light tint (not solid white) */
+#screen-kid.theme-blue,
+#screen-kid.theme-green,
+#screen-kid.theme-purple,
+#screen-kid.theme-orange,
+#screen-kid.theme-pink,
+#screen-kid.theme-teal,
+#screen-kid.theme-hero-boy,
+#screen-kid.theme-hero-girl {
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+#screen-kid.theme-blue {
+  background-image: linear-gradient(180deg, rgba(59,130,246,0.25), rgba(15,23,42,0.35)), url('bg-team.png') !important;
+}
+#screen-kid.theme-green {
+  background-image: linear-gradient(180deg, rgba(34,197,94,0.22), rgba(15,23,42,0.35)), url('bg-team.png') !important;
+}
+#screen-kid.theme-purple {
+  background-image: linear-gradient(180deg, rgba(168,85,247,0.22), rgba(15,23,42,0.35)), url('bg-team.png') !important;
+}
+#screen-kid.theme-orange {
+  background-image: linear-gradient(180deg, rgba(249,115,22,0.22), rgba(15,23,42,0.35)), url('bg-team.png') !important;
+}
+#screen-kid.theme-pink {
+  background-image: linear-gradient(180deg, rgba(236,72,153,0.22), rgba(15,23,42,0.35)), url('bg-team.png') !important;
+}
+#screen-kid.theme-teal {
+  background-image: linear-gradient(180deg, rgba(20,184,166,0.22), rgba(15,23,42,0.35)), url('bg-team.png') !important;
+}
+#screen-kid.theme-hero-boy {
+  background-image: linear-gradient(180deg, rgba(29,78,216,0.28), rgba(15,23,42,0.35)), url('bg-team.png') !important;
+}
+#screen-kid.theme-hero-girl {
+  background-image: linear-gradient(180deg, rgba(219,39,119,0.28), rgba(15,23,42,0.35)), url('bg-team.png') !important;
+}
+
+/* Cards/panels: readable but NOT a full white wall — slight transparency so photo shows */
+#screen-kid .dashboard,
+#screen-parent .dashboard,
+#screen-admin .dashboard {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#screen-kid .panel,
+#screen-parent .panel,
+#screen-admin .panel,
+#screen-kid .earnings-panel,
+#screen-kid .report-item,
+#screen-parent .report-item {
+  background: rgba(255, 255, 255, 0.90) !important;
+}
+
+/* Header stays solid for contrast; no frosted glass lag */
+#screen-kid .app-header,
+#screen-parent .app-header,
+#screen-admin .app-header,
+.parent-header {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+

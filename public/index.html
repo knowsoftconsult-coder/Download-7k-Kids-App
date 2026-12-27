@@ -65,11 +65,17 @@
 </style>
 <link rel="stylesheet" href="/math-lab.css" />
 <link rel="stylesheet" href="/game-fullscreen.css" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body>
   <!-- ===== LANDING / WELCOME ===== -->
   <div id="screen-landing" class="screen active">
-    <div class="hero hero-fullscreen" id="welcome-hero">
+    <div class="hero hero-fullscreen" id="welcome-hero" style="background-image:linear-gradient(180deg,rgba(15,23,42,.2),rgba(15,23,42,.45)),url('bg-team.png');background-size:cover;background-position:center top;background-repeat:no-repeat;">
       <!-- Static welcome artwork; no embedded video or autoplay player. -->
       <!-- Floating UI over welcome artwork -->
       <div class="hero-overlay">
@@ -2733,6 +2739,7 @@ ANSWER: C</pre>
   <script src="/js/standalone-offline-harden.js"></script>
   <script src="app.js?v=26-cpu-dict-only"></script>
   <script src="/js/standalone-wifi.js"></script>
+  <script src="/js/multiclient.js"></script>
   <script src="/js/standalone-enhance.js"></script>
   <script src="/js/standalone-license.js"></script>
   <script src="/js/standalone-parent-tools.js"></script>

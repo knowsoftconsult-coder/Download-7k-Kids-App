@@ -1,7 +1,7 @@
 {
   "name": "7k-kids-standalone",
-  "version": "1.0.0",
-  "description": "Complete standalone 7k Kid desktop app \u2013 local Wi\u2011Fi parent/kid, no Railway/GitHub required",
+  "version": "1.1.8",
+  "description": "7k Kid standalone Multi-Client (your app icon on desktop, installer, taskbar)",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -13,7 +13,8 @@
     "appId": "com.sevenk.kid.standalone",
     "productName": "7k Kid",
     "directories": {
-      "output": "dist"
+      "output": "dist",
+      "buildResources": "build"
     },
     "files": [
       "main.js",
@@ -27,7 +28,8 @@
       "target": [
         "nsis"
       ],
-      "icon": "public/icon-512.png"
+      "icon": "icon.ico",
+      "artifactName": "7k-Kid-${version}-Setup.exe"
     },
     "nsis": {
       "oneClick": false,
@@ -35,14 +37,18 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "7k Kid",
-      "uninstallDisplayName": "7k Kid 1.0.0",
-      "artifactName": "7k-Kid-1.0.0-Setup.exe"
+      "uninstallDisplayName": "7k Kid",
+      "artifactName": "7k-Kid-${version}-Setup.exe",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico"
     },
     "asar": true,
     "asarUnpack": [
       "server/**/*",
       "public/**/*"
-    ]
+    ],
+    "icon": "icon.ico"
   },
   "dependencies": {
     "socket.io": "^4.8.1"
@@ -50,5 +56,6 @@
   "devDependencies": {
     "electron": "^33.2.0",
     "electron-builder": "^25.1.8"
-  }
+  },
+  "author": "Knowsoft Consult"
 }

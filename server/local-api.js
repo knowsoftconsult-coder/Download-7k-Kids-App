@@ -72,6 +72,100 @@ try {
 
 const tokens = new Map(); // token -> userId
 
+// ===== Multi-client slots (Client 1 … Client 10) =====
+const MAX_CLIENTS = 10;
+const CLIENT_TTL_MS = 45000;
+const clientSlots = new Map(); // slot(1..10) -> { slot, label, name, role, userId, socketId, token, joinedAt, lastSeen, ip }
+let hostJoinCode = String(Math.floor(1000 + Math.random() * 9000)); // 4-digit code shown on host
+const clientTokens = new Map(); // clientSessionToken -> slot number
+
+function listClients() {
+  const out = [];
+  for (let i = 1; i <= MAX_CLIENTS; i++) {
+    const c = clientSlots.get(i);
+    if (c) out.push({
+      slot: i,
+      label: 'Client ' + i,
+      name: c.name || '',
+      role: c.role || '',
+      userId: c.userId || null,
+      online: true,
+      joinedAt: c.joinedAt,
+      lastSeen: c.lastSeen
+    });
+    else out.push({ slot: i, label: 'Client ' + i, online: false });
+  }
+  return out;
+}
+
+function freeStaleClients() {
+  const now = Date.now();
+  for (const [slot, c] of clientSlots.entries()) {
+    if (now - (c.lastSeen || 0) > CLIENT_TTL_MS) {
+      if (c.token) clientTokens.delete(c.token);
+      clientSlots.delete(slot);
+    }
+  }
+}
+
+function assignClientSlot(info) {
+  freeStaleClients();
+  for (let i = 1; i <= MAX_CLIENTS; i++) {
+    if (!clientSlots.has(i)) {
+      const sessionToken = crypto.randomBytes(16).toString('hex');
+      const entry = {
+        slot: i,
+        label: 'Client ' + i,
+        name: info.name || ('Client ' + i),
+        role: info.role || 'guest',
+        userId: info.userId || null,
+        socketId: info.socketId || null,
+        token: sessionToken,
+        joinedAt: new Date().toISOString(),
+        lastSeen: Date.now(),
+        ip: info.ip || ''
+      };
+      clientSlots.set(i, entry);
+      clientTokens.set(sessionToken, i);
+      return entry;
+    }
+  }
+  return null;
+}
+
+function releaseClientSlot(slotOrToken) {
+  let slot = null;
+  if (typeof slotOrToken === 'number') slot = slotOrToken;
+  else if (clientTokens.has(slotOrToken)) slot = clientTokens.get(slotOrToken);
+  else {
+    for (const [s, c] of clientSlots.entries()) {
+      if (c.socketId === slotOrToken || c.token === slotOrToken) { slot = s; break; }
+    }
+  }
+  if (slot == null) return null;
+  const c = clientSlots.get(slot);
+  if (c && c.token) clientTokens.delete(c.token);
+  clientSlots.delete(slot);
+  return c;
+}
+
+function touchClient(slotOrToken) {
+  let slot = null;
+  if (typeof slotOrToken === 'number') slot = slotOrToken;
+  else if (clientTokens.has(slotOrToken)) slot = clientTokens.get(slotOrToken);
+  if (slot == null) return null;
+  const c = clientSlots.get(slot);
+  if (!c) return null;
+  c.lastSeen = Date.now();
+  return c;
+}
+
+function broadcastClients(ioRef) {
+  if (!ioRef) return;
+  ioRef.emit('clients:list', { ok: true, clients: listClients(), joinCode: hostJoinCode, max: MAX_CLIENTS });
+}
+
+
 function id() {
   return 'u_' + crypto.randomBytes(6).toString('hex');
 }
@@ -214,6 +308,7 @@ async function handleApi(req, res, pathname) {
 
   // Health / LAN info
   if (pathname === '/api/standalone/info' && req.method === 'GET') {
+    freeStaleClients();
     return json(res, 200, {
       ok: true,
       mode: 'standalone',
@@ -222,8 +317,95 @@ async function handleApi(req, res, pathname) {
       isAdmin: IS_ADMIN_BUILD,
       appName: IS_ADMIN_BUILD ? '7k Kid Admin' : '7k Kid',
       users: (DB.users || []).length,
-      message: 'Parents on the same Wi‑Fi open a LAN URL below on phone or PC.'
+      joinCode: hostJoinCode,
+      clients: listClients(),
+      clientsOnline: Array.from(clientSlots.keys()).length,
+      maxClients: MAX_CLIENTS,
+      message: 'Parents on the same Wi‑Fi open a LAN URL below, then Join as Client (slots 1–10).'
     });
+  }
+
+  // ----- Multi-client join / leave / list / heartbeat / kick -----
+  if (pathname === '/api/clients/list' && req.method === 'GET') {
+    freeStaleClients();
+    return json(res, 200, {
+      ok: true,
+      clients: listClients(),
+      joinCode: hostJoinCode,
+      max: MAX_CLIENTS,
+      online: clientSlots.size
+    });
+  }
+
+  if (pathname === '/api/clients/join' && req.method === 'POST') {
+    const body = await readBody(req);
+    const code = String(body.joinCode || body.code || '').trim();
+    if (code && code !== hostJoinCode) {
+      return json(res, 403, { error: 'Wrong join code. Ask the host for the 4-digit code.' });
+    }
+    const ip = (req.socket && req.socket.remoteAddress) || '';
+    const entry = assignClientSlot({
+      name: String(body.name || body.fullName || 'Guest').slice(0, 40),
+      role: String(body.role || 'guest').slice(0, 20),
+      userId: body.userId || null,
+      ip
+    });
+    if (!entry) {
+      return json(res, 503, { error: 'Host is full (10 clients). Ask someone to leave.' });
+    }
+    // broadcast via global io if already created
+    try { if (typeof io !== 'undefined') broadcastClients(io); } catch (_) {}
+    return json(res, 200, {
+      ok: true,
+      slot: entry.slot,
+      label: entry.label,
+      clientToken: entry.token,
+      joinCode: hostJoinCode,
+      clients: listClients(),
+      message: 'You are ' + entry.label
+    });
+  }
+
+  if (pathname === '/api/clients/leave' && req.method === 'POST') {
+    const body = await readBody(req);
+    const t = body.clientToken || body.token || '';
+    const released = releaseClientSlot(t) || (body.slot != null ? releaseClientSlot(Number(body.slot)) : null);
+    try { if (typeof io !== 'undefined') broadcastClients(io); } catch (_) {}
+    return json(res, 200, { ok: true, released: !!released, clients: listClients() });
+  }
+
+  if (pathname === '/api/clients/heartbeat' && req.method === 'POST') {
+    const body = await readBody(req);
+    const t = body.clientToken || body.token || '';
+    const c = touchClient(t);
+    if (!c) return json(res, 404, { error: 'Client session expired. Rejoin the host.' });
+    if (body.name) c.name = String(body.name).slice(0, 40);
+    if (body.role) c.role = String(body.role).slice(0, 20);
+    if (body.userId) c.userId = body.userId;
+    return json(res, 200, { ok: true, slot: c.slot, label: c.label, clients: listClients() });
+  }
+
+  if (pathname === '/api/clients/kick' && req.method === 'POST') {
+    const user = authUser(req);
+    // Allow kick from host machine without auth too (local admin convenience)
+    const body = await readBody(req);
+    const slot = Number(body.slot);
+    if (!slot || slot < 1 || slot > MAX_CLIENTS) return json(res, 400, { error: 'Invalid slot' });
+    const kicked = releaseClientSlot(slot);
+    try {
+      if (typeof io !== 'undefined' && kicked && kicked.socketId) {
+        const s = io.sockets.sockets.get(kicked.socketId);
+        if (s) s.emit('client:kicked', { slot, message: 'Host disconnected you' });
+      }
+      if (typeof io !== 'undefined') broadcastClients(io);
+    } catch (_) {}
+    return json(res, 200, { ok: true, kicked: !!kicked, clients: listClients() });
+  }
+
+  if (pathname === '/api/clients/new-code' && req.method === 'POST') {
+    hostJoinCode = String(Math.floor(1000 + Math.random() * 9000));
+    try { if (typeof io !== 'undefined') broadcastClients(io); } catch (_) {}
+    return json(res, 200, { ok: true, joinCode: hostJoinCode });
   }
 
   if (pathname === '/api/network/hosts' && req.method === 'GET') {
@@ -474,17 +656,40 @@ async function handleApi(req, res, pathname) {
     const body = await readBody(req);
     if (Array.isArray(body.activities)) DB.activities = body.activities;
     if (body.competitionSettings) DB.competitionSettings = body.competitionSettings;
+    if (Array.isArray(body.spellingWords)) DB.spellingWords = body.spellingWords;
+    if (Array.isArray(body.books)) DB.books = body.books;
+    if (Array.isArray(body.resources)) DB.resources = body.resources;
     if (Array.isArray(body.users)) {
       body.users.forEach((incoming) => {
         if (!incoming || !incoming.id) return;
         const idx = DB.users.findIndex((u) => u.id === incoming.id);
         if (idx >= 0) {
           const keepHash = DB.users[idx].passwordHash;
-          DB.users[idx] = Object.assign({}, DB.users[idx], incoming, { passwordHash: keepHash });
+          // Merge progress + friends so parent page and peers see live data
+          const prev = DB.users[idx];
+          DB.users[idx] = Object.assign({}, prev, incoming, {
+            passwordHash: keepHash,
+            friends: incoming.friends != null ? incoming.friends : prev.friends,
+            friendInvites: incoming.friendInvites != null ? incoming.friendInvites : prev.friendInvites,
+            linkedKids: incoming.linkedKids != null ? incoming.linkedKids : prev.linkedKids,
+            linkedParents: incoming.linkedParents != null ? incoming.linkedParents : prev.linkedParents
+          });
         }
       });
     }
+    // Also update current user's rich fields from client push
+    if (body.currentUser && user) {
+      const idx = DB.users.findIndex((u) => u.id === user.id);
+      if (idx >= 0 && body.currentUser.blockedBooks) {
+        DB.users[idx].blockedBooks = body.currentUser.blockedBooks;
+      }
+    }
     saveDB(DB);
+    try {
+      if (typeof io !== 'undefined') {
+        io.emit('family:sync', { at: Date.now(), by: user.id });
+      }
+    } catch (_) {}
     return json(res, 200, { ok: true, standalone: true });
   }
 
@@ -611,6 +816,289 @@ async function handleApi(req, res, pathname) {
     return json(res, 200, { ok: true });
   }
 
+
+  // ----- Friends (same host = same Wi‑Fi, like quiz arena) -----
+  function ensureUserFriends(u) {
+    if (!u) return u;
+    if (!Array.isArray(u.friends)) u.friends = [];
+    if (!Array.isArray(u.friendInvites)) u.friendInvites = [];
+    if (!Array.isArray(u.partyPosts)) u.partyPosts = [];
+    return u;
+  }
+
+  function friendPublic(u) {
+    if (!u) return null;
+    return {
+      id: u.id,
+      name: u.fullName || u.username,
+      username: u.username,
+      code: u.uniqueCode || u.unique_code || '',
+      role: u.role
+    };
+  }
+
+  function persistUser(u) {
+    const i = DB.users.findIndex((x) => x.id === u.id);
+    if (i >= 0) DB.users[i] = u;
+    saveDB(DB);
+  }
+
+  if (pathname === '/api/friends' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    ensureUserFriends(user);
+    const friends = (user.friends || []).map((f) => {
+      const full = (DB.users || []).find((x) => x.id === f.id) || f;
+      return friendPublic(full) || f;
+    });
+    // Pending invites stored globally on each user
+    const incoming = [];
+    const outgoing = [];
+    (DB.users || []).forEach((u) => {
+      ensureUserFriends(u);
+      (u.friendInvites || []).forEach((inv) => {
+        if (inv.toId === user.id && inv.status === 'pending') {
+          incoming.push({
+            id: inv.id,
+            fromId: inv.fromId,
+            fromName: inv.fromName,
+            fromCode: inv.fromCode,
+            status: inv.status,
+            createdAt: inv.createdAt
+          });
+        }
+        if (inv.fromId === user.id && inv.status === 'pending') {
+          outgoing.push({
+            id: inv.id,
+            toId: inv.toId,
+            toName: inv.toName,
+            status: inv.status,
+            createdAt: inv.createdAt
+          });
+        }
+      });
+    });
+    return json(res, 200, { ok: true, friends, incoming, outgoing });
+  }
+
+  if (pathname === '/api/friends/invite' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    if (user.role !== 'kid') return json(res, 403, { error: 'Only kids can add friends' });
+    ensureUserFriends(user);
+    const body = await readBody(req);
+    const code = String(body.code || body.friendCode || body.uniqueCode || '').trim().toUpperCase().replace(/^KID[-_\s]*/, '');
+    if (!code) return json(res, 400, { error: 'Enter a friend code' });
+    const target = (DB.users || []).find((u) => {
+      if (!u || u.role !== 'kid' || u.id === user.id) return false;
+      const c = String(u.uniqueCode || u.unique_code || '').toUpperCase().replace(/^KID[-_\s]*/, '');
+      return c && c === code;
+    });
+    if (!target) {
+      return json(res, 404, { error: 'No kid found with that code on this host. Friend must be registered on the same Wi‑Fi host.' });
+    }
+    ensureUserFriends(target);
+    // Already friends?
+    if ((user.friends || []).some((f) => f.id === target.id)) {
+      return json(res, 200, { ok: true, message: 'Already friends', friends: user.friends });
+    }
+    // Pending invite already?
+    const already = (target.friendInvites || []).some(
+      (inv) => inv.fromId === user.id && inv.status === 'pending'
+    );
+    if (already) {
+      return json(res, 200, { ok: true, message: 'Invite already sent', friends: user.friends });
+    }
+    const inv = {
+      id: 'finv_' + crypto.randomBytes(6).toString('hex'),
+      fromId: user.id,
+      fromName: user.fullName || user.username,
+      fromCode: user.uniqueCode || user.unique_code || '',
+      toId: target.id,
+      toName: target.fullName || target.username,
+      status: 'pending',
+      createdAt: new Date().toISOString()
+    };
+    target.friendInvites.push(inv);
+    persistUser(target);
+    try {
+      if (typeof io !== 'undefined') {
+        io.emit('friends:update', { type: 'invite', toId: target.id, fromId: user.id });
+      }
+    } catch (_) {}
+    return json(res, 200, {
+      ok: true,
+      message: 'Friend invite sent to ' + (target.fullName || target.username),
+      friends: user.friends
+    });
+  }
+
+  if (pathname === '/api/friends/respond' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    ensureUserFriends(user);
+    const body = await readBody(req);
+    const inviteId = body.inviteId || body.id;
+    const accept = body.accept !== false && body.accept !== 'false' && body.action !== 'reject';
+    // Find invite on any user (stored on recipient)
+    let owner = null;
+    let inv = null;
+    for (const u of DB.users || []) {
+      ensureUserFriends(u);
+      const found = (u.friendInvites || []).find((x) => x.id === inviteId);
+      if (found) {
+        owner = u;
+        inv = found;
+        break;
+      }
+    }
+    if (!inv || inv.toId !== user.id) {
+      return json(res, 404, { error: 'Invite not found' });
+    }
+    inv.status = accept ? 'accepted' : 'rejected';
+    inv.respondedAt = new Date().toISOString();
+    if (accept) {
+      const from = (DB.users || []).find((x) => x.id === inv.fromId);
+      if (from) {
+        ensureUserFriends(from);
+        const a = friendPublic(user);
+        const b = friendPublic(from);
+        if (!(user.friends || []).some((f) => f.id === from.id)) user.friends.push(b);
+        if (!(from.friends || []).some((f) => f.id === user.id)) from.friends.push(a);
+        persistUser(from);
+      }
+    }
+    persistUser(user);
+    if (owner && owner.id !== user.id) persistUser(owner);
+    else persistUser(user);
+    try {
+      if (typeof io !== 'undefined') io.emit('friends:update', { type: 'respond', inviteId, accept });
+    } catch (_) {}
+    return json(res, 200, {
+      ok: true,
+      message: accept ? 'You are now friends!' : 'Invite declined',
+      friends: user.friends
+    });
+  }
+
+  if (pathname === '/api/friends/remove' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    ensureUserFriends(user);
+    const body = await readBody(req);
+    const friendId = body.friendId || body.id;
+    user.friends = (user.friends || []).filter((f) => f.id !== friendId);
+    const other = (DB.users || []).find((x) => x.id === friendId);
+    if (other) {
+      ensureUserFriends(other);
+      other.friends = (other.friends || []).filter((f) => f.id !== user.id);
+      persistUser(other);
+    }
+    persistUser(user);
+    return json(res, 200, { ok: true, friends: user.friends });
+  }
+
+  // Activity invites (games / spelling / etc.) — same host, like quiz arena
+  if (!DB.activityInvites) DB.activityInvites = [];
+
+  if (pathname === '/api/activity-invite' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    if (user.role !== 'kid') return json(res, 403, { error: 'Kids only' });
+    const body = await readBody(req);
+    const toFriendId = body.toFriendId || body.friendId;
+    const activityType = body.activityType || body.activity || 'game';
+    const friend = (DB.users || []).find((u) => u.id === toFriendId);
+    if (!friend) return json(res, 404, { error: 'Friend not found on this host' });
+    const inv = {
+      id: 'ainv_' + crypto.randomBytes(6).toString('hex'),
+      fromId: user.id,
+      fromName: user.fullName || user.username,
+      toId: friend.id,
+      toName: friend.fullName || friend.username,
+      activityType,
+      status: 'pending',
+      createdAt: new Date().toISOString()
+    };
+    DB.activityInvites = DB.activityInvites || [];
+    DB.activityInvites.push(inv);
+    saveDB(DB);
+    try {
+      if (typeof io !== 'undefined') {
+        io.emit('activity:invite', inv);
+      }
+    } catch (_) {}
+    return json(res, 200, {
+      ok: true,
+      message: 'Invite sent to ' + inv.toName + '. They can Accept on their device.',
+      invite: inv
+    });
+  }
+
+  if (pathname === '/api/activity-invites' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const list = (DB.activityInvites || []).filter(
+      (i) => i.toId === user.id && i.status === 'pending'
+    );
+    return json(res, 200, { ok: true, incoming: list });
+  }
+
+  if (pathname === '/api/activity-invite/respond' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    const inviteId = body.inviteId || body.id;
+    const accept = body.accept !== false && body.accept !== 'false';
+    const inv = (DB.activityInvites || []).find((i) => i.id === inviteId);
+    if (!inv || inv.toId !== user.id) return json(res, 404, { error: 'Invite not found' });
+    inv.status = accept ? 'accepted' : 'rejected';
+    inv.respondedAt = new Date().toISOString();
+    saveDB(DB);
+    const session = accept
+      ? {
+          id: 'sess_' + crypto.randomBytes(4).toString('hex'),
+          activityType: inv.activityType,
+          hostId: inv.fromId,
+          guestId: user.id,
+          players: [
+            { id: inv.fromId, name: inv.fromName },
+            { id: user.id, name: user.fullName || user.username }
+          ],
+          startedAt: new Date().toISOString()
+        }
+      : null;
+    try {
+      if (typeof io !== 'undefined') {
+        io.emit('activity:respond', { invite: inv, accept, session });
+      }
+    } catch (_) {}
+    return json(res, 200, {
+      ok: true,
+      message: accept ? 'Joined! Starting together…' : 'Invite declined',
+      session
+    });
+  }
+
+  // Parent kids snapshot (full data on host)
+  if (pathname === '/api/parent/kids' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    if (user.role !== 'parent' && user.role !== 'admin') {
+      return json(res, 403, { error: 'Parents only' });
+    }
+    const linked = user.linkedKids || [];
+    const kids = (DB.users || [])
+      .filter((u) => u.role === 'kid' && (linked.includes(u.id) || linked.map(String).includes(String(u.id)) || user.role === 'admin'))
+      .map((u) => {
+        const s = Object.assign({}, u);
+        delete s.passwordHash;
+        return s;
+      });
+    return json(res, 200, { ok: true, kids });
+  }
+
+
   // Catch-all soft OK for unknown API so UI does not hard-fail
   if (pathname.startsWith('/api/')) {
     return json(res, 200, {
@@ -677,6 +1165,76 @@ function roomPlayers(code) {
 }
 
 io.on('connection', (socket) => {
+  // Multi-client slot binding over Socket.IO
+  socket.on('client:join', (payload) => {
+    const code = String((payload && (payload.joinCode || payload.code)) || '').trim();
+    if (code && code !== hostJoinCode) {
+      socket.emit('client:error', { error: 'Wrong join code' });
+      return;
+    }
+    const entry = assignClientSlot({
+      name: (payload && payload.name) || 'Guest',
+      role: (payload && payload.role) || 'guest',
+      userId: payload && payload.userId,
+      socketId: socket.id,
+      ip: socket.handshake && socket.handshake.address
+    });
+    if (!entry) {
+      socket.emit('client:error', { error: 'Host full (10 clients)' });
+      return;
+    }
+    socket.data.clientSlot = entry.slot;
+    socket.data.clientToken = entry.token;
+    socket.join('clients');
+    socket.emit('client:assigned', {
+      ok: true,
+      slot: entry.slot,
+      label: entry.label,
+      clientToken: entry.token,
+      joinCode: hostJoinCode,
+      clients: listClients()
+    });
+    broadcastClients(io);
+  });
+
+  socket.on('client:heartbeat', (payload) => {
+    const t = (payload && payload.clientToken) || socket.data.clientToken;
+    const c = touchClient(t);
+    if (c) {
+      c.socketId = socket.id;
+      if (payload && payload.name) c.name = String(payload.name).slice(0, 40);
+    }
+  });
+
+  socket.on('client:leave', () => {
+    const slot = socket.data.clientSlot;
+    if (slot) releaseClientSlot(slot);
+    broadcastClients(io);
+  });
+
+  socket.on('client:list', () => {
+    freeStaleClients();
+    socket.emit('clients:list', { ok: true, clients: listClients(), joinCode: hostJoinCode, max: MAX_CLIENTS });
+  });
+
+  socket.on('state:push', (payload) => {
+    socket.to('clients').emit('state:update', Object.assign({}, payload || {}, {
+      fromSlot: socket.data.clientSlot || null,
+      from: socket.data.name || null
+    }));
+  });
+
+  // Relay friend / activity / family events to all devices on this host
+  socket.on('friends:ping', () => {
+    socket.broadcast.emit('friends:update', { type: 'ping', at: Date.now() });
+  });
+  socket.on('activity:relay', (payload) => {
+    socket.broadcast.emit('activity:invite', payload || {});
+  });
+  socket.on('family:push', (payload) => {
+    socket.broadcast.emit('family:sync', Object.assign({}, payload || {}, { at: Date.now() }));
+  });
+
   socket.on('quiz:join-queue', (payload) => {
     const name = (payload && (payload.name || payload.username)) || 'Player';
     const code = String((payload && payload.code) || '').trim().toUpperCase();
@@ -763,8 +1321,19 @@ io.on('connection', (socket) => {
       socket.to('wifi:' + code).emit('wifi:peer-left', { code, name: socket.data.name });
       if (wifiRooms.get(code).size === 0) wifiRooms.delete(code);
     }
+    if (socket.data.clientSlot) {
+      releaseClientSlot(socket.data.clientSlot);
+      broadcastClients(io);
+    }
   });
 });
+
+// Periodic stale client cleanup
+setInterval(() => {
+  const before = clientSlots.size;
+  freeStaleClients();
+  if (clientSlots.size !== before) broadcastClients(io);
+}, 15000);
 
 function pickQuestions(subject, level) {
   let qs = DB.competitionQuestions || [];
@@ -935,10 +1504,11 @@ startDiscovery();
 server.listen(PORT, '0.0.0.0', () => {
   const ips = getLanIPs();
   console.log('========================================');
-  console.log(' 7k Kid STANDALONE (no Railway/GitHub)');
+  console.log(' 7k Kid STANDALONE + Multi-Client (1–10)');
   console.log(' Local:  http://127.0.0.1:' + PORT);
   ips.forEach((ip) => console.log(' Wi‑Fi:  http://' + ip + ':' + PORT));
-  console.log(' Parent: open the Wi‑Fi URL on phone/PC');
+  console.log(' Join code: ' + hostJoinCode);
+  console.log(' Clients open the Wi‑Fi URL, then Join as Client');
   console.log('========================================');
 });
 
