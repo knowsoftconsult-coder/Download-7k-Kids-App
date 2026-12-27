@@ -610,14 +610,19 @@ async function handleApi(req, res, pathname) {
     linkParentToKid(user, kid);
     const safeKid = Object.assign({}, kid);
     delete safeKid.passwordHash;
+    const coParents = (kid.linkedParents || []).length;
     return json(res, 200, {
       ok: true,
-      message: 'Linked successfully',
+      message: coParents > 1
+        ? ('Linked successfully. This child is now shared with ' + coParents + ' parents/guardians on this host.')
+        : 'Linked successfully',
+      alreadyHadOtherParent: coParents > 1,
       kid: {
         id: kid.id,
         fullName: kid.fullName,
         username: kid.username,
-        uniqueCode: kid.uniqueCode
+        uniqueCode: kid.uniqueCode,
+        linkedParents: kid.linkedParents || []
       }
     });
   }
@@ -642,11 +647,15 @@ async function handleApi(req, res, pathname) {
     return json(res, 200, {
       users,
       activities: DB.activities || [],
+      writings: DB.writings || [],
+      puzzleScores: DB.puzzleScores || [],
       competitionQuestions: DB.competitionQuestions || [],
       competitionSettings: DB.competitionSettings || {},
       appSettings: DB.appSettings || {},
       resources: DB.resources || [],
-      spellingWords: DB.spellingWords || []
+      spellingWords: DB.spellingWords || [],
+      activityInvites: DB.activityInvites || [],
+      activitySessions: DB.activitySessions || []
     });
   }
 
@@ -654,7 +663,23 @@ async function handleApi(req, res, pathname) {
     const user = authUser(req);
     if (!user) return json(res, 401, { offline: true, error: 'Not logged in' });
     const body = await readBody(req);
-    if (Array.isArray(body.activities)) DB.activities = body.activities;
+
+    function mergeById(existing, incoming) {
+      const map = new Map();
+      (existing || []).forEach((x) => { if (x && x.id != null) map.set(String(x.id), x); });
+      (incoming || []).forEach((x) => {
+        if (!x || x.id == null) return;
+        const k = String(x.id);
+        map.set(k, Object.assign({}, map.get(k) || {}, x));
+      });
+      return Array.from(map.values());
+    }
+
+    if (Array.isArray(body.activities)) DB.activities = mergeById(DB.activities, body.activities);
+    if (Array.isArray(body.writings)) DB.writings = mergeById(DB.writings, body.writings);
+    if (Array.isArray(body.puzzleScores)) DB.puzzleScores = mergeById(DB.puzzleScores, body.puzzleScores);
+    if (Array.isArray(body.activityInvites)) DB.activityInvites = mergeById(DB.activityInvites, body.activityInvites);
+    if (Array.isArray(body.activitySessions)) DB.activitySessions = mergeById(DB.activitySessions, body.activitySessions);
     if (body.competitionSettings) DB.competitionSettings = body.competitionSettings;
     if (Array.isArray(body.spellingWords)) DB.spellingWords = body.spellingWords;
     if (Array.isArray(body.books)) DB.books = body.books;
@@ -665,7 +690,6 @@ async function handleApi(req, res, pathname) {
         const idx = DB.users.findIndex((u) => u.id === incoming.id);
         if (idx >= 0) {
           const keepHash = DB.users[idx].passwordHash;
-          // Merge progress + friends so parent page and peers see live data
           const prev = DB.users[idx];
           DB.users[idx] = Object.assign({}, prev, incoming, {
             passwordHash: keepHash,
@@ -674,14 +698,27 @@ async function handleApi(req, res, pathname) {
             linkedKids: incoming.linkedKids != null ? incoming.linkedKids : prev.linkedKids,
             linkedParents: incoming.linkedParents != null ? incoming.linkedParents : prev.linkedParents
           });
+        } else if (incoming.role === 'kid' || incoming.role === 'parent') {
+          // Allow new family members discovered via client (no passwordHash → inert until registered)
+          DB.users.push(Object.assign({}, incoming));
         }
       });
     }
-    // Also update current user's rich fields from client push
     if (body.currentUser && user) {
       const idx = DB.users.findIndex((u) => u.id === user.id);
-      if (idx >= 0 && body.currentUser.blockedBooks) {
-        DB.users[idx].blockedBooks = body.currentUser.blockedBooks;
+      if (idx >= 0) {
+        const keepHash = DB.users[idx].passwordHash;
+        const rich = body.currentUser;
+        DB.users[idx] = Object.assign({}, DB.users[idx], {
+          blockedBooks: rich.blockedBooks != null ? rich.blockedBooks : DB.users[idx].blockedBooks,
+          totalEarned: rich.totalEarned != null ? rich.totalEarned : DB.users[idx].totalEarned,
+          balance: rich.balance != null ? rich.balance : DB.users[idx].balance,
+          potential: rich.potential != null ? rich.potential : DB.users[idx].potential,
+          expended: rich.expended != null ? rich.expended : DB.users[idx].expended,
+          spellingScore: rich.spellingScore != null ? rich.spellingScore : DB.users[idx].spellingScore,
+          lastActivity: rich.lastActivity != null ? rich.lastActivity : DB.users[idx].lastActivity,
+          friends: rich.friends != null ? rich.friends : DB.users[idx].friends
+        }, { passwordHash: keepHash });
       }
     }
     saveDB(DB);
@@ -1007,9 +1044,13 @@ async function handleApi(req, res, pathname) {
     if (user.role !== 'kid') return json(res, 403, { error: 'Kids only' });
     const body = await readBody(req);
     const toFriendId = body.toFriendId || body.friendId;
+    const toCode = body.toKidCode || body.kidCode || body.uniqueCode || body.code || '';
     const activityType = body.activityType || body.activity || 'game';
-    const friend = (DB.users || []).find((u) => u.id === toFriendId);
-    if (!friend) return json(res, 404, { error: 'Friend not found on this host' });
+    let friend = toFriendId ? (DB.users || []).find((u) => String(u.id) === String(toFriendId)) : null;
+    if (!friend && toCode) {
+      friend = findKidByCode(toCode);
+    }
+    if (!friend) return json(res, 404, { error: 'Friend not found on this host. Use their kid unique code (e.g. KID-123456) or choose a friend.' });
     const inv = {
       id: 'ainv_' + crypto.randomBytes(6).toString('hex'),
       fromId: user.id,
@@ -1018,7 +1059,8 @@ async function handleApi(req, res, pathname) {
       toName: friend.fullName || friend.username,
       activityType,
       status: 'pending',
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 30000).toISOString()
     };
     DB.activityInvites = DB.activityInvites || [];
     DB.activityInvites.push(inv);
@@ -1055,19 +1097,66 @@ async function handleApi(req, res, pathname) {
     inv.status = accept ? 'accepted' : 'rejected';
     inv.respondedAt = new Date().toISOString();
     saveDB(DB);
-    const session = accept
-      ? {
-          id: 'sess_' + crypto.randomBytes(4).toString('hex'),
-          activityType: inv.activityType,
-          hostId: inv.fromId,
-          guestId: user.id,
-          players: [
-            { id: inv.fromId, name: inv.fromName },
-            { id: user.id, name: user.fullName || user.username }
-          ],
-          startedAt: new Date().toISOString()
-        }
-      : null;
+    let session = null;
+    if (accept) {
+      const hostId = inv.fromId;
+      const guestId = user.id;
+      const hostName = inv.fromName;
+      const guestName = user.fullName || user.username;
+      const DEFAULT_WORDS = [
+        { word: 'apple', meaning: 'A round fruit' }, { word: 'brave', meaning: 'Not afraid' },
+        { word: 'cloud', meaning: 'White in the sky' }, { word: 'dance', meaning: 'Move to music' },
+        { word: 'eagle', meaning: 'A large bird' }, { word: 'fresh', meaning: 'New and clean' },
+        { word: 'grape', meaning: 'A small fruit' }, { word: 'happy', meaning: 'Feeling joy' },
+        { word: 'island', meaning: 'Land with water around' }, { word: 'jungle', meaning: 'Thick forest' },
+        { word: 'kitten', meaning: 'Baby cat' }, { word: 'lemon', meaning: 'Sour yellow fruit' }
+      ];
+      let bank = Array.isArray(DB.spellingWords) ? DB.spellingWords.map(function (w) {
+        return { word: String(w.word || '').trim(), meaning: String(w.meaning || '').trim() };
+      }).filter(function (w) { return w.word; }) : [];
+      if (bank.length < 5) bank = DEFAULT_WORDS.slice();
+      for (let i = bank.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = bank[i]; bank[i] = bank[j]; bank[j] = t;
+      }
+      const startsAtMs = Date.now() + 10000;
+      session = {
+        id: 'sess_' + crypto.randomBytes(4).toString('hex'),
+        activityType: inv.activityType || 'spelling',
+        status: 'countdown',
+        hostId, guestId, hostName, guestName,
+        playerIds: [hostId, guestId],
+        players: [
+          { id: hostId, name: hostName },
+          { id: guestId, name: guestName }
+        ],
+        scores: { [String(hostId)]: 0, [String(guestId)]: 0 },
+        turnPlayerId: hostId,
+        rounds: 0,
+        maxRounds: 10,
+        words: inv.activityType === 'spelling' || !inv.activityType ? bank.slice(0, 10) : [],
+        currentWord: null,
+        currentMeaning: null,
+        lastMove: null,
+        boardState: null,
+        startedAt: new Date().toISOString(),
+        startsAt: startsAtMs
+      };
+      // After 10s, mark active (clients also switch on timer)
+      setTimeout(function () {
+        try {
+          const live = (DB.activitySessions || []).find((x) => x && x.id === session.id);
+          if (live && live.status === 'countdown') {
+            live.status = 'active';
+            saveDB(DB);
+            if (typeof io !== 'undefined') io.emit('activity:session', { session: live, event: 'active' });
+          }
+        } catch (_) {}
+      }, 10000);
+      DB.activitySessions = DB.activitySessions || [];
+      DB.activitySessions.push(session);
+      saveDB(DB);
+    }
     try {
       if (typeof io !== 'undefined') {
         io.emit('activity:respond', { invite: inv, accept, session });
@@ -1096,6 +1185,372 @@ async function handleApi(req, res, pathname) {
         return s;
       });
     return json(res, 200, { ok: true, kids });
+  }
+
+
+
+  // ========== Live activity sessions (turn-based spelling / games) ==========
+  if (!DB.activitySessions) DB.activitySessions = [];
+
+  const DEFAULT_SPELL_WORDS = [
+    { word: 'apple', meaning: 'A round fruit' },
+    { word: 'brave', meaning: 'Not afraid' },
+    { word: 'cloud', meaning: 'White in the sky' },
+    { word: 'dance', meaning: 'Move to music' },
+    { word: 'eagle', meaning: 'A large bird' },
+    { word: 'fresh', meaning: 'New and clean' },
+    { word: 'grape', meaning: 'A small fruit' },
+    { word: 'happy', meaning: 'Feeling joy' },
+    { word: 'island', meaning: 'Land with water around' },
+    { word: 'jungle', meaning: 'Thick forest' },
+    { word: 'kitten', meaning: 'Baby cat' },
+    { word: 'lemon', meaning: 'Sour yellow fruit' },
+    { word: 'music', meaning: 'Songs and sound' },
+    { word: 'night', meaning: 'When it is dark' },
+    { word: 'ocean', meaning: 'Very big sea' },
+    { word: 'pencil', meaning: 'Tool for writing' },
+    { word: 'quiet', meaning: 'Little or no sound' },
+    { word: 'river', meaning: 'Water that flows' },
+    { word: 'sunny', meaning: 'Bright with sun' },
+    { word: 'tiger', meaning: 'Striped big cat' }
+  ];
+
+  function getSpellBank() {
+    const bank = Array.isArray(DB.spellingWords) ? DB.spellingWords : [];
+    const cleaned = bank.map((w) => ({
+      word: String(w.word || w.text || '').trim(),
+      meaning: String(w.meaning || w.definition || '').trim()
+    })).filter((w) => w.word);
+    return cleaned.length >= 5 ? cleaned : DEFAULT_SPELL_WORDS;
+  }
+
+  function findSessionForUser(userId) {
+    const list = DB.activitySessions || [];
+    return list.find((s) =>
+      s && s.status !== 'ended' &&
+      (String(s.hostId) === String(userId) || String(s.guestId) === String(userId) ||
+        (s.playerIds || []).map(String).includes(String(userId)))
+    ) || null;
+  }
+
+  function saveSessions() {
+    saveDB(DB);
+  }
+
+  function broadcastSession(sess, extra) {
+    try {
+      if (typeof io !== 'undefined') {
+        io.emit('activity:session', Object.assign({ session: sess }, extra || {}));
+      }
+    } catch (_) {}
+  }
+
+  function makeSpellingSession(host, guest, activityType) {
+    const bank = getSpellBank().slice();
+    for (let i = bank.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = bank[i]; bank[i] = bank[j]; bank[j] = t;
+    }
+    const words = bank.slice(0, 10);
+    const hostId = host.id;
+    const guestId = guest.id;
+    const sess = {
+      id: 'sess_' + crypto.randomBytes(5).toString('hex'),
+      activityType: activityType || 'spelling',
+      status: 'active',
+      hostId,
+      guestId,
+      hostName: host.fullName || host.username || 'Player 1',
+      guestName: guest.fullName || guest.username || 'Player 2',
+      playerIds: [hostId, guestId],
+      players: [
+        { id: hostId, name: host.fullName || host.username || 'Player 1' },
+        { id: guestId, name: guest.fullName || guest.username || 'Player 2' }
+      ],
+      scores: { [String(hostId)]: 0, [String(guestId)]: 0 },
+      turnPlayerId: hostId,
+      rounds: 0,
+      maxRounds: 10,
+      words,
+      currentWord: null,
+      currentMeaning: null,
+      lastMove: null,
+      startedAt: new Date().toISOString()
+    };
+    DB.activitySessions = (DB.activitySessions || []).filter((s) =>
+      !(s && (String(s.hostId) === String(hostId) || String(s.guestId) === String(hostId) ||
+        String(s.hostId) === String(guestId) || String(s.guestId) === String(guestId)) && s.status === 'active')
+    );
+    DB.activitySessions.push(sess);
+    saveSessions();
+    return sess;
+  }
+
+  // Create session after Wi‑Fi competition match
+  if (pathname === '/api/activity-session/create' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    const activityType = body.activityType || body.game || 'spelling';
+    const opponentId = body.opponentId || body.guestId || body.player2Id;
+    let opponent = (DB.users || []).find((u) => String(u.id) === String(opponentId));
+    if (!opponent && body.opponentName) {
+      // Guest from wifi may not be registered — synthetic player
+      opponent = {
+        id: body.opponentSocketId || ('guest_' + crypto.randomBytes(3).toString('hex')),
+        fullName: body.opponentName,
+        username: body.opponentName,
+        role: 'kid'
+      };
+    }
+    if (!opponent) return json(res, 400, { error: 'Opponent required' });
+    // Only host creates (lower socket name / first caller wins) — if active exists return it
+    const existing = findSessionForUser(user.id);
+    if (existing && existing.status === 'active') {
+      return json(res, 200, { ok: true, session: existing });
+    }
+    const sess = makeSpellingSession(user, opponent, activityType);
+    broadcastSession(sess, { event: 'created' });
+    return json(res, 200, { ok: true, session: sess });
+  }
+
+  if (pathname === '/api/activity-session' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const sess = findSessionForUser(user.id);
+    return json(res, 200, { ok: true, session: sess });
+  }
+
+  if (pathname === '/api/activity-session/spelling-next' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    const sess = (DB.activitySessions || []).find((s) => s && String(s.id) === String(body.sessionId));
+    if (!sess) return json(res, 404, { error: 'Session not found' });
+    if (sess.status === 'done') return json(res, 200, { ok: true, session: sess, finished: true, yourTurn: false });
+    if (String(sess.turnPlayerId) !== String(user.id)) {
+      return json(res, 200, { ok: true, session: sess, yourTurn: false });
+    }
+    // Assign current word if missing
+    if (!sess.currentWord) {
+      const idx = Math.min(Number(sess.rounds) || 0, (sess.words || []).length - 1);
+      const w = (sess.words || [])[idx] || DEFAULT_SPELL_WORDS[0];
+      sess.currentWord = w.word;
+      sess.currentMeaning = w.meaning || '';
+      saveSessions();
+    }
+    return json(res, 200, {
+      ok: true,
+      session: sess,
+      yourTurn: true,
+      word: sess.currentWord,
+      meaning: sess.currentMeaning || ''
+    });
+  }
+
+  if (pathname === '/api/activity-session/spelling-turn' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    const sess = (DB.activitySessions || []).find((s) => s && String(s.id) === String(body.sessionId));
+    if (!sess) return json(res, 404, { error: 'Session not found' });
+    if (sess.status === 'done') {
+      return json(res, 200, { ok: true, session: sess, finished: true });
+    }
+    if (String(sess.turnPlayerId) !== String(user.id)) {
+      return json(res, 400, { error: "Not your turn — wait for your friend." });
+    }
+    const typed = String(body.typed || body.answer || '').trim().toLowerCase().replace(/\s+/g, '');
+    const answer = String(sess.currentWord || '').trim().toLowerCase().replace(/\s+/g, '');
+    if (!typed) return json(res, 400, { error: 'Type a spelling first' });
+    const correct = typed === answer;
+    const uid = String(user.id);
+    if (!sess.scores) sess.scores = {};
+    if (correct) sess.scores[uid] = (Number(sess.scores[uid]) || 0) + 1;
+
+    const revealed = correct ? null : sess.currentWord;
+    const playerName = user.fullName || user.username || 'Player';
+    sess.lastMove = {
+      by: uid,
+      name: playerName,
+      word: sess.currentWord,
+      typed,
+      correct,
+      at: new Date().toISOString()
+    };
+    sess.rounds = (Number(sess.rounds) || 0) + 1;
+    sess.currentWord = null;
+    sess.currentMeaning = null;
+
+    // Switch turn to the other player
+    const otherId = (sess.playerIds || []).map(String).find((id) => id !== uid) ||
+      (String(sess.hostId) === uid ? String(sess.guestId) : String(sess.hostId));
+    sess.turnPlayerId = otherId;
+
+    let finished = false;
+    if (sess.rounds >= (sess.maxRounds || 10)) {
+      sess.status = 'done';
+      finished = true;
+      const ids = (sess.playerIds || []).map(String);
+      const a = ids[0], b = ids[1];
+      const sa = Number(sess.scores[a]) || 0;
+      const sb = Number(sess.scores[b]) || 0;
+      sess.winnerId = sa === sb ? null : (sa > sb ? a : b);
+      sess.winnerName = sess.winnerId
+        ? (String(sess.hostId) === String(sess.winnerId) ? sess.hostName : sess.guestName)
+        : null;
+    }
+    saveSessions();
+    broadcastSession(sess, {
+      event: finished ? 'finished' : 'turn',
+      lastMove: sess.lastMove
+    });
+    try {
+      if (typeof io !== 'undefined') {
+        io.emit('activity:move', {
+          sessionId: sess.id,
+          activityType: sess.activityType,
+          lastMove: sess.lastMove,
+          turnPlayerId: sess.turnPlayerId,
+          scores: sess.scores,
+          rounds: sess.rounds,
+          finished,
+          winnerId: sess.winnerId || null,
+          winnerName: sess.winnerName || null
+        });
+      }
+    } catch (_) {}
+    return json(res, 200, {
+      ok: true,
+      session: sess,
+      correct,
+      revealed,
+      finished,
+      scores: sess.scores,
+      winnerId: sess.winnerId || null,
+      winnerName: sess.winnerName || null
+    });
+  }
+
+  if (pathname === '/api/activity-session/end' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    const sess = (DB.activitySessions || []).find((s) => s && String(s.id) === String(body.sessionId));
+    if (sess) {
+      sess.status = 'done';
+      saveSessions();
+      broadcastSession(sess, { event: 'ended' });
+    }
+    return json(res, 200, { ok: true, session: sess });
+  }
+
+  if (pathname === '/api/activity-session/scrabble-code' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    const sess = (DB.activitySessions || []).find((s) => s && String(s.id) === String(body.sessionId));
+    if (sess) {
+      sess.scrabbleCode = body.code || sess.scrabbleCode || ('SCR' + crypto.randomBytes(2).toString('hex').toUpperCase());
+      saveSessions();
+      return json(res, 200, { ok: true, code: sess.scrabbleCode, session: sess });
+    }
+    return json(res, 200, { ok: true, code: body.code || 'SOLO' });
+  }
+
+
+
+  // Shared game board snapshot (chess / scrabble / memory) — both devices see same board
+  if (pathname === '/api/activity-session/board' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    const sess = (DB.activitySessions || []).find((x) => x && String(x.id) === String(body.sessionId));
+    if (!sess) return json(res, 404, { error: 'Session not found' });
+    // Only session players can update
+    const uid = String(user.id);
+    const allowed = (sess.playerIds || []).map(String).includes(uid) ||
+      String(sess.hostId) === uid || String(sess.guestId) === uid;
+    if (!allowed) return json(res, 403, { error: 'Not in this match' });
+    // Optional turn check for strict games
+    if (body.strictTurn && sess.turnPlayerId && String(sess.turnPlayerId) !== uid) {
+      return json(res, 400, { error: "Not your turn" });
+    }
+    sess.boardState = body.boardState != null ? body.boardState : sess.boardState;
+    sess.turnPlayerId = body.turnPlayerId != null ? body.turnPlayerId : sess.turnPlayerId;
+    sess.lastMove = body.lastMove || sess.lastMove;
+    if (body.scores) sess.scores = body.scores;
+    if (body.status) sess.status = body.status;
+    if (body.winnerId != null) sess.winnerId = body.winnerId;
+    if (body.winnerName != null) sess.winnerName = body.winnerName;
+    saveDB(DB);
+    try {
+      if (typeof io !== 'undefined') {
+        io.emit('activity:board', {
+          sessionId: sess.id,
+          activityType: sess.activityType,
+          boardState: sess.boardState,
+          turnPlayerId: sess.turnPlayerId,
+          lastMove: sess.lastMove,
+          scores: sess.scores,
+          status: sess.status,
+          winnerId: sess.winnerId || null,
+          winnerName: sess.winnerName || null,
+          by: uid
+        });
+      }
+    } catch (_) {}
+    return json(res, 200, { ok: true, session: sess });
+  }
+
+
+
+  if (pathname === '/api/activity-session/leave' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    const sess = (DB.activitySessions || []).find((x) => x && String(x.id) === String(body.sessionId));
+    if (!sess) return json(res, 404, { error: 'Session not found' });
+    const uid = String(user.id);
+    const otherId = (sess.playerIds || []).map(String).find((id) => id !== uid) ||
+      (String(sess.hostId) === uid ? String(sess.guestId) : String(sess.hostId));
+    sess.status = 'done';
+    sess.endedBy = uid;
+    sess.endedReason = 'left';
+    // Winner = opponent if scores unequal, else by presence
+    const scores = sess.scores || {};
+    const myScore = Number(scores[uid]) || 0;
+    const theirScore = Number(scores[otherId]) || 0;
+    if (myScore > theirScore) {
+      sess.winnerId = uid;
+      sess.winnerName = user.fullName || user.username;
+    } else if (theirScore > myScore) {
+      sess.winnerId = otherId;
+      sess.winnerName = String(sess.hostId) === String(otherId) ? sess.hostName : sess.guestName;
+    } else {
+      // leaver forfeits on draw
+      sess.winnerId = otherId;
+      sess.winnerName = (String(sess.hostId) === String(otherId) ? sess.hostName : sess.guestName) || 'Opponent';
+      sess.forfeit = true;
+    }
+    saveDB(DB);
+    try {
+      if (typeof io !== 'undefined') {
+        io.emit('activity:session', { session: sess, event: 'left', leftBy: uid });
+        io.emit('activity:board', {
+          sessionId: sess.id,
+          activityType: sess.activityType,
+          boardState: sess.boardState,
+          status: 'done',
+          scores: sess.scores,
+          winnerId: sess.winnerId,
+          winnerName: sess.winnerName,
+          lastMove: { summary: (user.fullName || user.username || 'Player') + ' left the match' },
+          by: uid
+        });
+      }
+    } catch (_) {}
+    return json(res, 200, { ok: true, session: sess, message: 'You left the match' });
   }
 
 
@@ -1250,7 +1705,7 @@ io.on('connection', (socket) => {
         if (i >= 0) queue.splice(i, 1);
         startLiveQuiz([socket], still.subject, still.level);
       }
-    }, 120000);
+    }, 25000);
   });
 
   socket.on('quiz:submit-answer', (payload) => {

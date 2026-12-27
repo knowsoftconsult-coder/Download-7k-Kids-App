@@ -520,9 +520,49 @@ async function syncFamilyFromServer() {
 async function syncFamilyToServer(data = DB) {
   const token = localStorage.getItem('sevenk_jwt');
   if (!token) return;
-  const payload = { ...data };
-  payload.users = (data.users || []).map(u => ({ id:u.id, totalEarned:u.totalEarned, potential:u.potential, expended:u.expended, balance:u.balance, lastLocation:u.lastLocation, active:u.active }));
-  payload.currentUser = data.currentUser ? { blockedBooks: data.currentUser.blockedBooks || [] } : null;
+  const payload = {
+    activities: data.activities || [],
+    writings: data.writings || [],
+    puzzleScores: data.puzzleScores || [],
+    activityInvites: data.activityInvites || [],
+    activitySessions: data.activitySessions || [],
+    competitionSettings: data.competitionSettings || null,
+    spellingWords: data.spellingWords || null,
+    books: data.books || null,
+    resources: data.resources || null
+  };
+  // Progress fields parents need to see from kids on Wi‑Fi clients
+  payload.users = (data.users || []).map(u => ({
+    id: u.id,
+    role: u.role,
+    fullName: u.fullName,
+    username: u.username,
+    uniqueCode: u.uniqueCode,
+    totalEarned: u.totalEarned,
+    potential: u.potential,
+    expended: u.expended,
+    balance: u.balance,
+    lastLocation: u.lastLocation,
+    active: u.active,
+    linkedKids: u.linkedKids,
+    linkedParents: u.linkedParents,
+    friends: u.friends,
+    friendInvites: u.friendInvites,
+    spellingScore: u.spellingScore,
+    lastActivity: u.lastActivity,
+    parentId: u.parentId
+  }));
+  const cu = data.currentUser;
+  payload.currentUser = cu ? {
+    blockedBooks: cu.blockedBooks || [],
+    totalEarned: cu.totalEarned,
+    balance: cu.balance,
+    potential: cu.potential,
+    expended: cu.expended,
+    spellingScore: cu.spellingScore,
+    lastActivity: cu.lastActivity,
+    friends: cu.friends
+  } : null;
   try {
     await fetch('/api/sync', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(payload) });
   } catch (err) { console.warn('Could not sync family data', err); }
@@ -9363,28 +9403,53 @@ document.querySelectorAll('.dash-tab[data-panel="admin-music-skills"]').forEach(
       host.innerHTML = '';
       return;
     }
-    const linked = parent.linkedKids || [];
-    const kids = (DB.users || []).filter(u => u.role === 'kid' && linked.includes(u.id));
+    const linked = (parent.linkedKids || []).map(String);
+    const kids = (DB.users || []).filter(u => u.role === 'kid' && linked.includes(String(u.id)));
     if (!kids.length) {
       host.innerHTML = '<p class="hint">Link a child with their unique code to build your family tree.</p>';
       return;
     }
-    // For each kid, find all parents/guardians who list this kid
+    // Co-parents: other parents who share at least one of your kids
+    const coParents = (DB.users || []).filter(u => {
+      if (u.role !== 'parent' || String(u.id) === String(parent.id)) return false;
+      const theirs = (u.linkedKids || []).map(String);
+      return kids.some(k => theirs.includes(String(k.id)));
+    });
+    let html = '';
+    if (coParents.length) {
+      html += '<p class="hint" style="margin:0 0 0.6rem">Shared family — other parents/guardians linked through the same children:</p>';
+      html += '<div class="family-tree-row" style="margin-bottom:0.75rem;flex-wrap:wrap;justify-content:center;gap:0.5rem">';
+      html += '<div class="family-node parent"><div class="role">You</div><strong>' +
+        String(parent.fullName || parent.username || 'You').replace(/</g, '') + '</strong></div>';
+      coParents.forEach(g => {
+        html += '<div class="family-node parent" style="border-color:#a78bfa"><div class="role">Co-parent / Guardian</div><strong>' +
+          String(g.fullName || g.username || 'Parent').replace(/</g, '') + '</strong></div>';
+      });
+      html += '</div><div class="family-connector"></div>';
+    }
+    // Each child as a branch; show all guardians on that branch
     const blocks = kids.map(kid => {
       const guardians = (DB.users || []).filter(u =>
-        u.role === 'parent' && Array.isArray(u.linkedKids) && u.linkedKids.includes(kid.id)
+        u.role === 'parent' && Array.isArray(u.linkedKids) && u.linkedKids.map(String).includes(String(kid.id))
       );
       const gNodes = guardians.map(g =>
-        `<div class="family-node parent"><div class="role">${g.id === parent.id ? 'You' : 'Parent / Guardian'}</div><strong>${g.fullName || g.email || 'Parent'}</strong></div>`
+        '<div class="family-node parent' + (String(g.id) === String(parent.id) ? '' : '" style="border-color:#a78bfa') +
+        '"><div class="role">' + (String(g.id) === String(parent.id) ? 'You' : 'Parent branch') +
+        '</div><strong>' + String(g.fullName || g.username || 'Parent').replace(/</g, '') + '</strong></div>'
       ).join('');
-      return `
-        <div style="width:100%;display:flex;flex-direction:column;align-items:center;margin-bottom:1rem">
-          <div class="family-tree-row">${gNodes || '<div class="family-node parent"><div class="role">Parent</div><strong>You</strong></div>'}</div>
-          <div class="family-connector"></div>
-          <div class="family-node kid"><div class="role">Child</div><strong>${kid.fullName || 'Kid'}</strong><div class="hint">${kid.uniqueCode || ''}</div></div>
-        </div>`;
+      return (
+        '<div style="width:100%;display:flex;flex-direction:column;align-items:center;margin-bottom:1rem">' +
+          '<div class="family-tree-row" style="flex-wrap:wrap;justify-content:center;gap:0.45rem">' +
+            (gNodes || '<div class="family-node parent"><div class="role">Parent</div><strong>You</strong></div>') +
+          '</div>' +
+          '<div class="family-connector"></div>' +
+          '<div class="family-node kid"><div class="role">Child (shared link)</div><strong>' +
+            String(kid.fullName || 'Kid').replace(/</g, '') + '</strong><div class="hint">' +
+            String(kid.uniqueCode || '') + '</div></div>' +
+        '</div>'
+      );
     }).join('');
-    host.innerHTML = blocks;
+    host.innerHTML = html + blocks;
   }
 
   // Hook parent dashboard render
@@ -10781,8 +10846,53 @@ document.querySelectorAll('.dash-tab[data-panel="admin-music-skills"]').forEach(
     chess.board[r2][c2] = (type==='P' && (r2===0||r2===7)) ? (t+'Q') : p;
     chess.board[r1][c1] = null;
     if (dest && dest[1]==='K') { chess.over = true; setChessStatus((t==='w'?'White':'Black')+' wins! 🎉'); }
+    // Share board with opponent on Wi‑Fi / invite match
+    try {
+      const duo = window._7kDuoSession;
+      const mode = document.getElementById('chess-mode')?.value;
+      if (duo || mode === 'friend') {
+        const summary = (t==='w'?'White':'Black') + ' moved';
+        const payload = {
+          board: JSON.parse(JSON.stringify(chess.board)),
+          turn: enemy(chess.turn), // after local handler may still flip turn
+          over: !!chess.over,
+          selected: null
+        };
+        // turn is flipped by caller after tryMove — push after microtask
+        setTimeout(function () {
+          payload.turn = chess.turn;
+          payload.over = !!chess.over;
+          if (typeof window._7kPushGameBoard === 'function') {
+            window._7kPushGameBoard(payload, {
+              lastMove: { summary: summary, from: [r1,c1], to: [r2,c2], by: DB.currentUser && DB.currentUser.id },
+              turnPlayerId: duo ? (chess.turn === 'w' ? duo.hostId : duo.guestId) : undefined,
+              status: chess.over ? 'done' : 'active',
+              winnerId: chess.over ? (DB.currentUser && DB.currentUser.id) : null,
+              winnerName: chess.over ? ((DB.currentUser && (DB.currentUser.fullName || DB.currentUser.username)) || 'Player') : null
+            });
+          }
+        }, 30);
+      }
+    } catch (e) { console.warn('chess share', e); }
     return true;
   }
+
+  window._7kApplyChessState = function (state) {
+    if (!state || !state.board) return;
+    if (!chess) {
+      chess = { board: state.board, turn: state.turn || 'w', selected: null, over: !!state.over };
+    } else {
+      chess.board = state.board;
+      chess.turn = state.turn || chess.turn;
+      chess.selected = null;
+      chess.over = !!state.over;
+    }
+    try { renderChess(); } catch (_) {}
+    try {
+      if (chess.over) setChessStatus('Game over — shared board');
+      else setChessStatus((chess.turn === 'w' ? 'White' : 'Black') + ' to move (live shared board)');
+    } catch (_) {}
+  };
   function setChessStatus(s) { const el = document.getElementById('chess-status'); if (el) el.textContent = s; }
   function renderChess() {
     const host = document.getElementById('chess-board'); if (!host || !chess) return;
@@ -10810,6 +10920,16 @@ document.querySelectorAll('.dash-tab[data-panel="admin-music-skills"]').forEach(
     }
   }
   function onChessClick(r,c) {
+    // Invite / duo match: only move on your turn
+    try {
+      const duo = window._7kDuoSession;
+      if (duo && duo.activityType && (duo.activityType === 'chess' || duo.activityType === 'game') && duo.turnPlayerId) {
+        if (String(duo.turnPlayerId) !== String(DB.currentUser && DB.currentUser.id)) {
+          setChessStatus("Friend's turn — wait. Board is shared live.");
+          return;
+        }
+      }
+    } catch (_) {}
     if (!chess || chess.over) return;
     const p = chess.board[r][c];
     if (chess.selected) {
@@ -13290,6 +13410,7 @@ renderScrabbleBoard();
     }
   }
 
+  window._7kApplyScrabbleState = function (st) { try { if (typeof applyOnlineState === "function") applyOnlineState(st); } catch(e){} };
   function applyOnlineState(st) {
     if (!scrabble || !st) return;
     if (st.ended) {
@@ -14726,7 +14847,7 @@ renderScrabbleBoard();
         if (v) u.voice = v;
         u.onend = function () { resolve(); };
         u.onerror = function () { resolve(); };
-        window.speechSynthesis.speak(u);
+        try { window.speechSynthesis.speak(u); } catch (e2) { resolve(); }
       } catch (_) { resolve(); }
     });
   }
@@ -14848,6 +14969,13 @@ renderScrabbleBoard();
       setSessionButtons();
       return;
     }
+    if (window._7kDuoSession && window._7kDuoSession.activityType === 'spelling') {
+      if (status) status.textContent = 'Competition mode — take turns with your friend.';
+      try {
+        if (typeof window._7kDuoSpellingSync === 'function') await window._7kDuoSpellingSync();
+      } catch (e) { console.warn(e); }
+      return;
+    }
     if (status) status.textContent = 'Session started. Listen and spell!';
     await nextWord();
   }
@@ -14891,6 +15019,13 @@ renderScrabbleBoard();
   }
 
   async function nextWord() {
+    // Competition / duo: only server turns — never local solo advance
+    if (window._7kDuoSession && window._7kDuoSession.activityType === 'spelling' && window._7kDuoSession.id) {
+      try {
+        if (typeof window._7kDuoSpellingSync === 'function') await window._7kDuoSpellingSync();
+      } catch (e) { console.warn('duo next', e); }
+      return;
+    }
     if (!sessionActive) {
       const status = document.getElementById('spelling-status');
       if (status) status.textContent = 'Press ▶ Start to begin spelling.';
@@ -15273,8 +15408,65 @@ renderScrabbleBoard();
     }
   }
 
+
+  function setDuoTurnUI(isMyTurn) {
+    try {
+      const submit = document.getElementById('btn-spelling-submit');
+      const input = document.getElementById('spelling-input');
+      const osk = document.getElementById('spelling-osk');
+      if (submit) submit.disabled = !isMyTurn;
+      if (input) {
+        input.readOnly = true;
+        input.placeholder = isMyTurn ? 'Use the keyboard below to spell.' : "Friend's turn — please wait…";
+      }
+      if (osk) osk.style.pointerEvents = isMyTurn ? '' : 'none';
+      if (osk) osk.style.opacity = isMyTurn ? '1' : '0.45';
+    } catch (_) {}
+  }
+
+  function showOpponentMoveBoard(move, scores, turnMine) {
+    let el = document.getElementById('spelling-duo-board');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'spelling-duo-board';
+      el.style.cssText = 'margin:0.6rem 0;padding:0.85rem 1rem;border-radius:14px;background:linear-gradient(180deg,#eff6ff,#dbeafe);border:2px solid #3b82f6;box-shadow:0 4px 0 #1d4ed8';
+      const host = document.getElementById('spelling-play-area') || document.getElementById('books-view-spelling');
+      const status = document.getElementById('spelling-status');
+      if (status && status.parentNode) status.parentNode.insertBefore(el, status);
+      else if (host) host.insertBefore(el, host.firstChild);
+    }
+    const meId = String(DB.currentUser && DB.currentUser.id || '');
+    let scoreLine = '';
+    if (scores) {
+      const ids = Object.keys(scores);
+      scoreLine = ids.map(function (id) {
+        const label = String(id) === meId ? 'You' : 'Friend';
+        return label + ': <strong>' + (scores[id] || 0) + '</strong>';
+      }).join(' · ');
+    }
+    let moveLine = '<p class="hint" style="margin:0">Waiting for the first move…</p>';
+    if (move) {
+      const who = String(move.by) === meId ? 'You' : (move.name || 'Friend');
+      const result = move.correct
+        ? '<span style="color:#15803d;font-weight:800">✓ correct</span>'
+        : '<span style="color:#b91c1c;font-weight:800">✗ missed</span> (word was <strong>' + String(move.word || '').toUpperCase() + '</strong>)';
+      moveLine = '<p style="margin:0 0 0.35rem;font-size:1.05rem"><strong>' + String(who).replace(/</g,'') +
+        '</strong> typed: <strong style="letter-spacing:0.08em">' + String(move.typed || '').toUpperCase().replace(/</g,'') +
+        '</strong> — ' + result + '</p>';
+    }
+    el.innerHTML =
+      '<div style="font-weight:800;margin-bottom:0.35rem">👥 Live competition board</div>' +
+      moveLine +
+      (scoreLine ? '<p style="margin:0.35rem 0 0">Scores — ' + scoreLine + '</p>' : '') +
+      '<p style="margin:0.4rem 0 0;font-weight:700;color:' + (turnMine ? '#15803d' : '#b45309') + '">' +
+      (turnMine ? '▶ Your turn — spell now' : '⏳ Friend\'s turn — watch this board') + '</p>';
+    el.classList.remove('hidden');
+  }
+  window._7kShowOpponentMoveBoard = showOpponentMoveBoard;
+  window._7kSetDuoTurnUI = setDuoTurnUI;
+
   async function submitSpelling() {
-    if (!sessionActive) {
+    if (!sessionActive && !(window._7kDuoSession && window._7kDuoSession.activityType === 'spelling')) {
       const st = document.getElementById('spelling-status');
       if (st) st.textContent = 'Press ▶ Start to begin spelling.';
       return;
@@ -15303,29 +15495,44 @@ renderScrabbleBoard();
         function lettersOf(w) {
           return String(w || '').toUpperCase().split('').join(', ');
         }
+        const move = (data.session && data.session.lastMove) || {
+          by: String(DB.currentUser && DB.currentUser.id || ''),
+          name: 'You',
+          word: data.revealed || '',
+          typed: typed,
+          correct: !!data.correct
+        };
+        try {
+          showOpponentMoveBoard(move, data.scores || (data.session && data.session.scores), false);
+          setDuoTurnUI(false); // lock until friend finishes
+        } catch (_) {}
         if (data.correct) {
           score = (score || 0) + 1;
-          if (status) status.textContent = "That's correct! Great job." + (data.finished ? '' : " Waiting for friend…");
-          await speak("That's correct! Great job.");
+          if (status) status.textContent = "That's correct! Great job." + (data.finished ? '' : " Now wait — friend's turn.");
+          try { await speak("That's correct! Great job. Waiting for your friend."); } catch (_) {}
         } else {
           const rev = data.revealed || '';
-          if (status) status.textContent = "That's wrong." + (rev ? (' Correct: ' + String(rev).toUpperCase() + ' (' + lettersOf(rev) + ')') : '') + (data.finished ? '' : " Friend's turn.");
-          await speak("That's wrong.");
-          if (rev) {
-            // Always spell out each letter so the player learns
-            await speak('The correct spelling is ' + lettersOf(rev));
-            await speak(rev);
-          }
+          if (status) status.textContent = "That's wrong." + (rev ? (' Correct: ' + String(rev).toUpperCase()) : '') + (data.finished ? '' : " Friend's turn — please wait.");
+          try {
+            await speak("That's wrong.");
+            if (rev) {
+              await speak('The correct spelling is ' + lettersOf(rev));
+              await speak(rev);
+            }
+            if (!data.finished) await speak("Now wait for your friend's turn.");
+          } catch (_) {}
         }
         if (input) input.value = '';
-        updateScoreUI();
+        try { updateScoreUI(); } catch (_) {}
         if (data.finished || (data.session && data.session.status === 'done')) {
+          try { setDuoTurnUI(true); } catch (_) {}
           if (typeof window._7kAnnounceSpellingWinner === 'function') {
             window._7kAnnounceSpellingWinner(data.session || window._7kDuoSession, data);
           }
           return;
         }
-        setTimeout(function () { if (typeof window._7kDuoSpellingSync === 'function') window._7kDuoSpellingSync(); }, 800);
+        // Poll for friend's move — do NOT start another local word
+        setTimeout(function () { if (typeof window._7kDuoSpellingSync === 'function') window._7kDuoSpellingSync(); }, 900);
       } catch (e) {
         if (status) status.textContent = 'Network error';
       }
@@ -15583,26 +15790,72 @@ renderScrabbleBoard();
     const sel = box && box.querySelector('.friend-invite-select');
     const status = box && box.querySelector('.activity-invite-status');
     const friendId = sel && sel.value;
+    const kidCode = (box && box.querySelector('.invite-kid-code') && String(box.querySelector('.invite-kid-code').value || '').trim()) || '';
     const token = localStorage.getItem('sevenk_jwt');
     if (!DB.currentUser || DB.currentUser.role !== 'kid') {
       if (status) status.textContent = 'Sign in as a kid first.';
       return;
     }
-    if (!friendId) { if (status) status.textContent = 'Choose a friend.'; return; }
+    if (!friendId && !kidCode) {
+      if (status) status.textContent = 'Choose a friend or enter their kid unique code.';
+      return;
+    }
     if (!token) { if (status) status.textContent = 'Please sign in again.'; return; }
     if (status) status.textContent = 'Sending invite…';
     try {
       const res = await fetch('/api/activity-invite', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ toFriendId: friendId, activityType: activity })
+        body: JSON.stringify({
+          toFriendId: friendId || undefined,
+          toKidCode: kidCode || undefined,
+          activityType: activity
+        })
       });
       const data = await res.json().catch(function () { return {}; });
       if (!res.ok) { if (status) status.textContent = data.error || 'Could not send invite'; return; }
-      if (status) status.textContent = data.message || 'Invite sent!';
+      if (status) status.textContent = (data.message || 'Invite sent!') + ' Waiting up to 30s…';
+      try { if (typeof window._7kWatchInviteSession === 'function') window._7kWatchInviteSession(); } catch (_) {}
       if (typeof showAppDialog === 'function') {
-        showAppDialog({ title: 'Invite sent', message: data.message || 'Friend will see Accept / Reject.', type: 'success' });
+        showAppDialog({ title: 'Invite sent', message: (data.message || 'They will see Accept / Reject.') + ' If they do not accept within 30 seconds, you continue in solo mode.', type: 'success' });
       }
+      // 30s fallback to solo for inviter if no session starts
+      try {
+        const invActivity = activity;
+        const invId = data.invite && data.invite.id;
+        if (window._7kInviteSoloTimer) clearTimeout(window._7kInviteSoloTimer);
+        window._7kInviteSoloTimer = setTimeout(async function () {
+          try {
+            // If we already have an active/countdown duo session, do nothing
+            if (window._7kDuoSession && window._7kDuoSession.status && window._7kDuoSession.status !== 'done') return;
+            if (status) status.textContent = 'No accept in 30s — starting solo.';
+            if (typeof showAppDialog === 'function') {
+              showAppDialog({ title: 'Playing solo', message: 'Your invite was not accepted in time. Continuing alone.', type: 'info' });
+            }
+            if (invActivity === 'spelling') {
+              document.querySelector('.dash-tab[data-panel="books"]')?.click();
+              setTimeout(function () {
+                document.querySelector('.books-subtab[data-books-view="spelling"]')?.click();
+                setTimeout(function () { document.getElementById('btn-spelling-start')?.click(); }, 200);
+              }, 150);
+            } else if (invActivity === 'chess') {
+              document.querySelector('.dash-tab[data-panel="puzzle"]')?.click();
+              setTimeout(function () {
+                document.getElementById('btn-open-chess')?.click();
+                const mode = document.getElementById('chess-mode');
+                if (mode) { mode.value = 'cpu'; mode.dispatchEvent(new Event('change')); }
+              }, 150);
+            } else if (invActivity === 'scrabble') {
+              document.querySelector('.dash-tab[data-panel="puzzle"]')?.click();
+              setTimeout(function () {
+                document.getElementById('btn-open-scrabble')?.click();
+                const mode = document.getElementById('scrabble-mode');
+                if (mode) { mode.value = 'cpu'; mode.dispatchEvent(new Event('change')); }
+              }, 150);
+            }
+          } catch (_) {}
+        }, 30000);
+      } catch (_) {}
     } catch (e) {
       if (status) status.textContent = 'Network error — try again.';
     }
@@ -15732,6 +15985,39 @@ renderScrabbleBoard();
 // =====================================================
 // Duo activity sessions: countdown + both join + turns
 // =====================================================
+
+  window._7kLeaveCompetition = async function () {
+    const sess = window._7kDuoSession;
+    if (!sess || !sess.id) {
+      alert('No live competition');
+      return;
+    }
+    if (!confirm('Leave this competition? The match will end and a winner will be declared from the current score.')) return;
+    const token = localStorage.getItem('sevenk_jwt');
+    try {
+      const res = await fetch('/api/activity-session/leave', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ sessionId: sess.id })
+      });
+      const data = await res.json().catch(function () { return {}; });
+      if (data.session) window._7kDuoSession = data.session;
+      if (sess.activityType === 'spelling' && typeof window._7kAnnounceSpellingWinner === 'function') {
+        window._7kAnnounceSpellingWinner(data.session || sess, data);
+      } else {
+        const w = (data.session && data.session.winnerName) || 'Opponent';
+        if (typeof showAppDialog === 'function') {
+          showAppDialog({ title: 'Match ended', message: (data.session && data.session.forfeit ? 'You left. ' : '') + w + ' wins based on the last score.', type: 'info' });
+        } else {
+          alert('Match ended. Winner: ' + w);
+        }
+      }
+      window._7kDuoSession = null;
+    } catch (e) {
+      alert('Could not leave — check connection to host');
+    }
+  };
+
 (function duoActivitySessions() {
   let countdownTimer = null;
   let pollTimer = null;
@@ -15791,7 +16077,24 @@ renderScrabbleBoard();
 
   function showCountdownOverlay(session) {
     if (!session || !session.id) return;
-    if (countdownShownFor === session.id && document.getElementById('duo-countdown-overlay')) return;
+    // Normalize startsAt to a number (JSON / clock skew safe)
+    let startsAt = Number(session.startsAt);
+    if (!Number.isFinite(startsAt) || startsAt <= 0) {
+      startsAt = Date.now() + 10000;
+      session.startsAt = startsAt;
+    }
+    // Already finished countdown — do not show again
+    if (Date.now() >= startsAt || session.status === 'active' || session.status === 'playing') {
+      const old = document.getElementById('duo-countdown-overlay');
+      if (old) old.remove();
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      beginDuoPlay(session);
+      return;
+    }
+    // One overlay per session
+    if (countdownShownFor === session.id && document.getElementById('duo-countdown-overlay')) {
+      return;
+    }
     countdownShownFor = session.id;
     let ov = document.getElementById('duo-countdown-overlay');
     if (!ov) {
@@ -15811,56 +16114,103 @@ renderScrabbleBoard();
         '<p style="margin:0 0 0.75rem;color:#475569">Playing <strong>' + String(label).replace(/</g,'') +
         '</strong> with <strong>' + String(friend).replace(/</g,'') + '</strong></p>' +
         '<div style="font-size:3.2rem;font-weight:900;color:#4f46e5;line-height:1">' + sec + '</div>' +
-        '<p class="hint" style="margin-top:0.6rem">Starting in ' + sec + ' second' + (sec === 1 ? '' : 's') + '…</p>' +
-        '<button type="button" id="duo-countdown-end" style="margin-top:1rem;padding:8px 16px;border:none;border-radius:12px;background:#ef4444;color:#fff;font-weight:700;cursor:pointer">⏹ End invite</button>' +
+        '<p class="hint" style="margin-top:0.6rem">Starting in ' + sec + ' second' + (sec === 1 ? '' : 's') + '… Both devices share this countdown.</p>' +
+        '<button type="button" id="duo-countdown-end" style="margin-top:1rem;padding:8px 16px;border:none;border-radius:12px;background:#ef4444;color:#fff;font-weight:700;cursor:pointer">⏹ Cancel match</button>' +
         '</div>';
-    }
-    if (countdownTimer) clearInterval(countdownTimer);
-    function tick() {
-      const left = Math.max(0, Math.ceil((Number(session.startsAt) - Date.now()) / 1000));
-      paint(left);
-
       const endBtn = document.getElementById('duo-countdown-end');
       if (endBtn && !endBtn.dataset.bound) {
         endBtn.dataset.bound = '1';
         endBtn.addEventListener('click', async function () {
           try {
             const token = localStorage.getItem('sevenk_jwt');
-            if (session && session.id && token) {
-              await fetch('/api/activity-session/end', {
+            if (session && session.id && token && typeof window._7kLeaveCompetition === 'function') {
+              await window._7kLeaveCompetition();
+            } else if (session && session.id && token) {
+              await fetch('/api/activity-session/leave', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
                 body: JSON.stringify({ sessionId: session.id })
               });
             }
           } catch (_) {}
-          if (countdownTimer) clearInterval(countdownTimer);
-          ov.remove();
+          if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+          if (ov) ov.remove();
           window._7kDuoSession = null;
+          countdownShownFor = null;
         });
       }
-
-      if (left <= 0) {
-        clearInterval(countdownTimer);
-        countdownTimer = null;
-        ov.remove();
-        window._7kDuoSession = session;
-        openActivity(session.activityType);
-        if (session.activityType === 'spelling') {
-          setTimeout(function () { duoSpellingSync(); }, 400);
+    }
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    function finishCountdown() {
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      if (ov && ov.parentNode) ov.remove();
+      session.status = 'active';
+      session.startsAt = Date.now() - 1;
+      window._7kDuoSession = session;
+      // Tell server match is live (best-effort)
+      try {
+        const token = localStorage.getItem('sevenk_jwt');
+        if (token && session.id) {
+          fetch('/api/activity-session/board', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+            body: JSON.stringify({ sessionId: session.id, status: 'active', boardState: session.boardState || null })
+          }).catch(function () {});
         }
-        if (typeof showAppDialog === 'function') {
-          showAppDialog({
-            title: 'Go!',
-            message: 'Match started with ' + friend + '. Take turns.',
-            type: 'success'
-          });
-        }
+      } catch (_) {}
+      beginDuoPlay(session);
+    }
+    function tick() {
+      const left = Math.max(0, Math.ceil((startsAt - Date.now()) / 1000));
+      if (!Number.isFinite(left)) {
+        finishCountdown();
+        return;
       }
+      paint(left);
+      if (left <= 0) finishCountdown();
     }
     tick();
     countdownTimer = setInterval(tick, 250);
   }
+
+  function beginDuoPlay(session) {
+    if (!session || !session.id) return;
+    if (window._7kDuoPlayStartedFor === session.id) return;
+    window._7kDuoPlayStartedFor = session.id;
+    window._7kDuoSession = Object.assign({}, session, { status: 'active' });
+    try {
+      const ov = document.getElementById('duo-countdown-overlay');
+      if (ov) ov.remove();
+    } catch (_) {}
+    try {
+      if (typeof openActivity === 'function') openActivity(session.activityType);
+    } catch (e) { console.warn('openActivity', e); }
+    if (session.activityType === 'spelling') {
+      setTimeout(function () {
+        try {
+          if (typeof duoSpellingSync === 'function') duoSpellingSync();
+          else if (typeof window._7kDuoSpellingSync === 'function') window._7kDuoSpellingSync();
+        } catch (_) {}
+      }, 500);
+    }
+    if (session.activityType === 'chess' || session.activityType === 'game') {
+      setTimeout(function () {
+        try {
+          const mode = document.getElementById('chess-mode');
+          if (mode) { mode.value = 'friend'; mode.dispatchEvent(new Event('change')); }
+        } catch (_) {}
+      }, 600);
+    }
+    if (session.activityType === 'scrabble') {
+      setTimeout(function () {
+        try {
+          const mode = document.getElementById('scrabble-mode');
+          if (mode) { mode.value = 'friend'; mode.dispatchEvent(new Event('change')); }
+        } catch (_) {}
+      }, 600);
+    }
+  }
+
 
   async function duoSpellingSync() {
     const s = window._7kDuoSession;
@@ -16018,6 +16368,8 @@ renderScrabbleBoard();
     if (!DB.currentUser || DB.currentUser.role !== 'kid') return;
     const token = localStorage.getItem('sevenk_jwt');
     if (!token) return;
+    if (window._7kPollSessionBusy) return;
+    window._7kPollSessionBusy = true;
     try {
       const res = await fetch('/api/activity-session', {
         headers: { Authorization: 'Bearer ' + token },
@@ -16027,46 +16379,50 @@ renderScrabbleBoard();
       const data = await res.json();
       const session = data.session;
       if (!session) return;
+      if (window._7kInviteSoloTimer) { try { clearTimeout(window._7kInviteSoloTimer); } catch(_){} window._7kInviteSoloTimer = null; }
       window._7kDuoSession = session;
       if (session.status === 'countdown') {
         showCountdownOverlay(session);
-      } else if (session.status === 'done' && session.activityType === 'spelling') {
-        if (typeof window._7kAnnounceSpellingWinner === 'function') {
-          window._7kAnnounceSpellingWinner(session, {});
-        }
-      } else if (session.status === 'playing') {
-        // If countdown overlay still up, clear it
+      } else if (session.status === 'done') {
         const ov = document.getElementById('duo-countdown-overlay');
         if (ov) ov.remove();
-        if (lastSessionId !== session.id) {
+        if (session.activityType === 'spelling' && typeof window._7kAnnounceSpellingWinner === 'function') {
+          window._7kAnnounceSpellingWinner(session, {});
+        }
+      } else if (session.status === 'playing' || session.status === 'active') {
+        // Countdown finished — both devices enter the shared match
+        const ov = document.getElementById('duo-countdown-overlay');
+        if (ov) ov.remove();
+        if (countdownTimer) { try { clearInterval(countdownTimer); } catch(_){} countdownTimer = null; }
+        if (lastSessionId !== session.id || window._7kDuoPlayStartedFor !== session.id) {
           lastSessionId = session.id;
-          openActivity(session.activityType);
-          if (session.activityType === 'spelling') setTimeout(duoSpellingSync, 400);
+          beginDuoPlay(session);
         } else if (session.activityType === 'spelling') {
-          // Only re-sync when turn/rounds change — stops voice hang/repeat
           const turnSig = String(session.turnPlayerId || '') + '|' + String(session.rounds || 0) + '|' + String(session.status || '');
           if (window._7kLastSpellPollSig !== turnSig) {
             window._7kLastSpellPollSig = turnSig;
-            duoSpellingSync();
+            try { duoSpellingSync(); } catch (_) {}
           }
         }
       }
     } catch (_) {}
+    finally { window._7kPollSessionBusy = false; }
   }
 
   // Faster poll when invites/sessions active
-  setInterval(pollSession, 3000);
+  setInterval(pollSession, 1500);
   setTimeout(pollSession, 1500);
 
   // Patch accept handler via event: when respond returns session, show countdown
   window._7kStartDuoFromAccept = function (session) {
     if (!session) return;
+    if (window._7kInviteSoloTimer) { try { clearTimeout(window._7kInviteSoloTimer); } catch(_){} window._7kInviteSoloTimer = null; }
     window._7kDuoSession = session;
+    window._7kDuoPlayStartedFor = null; // allow begin after countdown
     if (session.status === 'countdown' || (session.startsAt && Date.now() < Number(session.startsAt))) {
       showCountdownOverlay(session);
     } else {
-      openActivity(session.activityType);
-      if (session.activityType === 'spelling') setTimeout(duoSpellingSync, 400);
+      beginDuoPlay(session);
     }
   };
 })();
@@ -16357,4 +16713,108 @@ renderScrabbleBoard();
   document.getElementById('btn-reader-clear-format')?.addEventListener('click', function () { applyReaderFormat('clear'); });
 
   console.log('7k UX upgrade active: last panel, spelling OSK/Start, reader format, games accordion');
+})();
+
+
+(function parentLiveSyncHook() {
+  function refreshParentIfNeeded() {
+    try {
+      if (!DB.currentUser || DB.currentUser.role !== 'parent') return;
+      if (typeof syncFamilyFromServer === 'function') {
+        syncFamilyFromServer().then(function () {
+          try { if (typeof renderParentDashboard === 'function') renderParentDashboard(); } catch (_) {}
+          try { if (typeof renderParentWritings === 'function') renderParentWritings(); } catch (_) {}
+          try { if (typeof renderFamilyTree === 'function') renderFamilyTree(); } catch (_) {}
+        });
+      }
+    } catch (_) {}
+  }
+  window.addEventListener('sevenk-wifi-data', function (ev) {
+    const d = ev && ev.detail;
+    if (d && (d.type === 'family' || d.type === 'writing' || d.type === 'activity')) refreshParentIfNeeded();
+  });
+  // Socket family:sync from host
+  function bindSock(sock) {
+    if (!sock || sock._7kFamilyBound) return;
+    sock._7kFamilyBound = true;
+    sock.on('family:sync', function () { refreshParentIfNeeded(); });
+    sock.on('activity:invite', function () { refreshParentIfNeeded(); });
+  }
+  setInterval(function () {
+    bindSock(window._wifiSocket || window._arenaSocket);
+  }, 2000);
+})();
+
+
+document.getElementById('btn-spelling-leave-comp')?.addEventListener('click', function () {
+  if (typeof window._7kLeaveCompetition === 'function') window._7kLeaveCompetition();
+});
+document.getElementById('btn-chess-leave-comp')?.addEventListener('click', function () {
+  if (typeof window._7kLeaveCompetition === 'function') window._7kLeaveCompetition();
+});
+document.getElementById('btn-scrabble-leave-comp')?.addEventListener('click', function () {
+  if (typeof window._7kLeaveCompetition === 'function') window._7kLeaveCompetition();
+});
+
+
+(function duoSocketBridge() {
+  function onRespond(payload) {
+    try {
+      if (!payload || !payload.accept || !payload.session) return;
+      const me = String((window.DB && DB.currentUser && DB.currentUser.id) || '');
+      const s = payload.session;
+      const ids = (s.playerIds || []).map(String);
+      if (me && (ids.indexOf(me) >= 0 || String(s.hostId) === me || String(s.guestId) === me)) {
+        if (typeof window._7kStartDuoFromAccept === 'function') {
+          window._7kStartDuoFromAccept(s);
+        }
+      }
+    } catch (e) { console.warn('activity:respond', e); }
+  }
+  function onSession(payload) {
+    try {
+      const s = payload && payload.session;
+      if (!s) return;
+      const me = String((window.DB && DB.currentUser && DB.currentUser.id) || '');
+      const ids = (s.playerIds || []).map(String);
+      if (!me || (ids.indexOf(me) < 0 && String(s.hostId) !== me && String(s.guestId) !== me)) return;
+      window._7kDuoSession = s;
+      if (s.status === 'countdown') {
+        if (typeof window._7kStartDuoFromAccept === 'function') window._7kStartDuoFromAccept(s);
+      } else if (s.status === 'active' || s.status === 'playing') {
+        if (typeof window._7kStartDuoFromAccept === 'function') window._7kStartDuoFromAccept(s);
+      }
+    } catch (e) { console.warn('activity:session', e); }
+  }
+  function bind(sock) {
+    if (!sock || sock._7kDuoBridge) return;
+    sock._7kDuoBridge = true;
+    sock.on('activity:respond', onRespond);
+    sock.on('activity:session', onSession);
+  }
+  setInterval(function () {
+    bind(window._wifiSocket || window._arenaSocket);
+  }, 1000);
+  // Inviter: poll session faster for 35s after any invite send
+  window._7kWatchInviteSession = function () {
+    let n = 0;
+    const t = setInterval(function () {
+      n++;
+      try {
+        if (typeof pollSession === 'function') pollSession();
+      } catch (_) {
+        // pollSession may be scoped — hit API directly
+        const token = localStorage.getItem('sevenk_jwt');
+        if (!token) return;
+        fetch('/api/activity-session', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data && data.session && typeof window._7kStartDuoFromAccept === 'function') {
+              window._7kStartDuoFromAccept(data.session);
+            }
+          }).catch(function () {});
+      }
+      if (n >= 40) clearInterval(t);
+    }, 800);
+  };
 })();

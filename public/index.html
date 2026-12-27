@@ -791,6 +791,7 @@
             </div>
             <button type="button" class="btn btn-sm btn-success" id="btn-spelling-start">▶ Start</button>
             <button type="button" class="btn btn-sm btn-danger" id="btn-spelling-end" disabled>⏹ End</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-leave-comp" title="Leave multiplayer match">Leave match</button>
             <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-load">Load words</button>
             <button type="button" class="btn btn-sm btn-primary" id="btn-spelling-next">Next word</button>
             <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-hear">🔊 Hear again</button>
@@ -820,11 +821,15 @@
 
         <div class="friend-play-invite withdraw-box" style="margin-top:0.85rem">
           <h3 style="margin:0 0 0.35rem;font-size:1rem">👥 Invite a friend to play</h3>
-          <p class="hint" style="margin:0 0 0.4rem">Choose a connected friend. They get Accept / Reject.</p>
+          <p class="hint" style="margin:0 0 0.4rem">Enter their kid unique code (or pick a friend). They get Accept / Reject right away. Accept → 10s countdown → take turns. No reply in 30s → solo.</p>
           <div class="form-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end">
             <div class="form-group" style="flex:1;min-width:140px;margin:0">
               <label>Friend</label>
               <select class="friend-invite-select"><option value="">— Friends —</option></select>
+            </div>
+            <div class="form-group" style="margin:0;min-width:120px">
+              <label>Or kid code</label>
+              <input type="text" class="invite-kid-code" placeholder="KID-XXXXXX" style="width:100%;padding:0.35rem" />
             </div>
             
             <button type="button" class="btn btn-primary btn-sm btn-send-activity-invite" data-activity="spelling">Send invite</button>
@@ -918,11 +923,15 @@
 
         <div class="friend-play-invite withdraw-box" style="margin-top:0.85rem">
           <h3 style="margin:0 0 0.35rem;font-size:1rem">👥 Invite a friend to play</h3>
-          <p class="hint" style="margin:0 0 0.4rem">Choose a connected friend. They get Accept / Reject.</p>
+          <p class="hint" style="margin:0 0 0.4rem">Enter their kid unique code (or pick a friend). They get Accept / Reject right away. Accept → 10s countdown → take turns. No reply in 30s → solo.</p>
           <div class="form-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end">
             <div class="form-group" style="flex:1;min-width:140px;margin:0">
               <label>Friend</label>
               <select class="friend-invite-select"><option value="">— Friends —</option></select>
+            </div>
+            <div class="form-group" style="margin:0;min-width:120px">
+              <label>Or kid code</label>
+              <input type="text" class="invite-kid-code" placeholder="KID-XXXXXX" style="width:100%;padding:0.35rem" />
             </div>
             
             <button type="button" class="btn btn-primary btn-sm btn-send-activity-invite" data-activity="quiz">Send invite</button>
@@ -1223,6 +1232,7 @@
       <div id="panel-puzzle" class="panel">
         <h2 class="kid-fun-title">🎮 Games &amp; Puzzles</h2>
         <p class="hint" style="margin-bottom:1rem">Play strategy games, memory challenges, pattern paths, and classic puzzles — all in one place.</p>
+        <p class="hint" style="margin:0 0 0.75rem">Invite another kid on this Wi‑Fi with their <strong>unique code</strong> (or friends list). They get Accept / Reject. If they don’t accept in 30s, you play solo.</p>
         <div class="game-cards hd-game-cards">
           <button type="button" class="game-card" id="btn-open-chess"><span class="game-emoji">♟️</span><strong>Chess Arena</strong><span>Legal moves · CPU levels</span></button>
           <button type="button" class="game-card" id="btn-open-memory"><span class="game-emoji">🧠</span><strong>Memory Match</strong><span>Flip cards · find pairs</span></button>
@@ -1236,25 +1246,27 @@
             <select id="chess-level"><option value="1">Easy</option><option value="2">Smart</option><option value="3">Hard</option></select>
             <button type="button" class="btn btn-sm btn-secondary" id="btn-chess-reset">New game</button>
             <button type="button" class="btn btn-sm btn-danger btn-end-game" id="btn-chess-end" data-game="chess">⏹ End game</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-chess-leave-comp">Leave match</button>
             <button type="button" class="btn btn-sm btn-secondary" id="btn-chess-back">Close</button>
           </div>
 
         <div class="friend-play-invite withdraw-box" style="margin-top:0.85rem">
           <h3 style="margin:0 0 0.35rem;font-size:1rem">👥 Invite a friend to play</h3>
-          <p class="hint" style="margin:0 0 0.4rem">Choose a connected friend. They get Accept / Reject.</p>
+          <p class="hint" style="margin:0 0 0.4rem">Enter their kid unique code (or pick a friend). They get Accept / Reject right away. Accept → 10s countdown → take turns. No reply in 30s → solo.</p>
           <div class="form-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end">
             <div class="form-group" style="flex:1;min-width:140px;margin:0">
               <label>Friend</label>
               <select class="friend-invite-select"><option value="">— Friends —</option></select>
             </div>
+            <div class="form-group" style="margin:0;min-width:120px">
+              <label>Or kid code</label>
+              <input type="text" class="invite-kid-code" placeholder="KID-XXXXXX" style="width:100%;padding:0.35rem" />
+            </div>
             <div class="form-group" style="margin:0">
               <label>Game</label>
               <select id="game-invite-type">
                 <option value="chess">Chess</option>
-                <option value="memory">Memory</option>
                 <option value="scrabble">Scrabble</option>
-                <option value="triangle">Triangle</option>
-                <option value="classic">Classic puzzle</option>
               </select>
             </div>
             <button type="button" class="btn btn-primary btn-sm btn-send-activity-invite" data-activity="game">Send invite</button>
@@ -1285,16 +1297,21 @@
             </select>
             <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-reset">New game</button>
             <button type="button" class="btn btn-sm btn-danger btn-end-game" id="btn-scrabble-end" data-game="scrabble">⏹ End game</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-leave-comp">Leave match</button>
             <button type="button" class="btn btn-sm btn-secondary" id="btn-scrabble-back">Close</button>
           </div>
           
         <div class="friend-play-invite withdraw-box" style="margin-top:0.85rem">
           <h3 style="margin:0 0 0.35rem;font-size:1rem">👥 Invite a friend to play</h3>
-          <p class="hint" style="margin:0 0 0.4rem">Choose a connected friend. They get Accept / Reject.</p>
+          <p class="hint" style="margin:0 0 0.4rem">Enter their kid unique code (or pick a friend). They get Accept / Reject right away. Accept → 10s countdown → take turns. No reply in 30s → solo.</p>
           <div class="form-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end">
             <div class="form-group" style="flex:1;min-width:140px;margin:0">
               <label>Friend</label>
               <select class="friend-invite-select"><option value="">— Friends —</option></select>
+            </div>
+            <div class="form-group" style="margin:0;min-width:120px">
+              <label>Or kid code</label>
+              <input type="text" class="invite-kid-code" placeholder="KID-XXXXXX" style="width:100%;padding:0.35rem" />
             </div>
             
             <button type="button" class="btn btn-primary btn-sm btn-send-activity-invite" data-activity="scrabble">Send invite</button>
@@ -2740,6 +2757,8 @@ ANSWER: C</pre>
   <script src="/js/standalone-offline-harden.js"></script>
   <script src="app.js?v=26-cpu-dict-only"></script>
   <script src="/js/standalone-wifi.js"></script>
+  <script src="/js/wifi-competition.js"></script>
+  <script src="/js/shared-game-board.js"></script>
   <script src="/js/multiclient.js"></script>
   <script src="/js/standalone-enhance.js"></script>
   <script src="/js/standalone-license.js"></script>

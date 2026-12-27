@@ -209,7 +209,44 @@
     isAdminApp: IS_ADMIN_APP
   };
 
+  
+  function showTrialEndingSoon() {
+    if (IS_ADMIN_APP) return;
+    if (isLicensed()) return;
+    var left = trialLeft();
+    var TWELVE = 12 * 60 * 60 * 1000;
+    if (left <= 0 || left > TWELVE) {
+      var old = document.getElementById('trial-ending-soon');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      return;
+    }
+    if (document.getElementById('trial-ending-soon')) return;
+    var hours = Math.max(1, Math.ceil(left / (60 * 60 * 1000)));
+    var bar = document.createElement('div');
+    bar.id = 'trial-ending-soon';
+    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:35000;background:linear-gradient(90deg,#b45309,#d97706);color:#fff;padding:0.55rem 0.75rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:center;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)';
+    bar.innerHTML = '<span>⏳ Your free trial ends in about <strong>' + hours + ' hour' + (hours === 1 ? '' : 's') + '</strong>. Subscribe to keep learning on this device.</span>' +
+      '<button type="button" class="btn btn-sm" id="btn-trial-subscribe" style="background:#fff;color:#9a3412;font-weight:800;border:none;padding:0.35rem 0.75rem;border-radius:999px;cursor:pointer">Subscribe</button>' +
+      '<button type="button" class="btn btn-sm" id="btn-trial-dismiss" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:0.3rem 0.6rem;border-radius:999px;cursor:pointer">Dismiss</button>';
+    document.body.appendChild(bar);
+    document.body.style.paddingTop = (parseInt(document.body.style.paddingTop || '0', 10) + 48) + 'px';
+    document.getElementById('btn-trial-subscribe').onclick = function () {
+      try {
+        var pay = document.getElementById('btn-parent-subscribe-premium') || document.getElementById('btn-paywall-subscribe') || document.getElementById('btn-landing-support');
+        if (pay) pay.click();
+        else if (typeof showPaywall === 'function') showPaywall({ allowed: false, trialActive: false });
+        else window.open('https://paystack.shop/pay/pmbcd27kp6', '_blank');
+      } catch (e) {
+        window.open('https://paystack.shop/pay/pmbcd27kp6', '_blank');
+      }
+    };
+    document.getElementById('btn-trial-dismiss').onclick = function () {
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+    };
+  }
+
   trialStart();
+  try { showTrialEndingSoon(); setInterval(showTrialEndingSoon, 60 * 1000); } catch (e) {}
   function boot() {
     adminTools();
     if (!allowed()) panel();
