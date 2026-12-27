@@ -794,7 +794,14 @@ document.getElementById('form-login')?.addEventListener('submit', async (e) => {
   const role = document.getElementById('login-role').value;
   // Production login is server-first so the same account works on every device.
   let server = await apiLogin(username, password, role);
-  if (server?.authError) { alert(server.error || 'Sign-in failed. Check your credentials or contact your parent.'); return; }
+  const loginErr = document.getElementById('login-error-msg');
+  if (loginErr) { loginErr.textContent = ''; loginErr.classList.remove('visible'); }
+  if (server?.authError) {
+    const msg = server.error || 'Wrong username or password. Please try again.';
+    if (loginErr) { loginErr.textContent = msg; loginErr.classList.add('visible'); }
+    alert(msg);
+    return;
+  }
   // Kid single-device: wait for approval on the already-logged-in device
   if (server?.needsDeviceApproval && server.pendingRequestId) {
     alert(server.message || 'Waiting for approval on the other device…');
@@ -6406,9 +6413,10 @@ document.querySelector('[data-panel="library"]')?.addEventListener('click',() =>
       }
     }, 1000);
 
+    wordBoard.classList.add('is-fullscreen-play');
     wordBoard.innerHTML = `
       <div style="margin-bottom:0.6rem">
-        <strong>Find these words:</strong>
+        <strong style="color:#0f172a;font-size:1.1rem">Find these words:</strong>
         <div id="ws-word-list" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.4rem"></div>
       </div>
       <div id="ws-grid-wrap" style="position:relative;display:inline-block;touch-action:none;user-select:none">
@@ -6419,12 +6427,12 @@ document.querySelector('[data-panel="library"]')?.addEventListener('click',() =>
     `;
     const listEl = document.getElementById('ws-word-list');
     listEl.innerHTML = placed.map(p =>
-      `<span id="ws-tag-${p.word}" style="padding:0.25rem 0.55rem;border-radius:999px;background:#E2E8F0;font-weight:700;letter-spacing:0.04em">${p.word}</span>`
+      `<span id="ws-tag-${p.word}" class="ws-word-tag" style="padding:0.35rem 0.7rem;border-radius:999px;background:#1e293b;color:#f8fafc;border:2px solid #38bdf8;font-weight:800;letter-spacing:0.05em;font-size:0.95rem">${p.word}</span>`
     ).join('');
 
     const gridEl = document.getElementById('ws-grid');
     const svg = document.getElementById('ws-lines');
-    gridEl.style.gridTemplateColumns = `repeat(${gridSize}, minmax(28px, 36px))`;
+    gridEl.style.gridTemplateColumns = `repeat(${gridSize}, minmax(36px, 48px))`;
     const cellEls = {};
     for (let r = 0; r < gridSize; r++) {
       for (let c = 0; c < gridSize; c++) {
@@ -11280,8 +11288,8 @@ document.querySelectorAll('.dash-tab[data-panel="admin-music-skills"]').forEach(
         ctx.rotate(mid);
         ctx.textAlign = 'right';
         ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 10px Nunito,sans-serif';
-        const title = ((acts[i].title || '').slice(0, 14)) + ' ✓';
+        ctx.font = 'bold 14px Nunito,sans-serif';
+        const title = ((acts[i].title || '').slice(0, 16)) + ' ✓';
         ctx.fillText(title, R - 14, 4);
         ctx.restore();
       } else {
@@ -11296,8 +11304,8 @@ document.querySelectorAll('.dash-tab[data-panel="admin-music-skills"]').forEach(
         ctx.rotate(mid);
         ctx.textAlign = 'right';
         ctx.fillStyle = '#fff';
-        ctx.font = 'bold 11px Nunito,sans-serif';
-        const title = (acts[i].title || '').slice(0, 18);
+        ctx.font = 'bold 15px Nunito,sans-serif';
+        const title = (acts[i].title || '').slice(0, 20);
         ctx.fillText(title, R - 14, 4);
         ctx.restore();
       }

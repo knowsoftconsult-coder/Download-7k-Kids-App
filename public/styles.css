@@ -3873,7 +3873,7 @@ html, body {
   background-position: center top;
   background-size: cover;
   background-repeat: no-repeat;
-  background-attachment: scroll;
+  background-attachment: fixed;
   min-height: 100%;
 }
 
@@ -3890,7 +3890,7 @@ html, body {
   background-position: center top !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
-  background-attachment: scroll !important;
+  background-attachment: fixed !important;
 }
 
 #screen-landing .hero::after {
@@ -3912,7 +3912,7 @@ html, body {
   background-position: center top !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
-  background-attachment: scroll !important;
+  background-attachment: fixed !important;
 }
 
 /* Theme variants still show the photo underneath a light tint (not solid white) */
@@ -3927,7 +3927,7 @@ html, body {
   background-size: cover !important;
   background-position: center top !important;
   background-repeat: no-repeat !important;
-  background-attachment: scroll !important;
+  background-attachment: fixed !important;
 }
 #screen-kid.theme-blue {
   background-image: linear-gradient(180deg, rgba(59,130,246,0.25), rgba(15,23,42,0.35)), url('bg-team.png') !important;
@@ -3981,3 +3981,142 @@ html, body {
   -webkit-backdrop-filter: none !important;
 }
 
+
+
+/* =====================================================
+   PERFORMANCE + UX FIXES (Download-7k-Kids-App)
+   - Fixed background (does not scroll with content)
+   - Lighter paint cost while scrolling
+   - Word-search contrast + larger board
+   ===================================================== */
+
+/* Isolate scrolling content from background repaints */
+html, body {
+  background-attachment: fixed !important;
+}
+
+/* Dedicated fixed background layer (avoids repainting huge images on every scroll) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.42) 100%),
+    url('bg-team.png');
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  /* Promote to own layer */
+  transform: translateZ(0);
+  will-change: auto;
+}
+
+/* Screens use transparent backgrounds so fixed body layer shows through */
+#screen-landing,
+#screen-kid,
+#screen-parent,
+#screen-admin,
+#screen-register-kid,
+#screen-register-parent,
+#screen-thanks,
+#screen-landing .hero,
+#screen-landing .hero-fullscreen,
+#welcome-hero,
+.hero.hero-fullscreen {
+  background-attachment: fixed !important;
+}
+
+/* Reduce scroll jank on main panels */
+.screen,
+.dash-main,
+.panel,
+.app-shell,
+.kid-main {
+  -webkit-overflow-scrolling: touch;
+  transform: translateZ(0);
+}
+
+/* Activity wheel labels – larger readable text */
+#activity-wheel-canvas {
+  max-width: min(100%, 420px);
+}
+
+/* Word / picture puzzle – bigger play area */
+#game-puzzle,
+#books-view-puzzle,
+.game-board-wrap#game-puzzle,
+#word-puzzle-board,
+#puzzle-board {
+  width: 100%;
+  max-width: 100%;
+}
+
+#word-puzzle-board {
+  background: rgba(255,255,255,0.92);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.12);
+}
+
+#ws-grid-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+
+#ws-grid {
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+
+/* High-contrast "words to find" chips (never white-on-white) */
+#ws-word-list span,
+.ws-word-tag {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border: 2px solid #38bdf8 !important;
+  font-weight: 800 !important;
+  font-size: 0.95rem !important;
+  letter-spacing: 0.05em !important;
+  padding: 0.35rem 0.7rem !important;
+}
+
+#ws-word-list span.found,
+.ws-word-tag.found {
+  background: #166534 !important;
+  border-color: #86efac !important;
+  color: #ecfdf5 !important;
+  text-decoration: line-through;
+}
+
+.ws-cell {
+  color: #0f172a !important;
+  background: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* Login error banner */
+#login-error-msg {
+  display: none;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+#login-error-msg.visible {
+  display: block;
+}
+
+/* Fullscreen-ish puzzle when playing */
+#word-puzzle-board.is-fullscreen-play,
+#puzzle-board.is-fullscreen-play {
+  position: relative;
+  min-height: 70vh;
+  width: 100%;
+}
