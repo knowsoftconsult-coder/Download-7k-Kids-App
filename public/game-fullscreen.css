@@ -169,3 +169,304 @@ body.game-fs-active {
     transform: scale(1.02);
   }
 }
+
+/* ===== Unified competition shell ===== */
+.unified-comp-shell {
+  position: fixed; inset: 0; z-index: 60000;
+  display: flex; flex-direction: column;
+  color: #0f172a;
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+.unified-comp-shell.hidden { display: none !important; }
+.ucs-bg {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(56,189,248,.35), transparent 50%),
+    radial-gradient(ellipse at 80% 0%, rgba(167,139,250,.4), transparent 45%),
+    linear-gradient(160deg, #0f172a 0%, #1e3a5f 40%, #312e81 100%);
+}
+.ucs-top {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px; color: #fff;
+}
+.ucs-title { font-weight: 900; font-size: 1.35rem; letter-spacing: 0.02em; }
+.ucs-vs { flex: 1; font-weight: 700; opacity: 0.95; }
+.ucs-end {
+  background: #ef4444; color: #fff; border: none; border-radius: 999px;
+  padding: 8px 16px; font-weight: 800; cursor: pointer;
+}
+.ucs-progress-wrap {
+  height: 10px; margin: 0 16px 8px; background: rgba(255,255,255,.2);
+  border-radius: 999px; overflow: hidden;
+}
+.ucs-progress {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #22c55e, #a3e635, #38bdf8);
+  transition: width 0.45s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 0 12px rgba(56,189,248,.6);
+}
+.ucs-body {
+  flex: 1; display: grid; grid-template-columns: 1fr 220px; gap: 12px;
+  padding: 8px 16px 16px; min-height: 0;
+}
+@media (max-width: 720px) {
+  .ucs-body { grid-template-columns: 1fr; }
+}
+.ucs-main {
+  background: rgba(255,255,255,.94); border-radius: 20px;
+  padding: 12px; overflow: auto; box-shadow: 0 12px 40px rgba(0,0,0,.25);
+  min-height: 50vh;
+}
+.ucs-side {
+  background: rgba(15,23,42,.72); color: #e2e8f0; border-radius: 18px;
+  padding: 12px; overflow: auto;
+}
+.ucs-side h4 { margin: 0 0 8px; color: #fff; }
+.ucs-chip {
+  display: inline-block; margin: 3px; padding: 4px 10px; border-radius: 999px;
+  font-weight: 800; font-size: 0.9rem; letter-spacing: 0.04em;
+  font-family: "Comic Sans MS", "Trebuchet MS", "Nunito", sans-serif;
+}
+.ucs-chip.ok { background: #166534; color: #dcfce7; border: 1px solid #86efac; }
+.ucs-chip.bad { background: #9a3412; color: #ffedd5; border: 1px solid #fdba74; }
+.ucs-winner {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(15,23,42,.55); z-index: 5;
+}
+.ucs-winner-card {
+  background: #fff; border-radius: 24px; padding: 1.75rem; text-align: center;
+  max-width: 360px; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  animation: ucs-pop 0.55s cubic-bezier(.2,1.4,.3,1);
+}
+@keyframes ucs-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.ucs-trophy { font-size: 3rem; }
+.ucs-level-up { font-weight: 800; color: #7c3aed; }
+.ucs-level-anim {
+  height: 8px; margin: 12px auto; width: 80%; border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #22d3ee);
+  background-size: 200% 100%;
+  animation: ucs-shimmer 1.2s linear infinite;
+}
+@keyframes ucs-shimmer {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+#ucs-invite-wait, .ucs-incoming {
+  position: fixed; inset: 0; z-index: 61000;
+  background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.ucs-wait-card {
+  background: #fff; border-radius: 18px; padding: 1.25rem 1.5rem; text-align: center;
+  max-width: 360px; width: 100%; box-shadow: 0 16px 40px rgba(0,0,0,.25);
+}
+.ucs-wait-count { font-size: 2.4rem; font-weight: 900; color: #4f46e5; margin: 0.5rem 0; }
+.ucs-in-btns { display: flex; gap: 8px; justify-content: center; }
+
+/* Bigger game boards in fullscreen */
+body.game-fs-active #game-scrabble,
+body.game-fs-active #game-chess,
+body.ucs-active #game-scrabble,
+body.ucs-active #game-chess {
+  max-width: none !important;
+  width: 100% !important;
+}
+body.game-fs-active .scrabble-board,
+body.ucs-active .scrabble-board {
+  width: min(96vw, 640px) !important;
+  height: min(96vw, 640px) !important;
+}
+body.game-fs-active .chess-board,
+body.ucs-active .chess-board,
+#chess-board {
+  width: min(92vw, 560px) !important;
+  height: min(92vw, 560px) !important;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.35), inset 0 0 0 3px #1e293b;
+  overflow: hidden;
+  transform: perspective(900px) rotateX(4deg);
+}
+
+/* Colourful 3D-ish chess squares */
+#chess-board .chess-cell:nth-child(odd),
+.chess-board .sq.light { background: linear-gradient(145deg, #fde68a, #fbbf24) !important; }
+#chess-board .chess-cell:nth-child(even),
+.chess-board .sq.dark { background: linear-gradient(145deg, #0e7490, #155e75) !important; }
+.chess-piece, .chess-board .piece {
+  font-size: 2.4rem !important;
+  filter: drop-shadow(2px 3px 2px rgba(0,0,0,.35));
+  text-shadow: 0 2px 0 rgba(255,255,255,.25);
+  transition: transform 0.2s ease;
+}
+.chess-piece:active, .chess-board .piece.dragging {
+  transform: scale(1.15) translateY(-4px);
+}
+
+/* =========================================================
+   Game fullscreen layout fix (Scrabble / Chess)
+   - Controls on the LEFT
+   - Board CENTERED and LARGE (> half screen)
+   - No left-shifted / clipped boards
+   ========================================================= */
+
+.game-board-wrap.game-fs,
+#game-scrabble.game-fs,
+#game-chess.game-fs {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+/* Toolbar: left-aligned row of controls */
+.game-fs > .game-toolbar,
+.game-fs .game-toolbar {
+  justify-content: flex-start !important;
+  align-self: stretch !important;
+  width: 100% !important;
+}
+
+/* Main play area centers the board */
+.game-fs .scrabble-layout,
+.game-fs .chess-layout,
+.game-fs .game-play-area {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 1rem !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+.game-fs .scrabble-board-wrap,
+.game-fs .chess-board-wrap {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-width: min(92vw, 70vh) !important;
+  margin: 0 auto !important;
+}
+
+/* BIG boards — more than half the viewport */
+.game-fs .scrabble-board {
+  width: min(92vw, 78vh, 820px) !important;
+  height: min(92vw, 78vh, 820px) !important;
+  max-width: none !important;
+  margin: 0.75rem auto !important;
+  transform: none !important;
+}
+
+.game-fs .chess-board,
+#game-chess.game-fs #chess-board,
+.game-fs #chess-board {
+  width: min(92vw, 78vh, 760px) !important;
+  height: min(92vw, 78vh, 760px) !important;
+  max-width: none !important;
+  margin: 0.75rem auto !important;
+  transform: none !important; /* kill skewed 3D that shoved board left */
+  box-shadow: 0 12px 36px rgba(0,0,0,.4) !important;
+}
+
+.game-fs .scrabble-side,
+.game-fs .chess-side,
+.game-fs .tri-scores {
+  flex: 0 0 auto !important;
+  max-width: 240px !important;
+  margin: 0.5rem auto !important;
+  text-align: left !important;
+}
+
+.game-fs .scrabble-rack {
+  justify-content: center !important;
+  margin: 0.75rem auto !important;
+}
+
+/* Hide duplicate full-screen buttons inside spelling */
+#books-view-spelling .btn-game-fs:nth-of-type(n+2),
+#books-view-spelling .game-toolbar-fs-injected .btn-game-fs + .btn-game-fs {
+  display: none !important;
+}
+#books-view-spelling.game-fs .game-toolbar-fs-injected {
+  /* keep a single FS control */
+}
+
+/* Math Spin */
+.math-spin-hud {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  margin: 0.5rem 0 0.75rem; padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  color: #e0e7ff; border-radius: 14px;
+  font-weight: 700;
+}
+.math-spin-prog-wrap {
+  height: 12px; background: rgba(255,255,255,0.15); border-radius: 999px; overflow: hidden;
+}
+.math-spin-prog {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #fbbf24, #34d399, #38bdf8);
+  transition: width 0.5s ease;
+  box-shadow: 0 0 12px rgba(56,189,248,0.6);
+}
+.math-spin-stage {
+  position: relative;
+  display: flex; justify-content: center; align-items: center;
+  margin: 0.5rem auto;
+  max-width: 440px;
+  filter: drop-shadow(0 12px 28px rgba(0,0,0,0.35));
+  transform: perspective(800px) rotateX(8deg);
+}
+.math-spin-pointer {
+  position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+  font-size: 1.6rem; color: #fbbf24; z-index: 2;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.45);
+}
+#math-spin-wheel {
+  width: min(92vw, 420px); height: auto;
+  border-radius: 50%;
+}
+.math-spin-qbox {
+  margin-top: 0.75rem; padding: 1rem;
+  background: #fff; border-radius: 16px;
+  border: 2px solid #c7d2fe;
+  box-shadow: 0 8px 24px rgba(79,70,229,0.12);
+}
+.math-spin-qtext { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 0.5rem; }
+.math-spin-choices {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.75rem 0;
+}
+.math-spin-choice {
+  padding: 0.65rem 0.75rem; border-radius: 12px;
+  border: 2px solid #e2e8f0; background: #f8fafc;
+  font-weight: 700; cursor: pointer; text-align: left;
+}
+.math-spin-choice.selected {
+  border-color: #4f46e5; background: #eef2ff; color: #312e81;
+}
+.math-spin-choice:hover { border-color: #a5b4fc; }
+
+.game-fs .math-spin-stage {
+  transform: perspective(900px) rotateX(6deg) scale(1.08);
+  max-width: min(92vw, 520px);
+}
+.math-spin-qtext {
+  font-size: 1.4rem !important;
+  font-weight: 900 !important;
+  color: #0f172a !important;
+  line-height: 1.4 !important;
+  margin: 0.25rem 0 0.75rem !important;
+}
+#math-spin-wheel { cursor: pointer; }
+.math-spin-stage::after {
+  content: 'Tap SPIN in the centre';
+  display: block;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-top: 0.35rem;
+}

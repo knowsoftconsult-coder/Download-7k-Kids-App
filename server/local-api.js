@@ -1035,6 +1035,122 @@ async function handleApi(req, res, pathname) {
     return json(res, 200, { ok: true, friends: user.friends });
   }
 
+  
+  
+  if (pathname === '/api/family/push-progress' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const body = await readBody(req);
+    DB.kidProgressMirror = DB.kidProgressMirror || {};
+    const uid = String(body.userId || user.id);
+    DB.kidProgressMirror[uid] = Object.assign({}, body.data || body, {
+      updatedAt: new Date().toISOString(),
+      name: body.name || user.fullName || user.username
+    });
+    saveDB(DB);
+    try {
+      if (typeof io !== 'undefined') {
+        io.emit('family:sync', {
+          kind: 'kid-progress',
+          userId: uid,
+          name: body.name || user.fullName || user.username,
+          data: DB.kidProgressMirror[uid],
+          at: Date.now()
+        });
+      }
+    } catch (_) {}
+    return json(res, 200, { ok: true });
+  }
+
+  if (pathname === '/api/family/essays' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const essays = DB.essays || [];
+    // parents see kids' essays
+    let list = essays;
+    if (user.role === 'parent') {
+      const kidIds = (DB.users || [])
+        .filter((u) => u.role === 'kid' && (
+          String(u.parentId) === String(user.id) ||
+          (u.parentIds || []).map(String).includes(String(user.id))
+        ))
+        .map((u) => String(u.id));
+      list = essays.filter((e) => kidIds.includes(String(e.userId)));
+    }
+    return json(res, 200, { ok: true, essays: list.slice(0, 50) });
+  }
+
+  // Merge family tree when a second parent shares kids with an existing parent
+  if (pathname === '/api/family-tree/merge' && req.method === 'POST') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    if (user.role !== 'parent' && user.role !== 'admin') {
+      return json(res, 403, { error: 'Parents only' });
+    }
+    const body = await readBody(req);
+    const otherParentId = body.otherParentId || body.parentId;
+    const kidIds = Array.isArray(body.kidIds) ? body.kidIds.map(String) : [];
+    const other = (DB.users || []).find((u) => String(u.id) === String(otherParentId) && u.role === 'parent');
+    if (!other) return json(res, 404, { error: 'Other parent not found' });
+    DB.familyTrees = DB.familyTrees || [];
+    let tree = DB.familyTrees.find((tr) =>
+      (tr.parentIds || []).map(String).includes(String(user.id)) ||
+      (tr.parentIds || []).map(String).includes(String(other.id))
+    );
+    if (!tree) {
+      tree = {
+        id: 'ft_' + crypto.randomBytes(4).toString('hex'),
+        parentIds: [String(user.id), String(other.id)],
+        kidIds: [],
+        branches: [],
+        createdAt: new Date().toISOString()
+      };
+      DB.familyTrees.push(tree);
+    }
+    tree.parentIds = Array.from(new Set((tree.parentIds || []).map(String).concat([String(user.id), String(other.id)])));
+    const sharedKids = kidIds.length
+      ? kidIds
+      : (DB.users || [])
+          .filter((u) => u.role === 'kid' && (
+            String(u.parentId) === String(user.id) ||
+            String(u.parentId) === String(other.id) ||
+            (u.parentIds || []).map(String).includes(String(user.id)) ||
+            (u.parentIds || []).map(String).includes(String(other.id))
+          ))
+          .map((u) => String(u.id));
+    tree.kidIds = Array.from(new Set((tree.kidIds || []).map(String).concat(sharedKids)));
+    // Branch: second parent ↔ shared kids ↔ first parent
+    tree.branches = tree.branches || [];
+    tree.branches.push({
+      id: 'br_' + crypto.randomBytes(3).toString('hex'),
+      fromParentId: String(user.id),
+      toParentId: String(other.id),
+      viaKidIds: sharedKids,
+      at: new Date().toISOString()
+    });
+    // Tag kids with both parents
+    sharedKids.forEach(function (kidId) {
+      const kid = (DB.users || []).find((u) => String(u.id) === String(kidId));
+      if (!kid) return;
+      kid.parentIds = Array.from(new Set((kid.parentIds || []).map(String).concat([String(user.id), String(other.id)])));
+      if (!kid.parentId) kid.parentId = user.id;
+      persistUser(kid);
+    });
+    saveDB(DB);
+    try { if (typeof io !== 'undefined') io.emit('family:sync', { tree, at: Date.now() }); } catch (_) {}
+    return json(res, 200, { ok: true, tree });
+  }
+
+  if (pathname === '/api/family-tree' && req.method === 'GET') {
+    const user = authUser(req);
+    if (!user) return json(res, 401, { error: 'Not logged in' });
+    const trees = (DB.familyTrees || []).filter((tr) =>
+      (tr.parentIds || []).map(String).includes(String(user.id)) ||
+      (user.role === 'kid' && (tr.kidIds || []).map(String).includes(String(user.id)))
+    );
+    return json(res, 200, { ok: true, trees });
+  }
+
   // Activity invites (games / spelling / etc.) — same host, like quiz arena
   if (!DB.activityInvites) DB.activityInvites = [];
 
@@ -1051,6 +1167,24 @@ async function handleApi(req, res, pathname) {
       friend = findKidByCode(toCode);
     }
     if (!friend) return json(res, 404, { error: 'Friend not found on this host. Use their kid unique code (e.g. KID-123456) or choose a friend.' });
+    DB.activityInvites = DB.activityInvites || [];
+    // Expire stale pending invites (>60s)
+    const nowMs = Date.now();
+    DB.activityInvites.forEach(function (i) {
+      if (i && i.status === 'pending' && i.expiresAt && new Date(i.expiresAt).getTime() < nowMs) {
+        i.status = 'expired';
+      }
+    });
+    // No consecutive invites until previous is accepted/rejected/expired
+    const openOut = DB.activityInvites.find(function (i) {
+      return i && i.status === 'pending' && String(i.fromId) === String(user.id);
+    });
+    if (openOut) {
+      return json(res, 429, {
+        error: 'You already have a pending invite. Wait for Accept/Reject or until it expires (60s).',
+        invite: openOut
+      });
+    }
     const inv = {
       id: 'ainv_' + crypto.randomBytes(6).toString('hex'),
       fromId: user.id,
@@ -1060,9 +1194,8 @@ async function handleApi(req, res, pathname) {
       activityType,
       status: 'pending',
       createdAt: new Date().toISOString(),
-      expiresAt: new Date(Date.now() + 30000).toISOString()
+      expiresAt: new Date(Date.now() + 60000).toISOString()
     };
-    DB.activityInvites = DB.activityInvites || [];
     DB.activityInvites.push(inv);
     saveDB(DB);
     try {
@@ -1075,6 +1208,26 @@ async function handleApi(req, res, pathname) {
       message: 'Invite sent to ' + inv.toName + '. They can Accept on their device.',
       invite: inv
     });
+  }
+
+  
+  if (pathname === '/api/activity-invites/cleanup' && req.method === 'POST') {
+    const nowMs = Date.now();
+    DB.activityInvites = (DB.activityInvites || []).map(function (i) {
+      if (i && i.status === 'pending' && i.expiresAt && new Date(i.expiresAt).getTime() < nowMs) {
+        i.status = 'expired';
+      }
+      return i;
+    });
+    // Drop very old non-pending
+    DB.activityInvites = DB.activityInvites.filter(function (i) {
+      if (!i) return false;
+      if (i.status === 'pending') return true;
+      const t0 = i.respondedAt || i.createdAt;
+      return t0 && (nowMs - new Date(t0).getTime()) < 3600000;
+    });
+    saveDB(DB);
+    return json(res, 200, { ok: true, remaining: DB.activityInvites.length });
   }
 
   if (pathname === '/api/activity-invites' && req.method === 'GET') {
@@ -1687,7 +1840,30 @@ io.on('connection', (socket) => {
     socket.broadcast.emit('activity:invite', payload || {});
   });
   socket.on('family:push', (payload) => {
-    socket.broadcast.emit('family:sync', Object.assign({}, payload || {}, { at: Date.now() }));
+    const msg = Object.assign({}, payload || {}, { at: Date.now() });
+    // Persist kid activity snapshots so parent dashboard can read them
+    try {
+      if (msg.kind === 'kid-progress' && msg.userId && msg.data) {
+        DB.kidProgressMirror = DB.kidProgressMirror || {};
+        DB.kidProgressMirror[String(msg.userId)] = Object.assign({}, msg.data, { updatedAt: new Date().toISOString() });
+        saveDB(DB);
+      }
+      if (msg.kind === 'essay' && msg.userId && msg.essay) {
+        DB.essays = DB.essays || [];
+        DB.essays.unshift({
+          id: 'essay_' + Date.now(),
+          userId: msg.userId,
+          title: msg.title || 'Essay',
+          body: msg.essay,
+          at: new Date().toISOString()
+        });
+        if (DB.essays.length > 200) DB.essays.length = 200;
+        saveDB(DB);
+      }
+    } catch (_) {}
+    socket.broadcast.emit('family:sync', msg);
+    // Also echo to all including other tabs on host
+    io.emit('family:sync', msg);
   });
 
   socket.on('quiz:join-queue', (payload) => {

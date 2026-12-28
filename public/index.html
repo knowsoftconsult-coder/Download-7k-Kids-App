@@ -65,6 +65,7 @@
 </style>
 <link rel="stylesheet" href="/math-lab.css" />
 <link rel="stylesheet" href="/game-fullscreen.css" />
+  <link rel="stylesheet" href="/branding.css" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -791,11 +792,12 @@
             </div>
             <button type="button" class="btn btn-sm btn-success" id="btn-spelling-start">▶ Start</button>
             <button type="button" class="btn btn-sm btn-danger" id="btn-spelling-end" disabled>⏹ End</button>
-            <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-leave-comp" title="Leave multiplayer match">Leave match</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-leave-comp" title="Leave Wi-Fi match only">Leave Wi‑Fi match</button>
             <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-load">Load words</button>
             <button type="button" class="btn btn-sm btn-primary" id="btn-spelling-next">Next word</button>
             <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-hear">🔊 Hear again</button>
             <button type="button" class="btn btn-sm btn-secondary" id="btn-spelling-reset-progress" title="Reset level progress">Reset levels</button>
+            <span class="hint" style="margin-left:0.5rem">Solo / same device first. Wi‑Fi invite is optional.</span>
           </div>
           <p id="spelling-meaning" class="hint" style="margin-top:0.5rem"></p>
           <div class="form-group" style="margin-top:0.6rem">
@@ -1236,10 +1238,50 @@
         <div class="game-cards hd-game-cards">
           <button type="button" class="game-card" id="btn-open-chess"><span class="game-emoji">♟️</span><strong>Chess Arena</strong><span>Legal moves · CPU levels</span></button>
           <button type="button" class="game-card" id="btn-open-memory"><span class="game-emoji">🧠</span><strong>Memory Match</strong><span>Flip cards · find pairs</span></button>
-          <button type="button" class="game-card" id="btn-open-scrabble"><span class="game-emoji">🔤</span><strong>Scrabble</strong><span>Spell words · friends or CPU</span></button>
+                    <button type="button" class="game-card" id="btn-open-math-spin"><span class="game-emoji">🎡</span><strong>Math Spin</strong><span>Wheel · quiz math · levels</span></button>
+<button type="button" class="game-card" id="btn-open-scrabble"><span class="game-emoji">🔤</span><strong>Scrabble</strong><span>Spell words · friends or CPU</span></button>
           <button type="button" class="game-card" id="btn-open-triangle"><span class="game-emoji">🔺</span><strong>Triangle Claim</strong><span>Connect pegs · score</span></button>
           <button type="button" class="game-card" id="btn-show-classic-puzzle"><span class="game-emoji">🧩</span><strong>Picture / Word Puzzle</strong><span>Slide tiles · word search</span></button>
         </div>
+        
+        <div id="game-math-spin" class="withdraw-box game-board-wrap hidden" style="margin-top:1rem">
+          <div class="game-toolbar">
+            <strong>🎡 Math Spin</strong>
+            <select id="math-spin-mode" title="Play mode">
+              <option value="solo">Solo</option>
+              <option value="cpu">Vs computer</option>
+              <option value="hotseat">Friend (same device)</option>
+              <option value="wifi">Invite friend (Wi‑Fi)</option>
+            </select>
+            <select id="math-spin-subject" title="Question type">
+              <option value="math">Math only</option>
+              <option value="mix">Mix subjects</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-success" id="btn-math-spin-start">▶ Start trial</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-math-spin-spin" disabled>🌀 Spin</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btn-math-spin-end" disabled>⏹ End</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-math-spin-back">Close</button>
+          </div>
+          <div class="math-spin-hud">
+            <div><span id="math-spin-level">Level 1</span> · <span id="math-spin-usd">$0</span></div>
+            <div class="math-spin-prog-wrap"><div class="math-spin-prog" id="math-spin-prog"></div></div>
+            <div class="hint" id="math-spin-prog-label">Earn $10,000 to unlock Level 2</div>
+            <div id="math-spin-scores">You: 0</div>
+          </div>
+          <div class="math-spin-stage">
+            <canvas id="math-spin-wheel" width="420" height="420" aria-label="Math spin wheel"></canvas>
+            <div class="math-spin-pointer">▼</div>
+          </div>
+          <div id="math-spin-qbox" class="math-spin-qbox hidden">
+            <p id="math-spin-qtext" class="math-spin-qtext"></p>
+            <p class="hint">Worth <strong id="math-spin-qpts">0</strong> pts · Time <strong id="math-spin-timer">30</strong>s</p>
+            <div id="math-spin-choices" class="math-spin-choices"></div>
+            <button type="button" class="btn btn-primary" id="btn-math-spin-submit" disabled>Submit answer</button>
+            <p id="math-spin-status" class="hint"></p>
+          </div>
+          <p id="math-spin-log" class="hint" style="margin-top:0.5rem"></p>
+        </div>
+
         <div id="game-chess" class="withdraw-box game-board-wrap hidden" style="margin-top:1rem">
           <div class="game-toolbar"><strong>♟️ Chess Arena</strong>
             <select id="chess-mode"><option value="cpu">vs Computer</option><option value="friend">vs Friend</option></select>
@@ -2870,6 +2912,9 @@ ANSWER: C</pre>
 <script src="/js/standalone-lan.js"></script>
 <script src="/js/math-lab.js"></script>
 <script src="/js/game-fullscreen.js"></script>
+  <script src="/js/unified-competition.js"></script>
+  <script src="/js/clear-competitions.js"></script>
+  <script src="/js/math-spin-game.js"></script>
 
 </body>
 </html>

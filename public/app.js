@@ -8356,49 +8356,34 @@ document.addEventListener('click', async (ev) => {
     if (roleSel) roleSel.value = 'parent';
     return;
   }
-  if (t.id === 'btn-paywall-subscribe') {
+  if (t.id === 'btn-paywall-subscribe' || t.id === 'btn-parent-subscribe-premium' || t.id === 'btn-trial-subscribe') {
     ev.preventDefault();
-    const status = document.getElementById('paywall-status');
-    const token = localStorage.getItem('sevenk_jwt') || localStorage.getItem('7k_token') || sessionStorage.getItem('7k_token');
-    if (!token || (DB.currentUser?.role !== 'parent' && DB.currentUser?.role !== 'admin')) {
-      if (status) status.textContent = 'Please sign in as a parent first (sign-in is always available), then subscribe.';
-      // open parent login
-      dismissPaywallKeepGate();
-      showScreen('screen-landing');
-      document.getElementById('auth-card')?.classList.remove('hidden');
-      document.querySelector('#auth-card .tab[data-tab="login"]')?.click();
-      const roleSel = document.getElementById('login-role');
-      if (roleSel) roleSel.value = 'parent';
-      return;
-    }
-    const email = document.getElementById('paywall-email')?.value?.trim() || DB.currentUser?.email || '';
-    const kidId = document.getElementById('paywall-kid')?.value || '';
-    if (!email || !email.includes('@')) {
-      if (status) status.textContent = 'Enter a valid parent email for the Paystack receipt.';
-      return;
-    }
-    if (status) status.textContent = 'Starting Paystack checkout…';
+    const status = document.getElementById('paywall-status') || document.getElementById('parent-premium-action-status');
+    const PAYSTACK_SUPPORT = 'https://paystack.shop/pay/pmbcd27kp6';
+    // Prefer live Paystack payment page (works even without server keys / parent session)
+    if (status) status.textContent = 'Opening Paystack checkout…';
     try {
-      const res = await fetch('/api/billing/initialize', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ email, kidId: kidId || undefined })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        if (status) status.textContent = data.error || 'Could not start payment. Check Paystack keys on the server.';
-        if (typeof showSubscriptionPaymentFallback === 'function') showSubscriptionPaymentFallback(status.textContent);
-        return;
+      const token = localStorage.getItem('sevenk_jwt') || localStorage.getItem('7k_token') || sessionStorage.getItem('7k_token');
+      const email = document.getElementById('paywall-email')?.value?.trim() || DB.currentUser?.email || '';
+      const kidId = document.getElementById('paywall-kid')?.value || '';
+      if (token && email && email.includes('@')) {
+        try {
+          const res = await fetch('/api/billing/initialize', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+            body: JSON.stringify({ email, kidId: kidId || undefined })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.authorization_url) {
+            window.location.href = data.authorization_url;
+            return;
+          }
+        } catch (_) {}
       }
-      if (data.authorization_url) {
-        if (status) status.textContent = 'Redirecting to Paystack…';
-        window.location.href = data.authorization_url;
-        return;
-      }
-      if (status) status.textContent = 'No authorization URL returned.';
+      window.open(PAYSTACK_SUPPORT, '_blank', 'noopener');
+      if (status) status.textContent = 'Paystack opened in a new tab. Complete payment there, then return to the app.';
     } catch (e) {
-      if (status) status.textContent = 'Network error starting payment. Check your internet connection.';
-      if (typeof showOfflineLanding === 'function') showOfflineLanding('Check your internet connection');
+      location.href = PAYSTACK_SUPPORT;
     }
   }
 });
@@ -14940,7 +14925,17 @@ renderScrabbleBoard();
   }
 
   async function startSpellingSession() {
-    if (sessionActive) return;
+    // Allow re-start if previous session hung
+    if (sessionActive && !current && !rounds) {
+      sessionActive = false;
+    }
+    if (sessionActive) {
+      try {
+        const st = document.getElementById('spelling-status');
+        if (st) st.textContent = 'Session already running — press End, then Start again.';
+      } catch (_) {}
+      return;
+    }
     try { buildOsk(); } catch (_) {}
     clearSpellTimers();
     hideDashboard();
@@ -14969,11 +14964,27 @@ renderScrabbleBoard();
       setSessionButtons();
       return;
     }
-    if (window._7kDuoSession && window._7kDuoSession.activityType === 'spelling') {
-      if (status) status.textContent = 'Competition mode — take turns with your friend.';
+    // Solo / same-device first. Only use live Wi‑Fi duo if session is actively playing.
+    var duo = window._7kDuoSession;
+    var duoLive = duo && duo.activityType === 'spelling' &&
+      (duo.status === 'playing' || duo.status === 'countdown') &&
+      Array.isArray(duo.playerIds) && duo.playerIds.length >= 2;
+    if (duo && !duoLive) {
+      // Stale competition left over from a failed invite — clear it so Start works
+      try { window._7kDuoSession = null; } catch (_) {}
+      duoLive = false;
+    }
+    if (duoLive) {
+      if (status) status.textContent = 'Playing with friend (Wi‑Fi). Your turn will be announced.';
       try {
         if (typeof window._7kDuoSpellingSync === 'function') await window._7kDuoSpellingSync();
       } catch (e) { console.warn(e); }
+      // If sync fails to produce a word, fall back to solo so Start never hangs
+      if (!current) {
+        if (status) status.textContent = 'Friend link not ready — continuing solo.';
+        try { window._7kDuoSession = null; } catch (_) {}
+        await nextWord();
+      }
       return;
     }
     if (status) status.textContent = 'Session started. Listen and spell!';
@@ -15019,8 +15030,15 @@ renderScrabbleBoard();
   }
 
   async function nextWord() {
-    // Competition / duo: only server turns — never local solo advance
-    if (window._7kDuoSession && window._7kDuoSession.activityType === 'spelling' && window._7kDuoSession.id) {
+    // Live Wi‑Fi duo only — stale/pending sessions must not block solo
+    var duo = window._7kDuoSession;
+    var duoLive = duo && duo.activityType === 'spelling' && duo.id &&
+      (duo.status === 'playing' || duo.status === 'countdown') &&
+      Array.isArray(duo.playerIds) && duo.playerIds.length >= 2;
+    if (duo && !duoLive) {
+      try { window._7kDuoSession = null; } catch (_) {}
+    }
+    if (duoLive) {
       try {
         if (typeof window._7kDuoSpellingSync === 'function') await window._7kDuoSpellingSync();
       } catch (e) { console.warn('duo next', e); }
@@ -15466,14 +15484,18 @@ renderScrabbleBoard();
   window._7kSetDuoTurnUI = setDuoTurnUI;
 
   async function submitSpelling() {
-    if (!sessionActive && !(window._7kDuoSession && window._7kDuoSession.activityType === 'spelling')) {
+    var duo = window._7kDuoSession;
+    var duoLive = duo && duo.activityType === 'spelling' && duo.id &&
+      (duo.status === 'playing') && Array.isArray(duo.playerIds) && duo.playerIds.length >= 2;
+    if (duo && !duoLive) { try { window._7kDuoSession = null; } catch (_) {} duoLive = false; }
+    if (!sessionActive && !duoLive) {
       const st = document.getElementById('spelling-status');
       if (st) st.textContent = 'Press ▶ Start to begin spelling.';
       return;
     }
     const input = document.getElementById('spelling-input');
     const status = document.getElementById('spelling-status');
-    if (window._7kDuoSession && window._7kDuoSession.activityType === 'spelling' && window._7kDuoSession.id) {
+    if (duoLive) {
       const token = localStorage.getItem('sevenk_jwt');
       const typed = String(input && input.value || '').trim().toLowerCase().replace(/\s+/g, '');
       if (!typed) { if (status) status.textContent = 'Type the spelling first.'; return; }
@@ -15608,6 +15630,14 @@ renderScrabbleBoard();
   }
 
   loadProgress();
+
+  // Never keep a stale Wi‑Fi competition across reloads — solo must always work
+  try {
+    if (window._7kDuoSession && window._7kDuoSession.activityType === 'spelling' &&
+        window._7kDuoSession.status !== 'playing') {
+      window._7kDuoSession = null;
+    }
+  } catch (_) {}
 
   document.getElementById('btn-spelling-start')?.addEventListener('click', function () { startSpellingSession(); });
   document.getElementById('btn-spelling-end')?.addEventListener('click', function () { endSpellingSession(); });
@@ -16626,15 +16656,12 @@ renderScrabbleBoard();
     const input = document.getElementById('spelling-input');
     if (input) input.value = '';
   });
-  // Block focus opening device keyboard
+  // Prefer on-screen keyboard; do not hard-blur (that broke Start/focus on some devices)
   const spellInput = document.getElementById('spelling-input');
   if (spellInput) {
     spellInput.setAttribute('readonly', 'readonly');
     spellInput.setAttribute('inputmode', 'none');
-    spellInput.addEventListener('focus', function () {
-      this.blur();
-      // keep caret feeling by not allowing native keyboard
-    });
+    spellInput.setAttribute('autocomplete', 'off');
   }
   // Start is handled by startSpellingSession (wired above). Keep OSK ready.
   document.getElementById('btn-spelling-start')?.addEventListener('click', function () {

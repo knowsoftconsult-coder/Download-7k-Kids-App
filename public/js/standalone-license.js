@@ -232,12 +232,9 @@
     document.body.style.paddingTop = (parseInt(document.body.style.paddingTop || '0', 10) + 48) + 'px';
     document.getElementById('btn-trial-subscribe').onclick = function () {
       try {
-        var pay = document.getElementById('btn-parent-subscribe-premium') || document.getElementById('btn-paywall-subscribe') || document.getElementById('btn-landing-support');
-        if (pay) pay.click();
-        else if (typeof showPaywall === 'function') showPaywall({ allowed: false, trialActive: false });
-        else window.open('https://paystack.shop/pay/pmbcd27kp6', '_blank');
+        window.open('https://paystack.shop/pay/pmbcd27kp6', '_blank', 'noopener');
       } catch (e) {
-        window.open('https://paystack.shop/pay/pmbcd27kp6', '_blank');
+        location.href = 'https://paystack.shop/pay/pmbcd27kp6';
       }
     };
     document.getElementById('btn-trial-dismiss').onclick = function () {

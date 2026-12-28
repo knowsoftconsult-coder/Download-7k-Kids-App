@@ -11,12 +11,12 @@
   var TARGETS = [
     { id: 'game-chess', toolbar: '.game-toolbar', label: 'Chess' },
     { id: 'game-memory', toolbar: '.game-toolbar', label: 'Memory' },
+    { id: 'game-math-spin', toolbar: '.game-toolbar', label: 'Math Spin' },
     { id: 'game-scrabble', toolbar: '.game-toolbar', label: 'Scrabble' },
     { id: 'game-triangle', toolbar: '.game-toolbar', label: 'Triangle' },
     { id: 'game-pattern', toolbar: '.game-toolbar', label: 'Pattern' },
     { id: 'classic-puzzle-wrap', toolbar: '.game-toolbar', label: 'Puzzle' },
     { id: 'books-view-spelling', toolbar: null, label: 'Spelling', injectToolbar: true },
-    { id: 'spelling-play-area', toolbar: null, label: 'Spelling', injectToolbar: true },
     { id: 'panel-arena', toolbar: null, label: 'Quiz Arena', injectToolbar: true },
     { id: 'arena-play', toolbar: null, label: 'Quiz', injectToolbar: true },
     { id: 'panel-draw', toolbar: null, label: 'Drawing', injectToolbar: true },
@@ -92,7 +92,12 @@
   function ensureButton(spec) {
     var wrap = document.getElementById(spec.id);
     if (!wrap) return;
+    // Only one Full screen button — never inject a second
     if (wrap.querySelector('.btn-game-fs')) return;
+    if (spec.id === 'books-view-spelling' || spec.id === 'spelling-play-area') {
+      // Spelling already has its own chrome; only inject if truly missing
+      if (document.querySelector('#books-view-spelling .btn-game-fs')) return;
+    }
 
     var toolbar = spec.toolbar ? wrap.querySelector(spec.toolbar) : null;
     if (!toolbar && spec.injectToolbar) {

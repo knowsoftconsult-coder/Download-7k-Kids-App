@@ -577,7 +577,11 @@
           if (current) {
             DB.currentUser = (DB.users || []).find(function (u) { return u.id === current.id; }) || current;
           }
-          if (typeof window.renderParentDashboard === 'function') window.renderParentDashboard();
+          if (payload && payload.kind === 'kid-progress' && payload.userId && window.DB) {
+              DB.kidProgressMirror = DB.kidProgressMirror || {};
+              DB.kidProgressMirror[String(payload.userId)] = payload.data || payload;
+            }
+            if (typeof window.renderParentDashboard === 'function') window.renderParentDashboard();
           if (typeof window.renderKidDashboard === 'function') window.renderKidDashboard();
           if (typeof window.renderParentKids === 'function') window.renderParentKids();
         }).catch(function () {});

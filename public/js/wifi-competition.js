@@ -1,3 +1,5 @@
+/* WIFI competition is optional secondary path — disabled auto-intercept */
+var WIFI_COMP_DISABLED = true;
 /**
  * Wi‑Fi competition join — turn-based like Quiz Arena.
  * Join → wait for peer → create shared session → alternate turns → declare winner.
@@ -16,6 +18,7 @@
   }
 
   function ensureSocket() {
+    if (WIFI_COMP_DISABLED) return null;
     var s = sock();
     if (s && s.connected) return s;
     if (typeof io === 'function') {
@@ -44,6 +47,7 @@
   }
 
   function showWaiting(game) {
+    if (WIFI_COMP_DISABLED) return;
     hideWaiting();
     overlay = document.createElement('div');
     overlay.id = 'wifi-comp-wait';

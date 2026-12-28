@@ -1,0 +1,103 @@
+/* =========================================================
+   7k Kid — Your branding (logos, background, icons, logout)
+   ========================================================= */
+
+/* Fixed app background = your team picture */
+html, body {
+  background-color: #0f172a !important;
+  background-image: none !important; /* layer handles image */
+}
+body::before {
+  content: '' !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-color: #0f172a !important;
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.48) 100%),
+    url('/bg-team.png') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+#screen-landing .hero,
+#welcome-hero,
+.hero.hero-fullscreen {
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.42) 100%),
+    url('/bg-team.png') !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-attachment: fixed !important;
+}
+
+/* Primary logo */
+.logo-circle,
+.logo-img-wrap,
+.logo-mini {
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+.app-logo-img,
+.logo-circle img,
+.logo-mini img,
+img.app-logo-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Landing logo larger */
+#welcome-hero .logo-circle,
+#welcome-hero .logo-img-wrap {
+  width: 96px !important;
+  height: 96px !important;
+  border-radius: 24px !important;
+}
+
+/* Header mini logos */
+.logo-mini {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+}
+
+/* Logout / Bye image button — your artwork */
+.btn-logout-icon {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer;
+  line-height: 0;
+}
+.logout-bye-img {
+  height: 48px !important;
+  width: auto !important;
+  max-width: 180px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+@media (max-width: 520px) {
+  .logout-bye-img {
+    height: 40px !important;
+    max-width: 140px !important;
+  }
+}
+
+/* Favicon / PWA already point at icon-*.png — reinforce splash */
+#ucs-title::before,
+.unified-comp-shell .ucs-title::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: url('/app-logo.png') center/cover no-repeat;
+  border-radius: 8px;
+}
