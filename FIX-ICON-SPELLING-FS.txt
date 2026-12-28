@@ -1,0 +1,22 @@
+Fixes in 1.1.10
+===============
+1. Taskbar / installer icon = YOUR original files:
+   - build/icon.ico
+   - icon.ico (root)
+   - public/icon-512.png (Electron window)
+   Restored from the official repo icons (not replaced).
+
+2. Spelling Start fixed:
+   - Removed focus-blur that broke Start on some devices
+   - Start can recover if a session was stuck
+   - spelling-competition-fix.js is a helper only (does not override Start)
+
+3. Auto full screen REMOVED:
+   - Opening spelling/games/scrabble no longer forces full screen
+   - User must click the "Full screen" button when they want it
+   - Esc still exits full screen
+
+Build EXE on Windows:
+  npm install
+  npx electron-builder --win nsis
+  → dist\7k-Kid-1.1.10-Setup.exe
