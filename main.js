@@ -75,13 +75,30 @@ async function createWindow() {
     console.warn('session clear', e);
   }
 
+  // Prefer root 7k icon for taskbar / window (icon.ico), then build/, then public/
+  const fsIcon = require('fs');
+  const iconCandidates = [
+    path.join(__dirname, 'icon.ico'),
+    path.join(__dirname, 'build', 'icon.ico'),
+    path.join(__dirname, 'icon.png'),
+    path.join(__dirname, 'public', 'icon-512.png'),
+    path.join(__dirname, 'public', 'icon.ico'),
+    path.join(__dirname, 'public', 'app-logo.png')
+  ];
+  let appIcon = path.join(__dirname, 'public', 'icon-512.png');
+  for (const c of iconCandidates) {
+    try {
+      if (fsIcon.existsSync(c)) { appIcon = c; break; }
+    } catch (e) {}
+  }
+
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 860,
     minWidth: 900,
     minHeight: 600,
     title: IS_ADMIN_BUILD ? '7k Kid Admin' : '7k Kid Standalone',
-    icon: path.join(__dirname, 'public', 'icon-512.png'),
+    icon: appIcon,
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
