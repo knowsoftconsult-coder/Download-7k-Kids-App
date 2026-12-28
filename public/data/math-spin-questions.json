@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "ageMin": 7,
+  "ageMax": 16,
+  "questions": [
+    {
+      "id": "ms-001",
+      "subject": "math",
+      "minAge": 7,
+      "maxAge": 12,
+      "question": "What is 15 + 27?",
+      "options": ["40", "42", "41", "43"],
+      "answer": "42",
+      "imageUrl": null,
+      "formula": null
+    },
+    {
+      "id": "ms-002",
+      "subject": "math",
+      "minAge": 9,
+      "maxAge": 14,
+      "question": "What is the value of 3² + 4²?",
+      "options": ["25", "12", "7", "49"],
+      "answer": "25",
+      "formula": "3² + 4² = 9 + 16"
+    },
+    {
+      "id": "ms-003",
+      "subject": "math",
+      "minAge": 10,
+      "maxAge": 16,
+      "question": "What is the mean of 4, 6, 8 and 10?",
+      "options": ["6", "7", "8", "28"],
+      "answer": "7",
+      "formula": "mean = (4+6+8+10)/4"
+    },
+    {
+      "id": "ms-004",
+      "subject": "math",
+      "minAge": 8,
+      "maxAge": 13,
+      "question": "What is 20% of 80?",
+      "options": ["8", "16", "20", "40"],
+      "answer": "16"
+    },
+    {
+      "id": "ms-005",
+      "subject": "math",
+      "minAge": 11,
+      "maxAge": 16,
+      "question": "Solve for x: 2x + 5 = 17",
+      "options": ["5", "6", "7", "12"],
+      "answer": "6",
+      "formula": "2x = 12 → x = 6"
+    }
+  ]
+}

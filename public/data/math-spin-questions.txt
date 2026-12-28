@@ -1,0 +1,60 @@
+# Math Spin Question Bank
+# Ages 7–16
+# Format per question (blank line separates questions):
+# Q: question text
+# A: option A
+# B: option B
+# C: option C
+# D: option D
+# ANSWER: correct option text OR letter A-D
+# AGE: min-max   e.g. AGE: 8-14
+# IMAGE: url or data URL (optional)
+# FORMULA: optional math formula text
+
+Q: What is 15 + 27?
+A: 40
+B: 42
+C: 41
+D: 43
+ANSWER: 42
+AGE: 7-12
+SUBJECT: math
+
+Q: What is the value of 3² + 4²?
+A: 25
+B: 12
+C: 7
+D: 49
+ANSWER: 25
+AGE: 9-14
+FORMULA: 3² + 4² = 9 + 16
+SUBJECT: math
+
+Q: What is the mean of 4, 6, 8 and 10?
+A: 6
+B: 7
+C: 8
+D: 28
+ANSWER: 7
+AGE: 10-16
+FORMULA: mean = (4+6+8+10)/4
+SUBJECT: math
+
+Q: What is 20% of 80?
+A: 8
+B: 16
+C: 20
+D: 40
+ANSWER: 16
+AGE: 8-13
+SUBJECT: math
+
+Q: Solve for x: 2x + 5 = 17
+A: 5
+B: 6
+C: 7
+D: 12
+ANSWER: 6
+AGE: 11-16
+FORMULA: 2x = 12 → x = 6
+SUBJECT: math
